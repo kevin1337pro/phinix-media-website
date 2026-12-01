@@ -12,25 +12,75 @@ function phinix_social_channels() {
     );
 }
 
+function phinix_social_team_members() {
+    return array( 'janine' => 'Janine', 'kevin' => 'Kevin' );
+}
+
+function phinix_social_url_field( $section, $option, $label, $default = '' ) {
+    register_setting( 'general', $option, array(
+        'type' => 'string', 'default' => $default,
+        'sanitize_callback' => function ( $value ) { return esc_url_raw( (string) $value, array( 'https' ) ); },
+    ) );
+    add_settings_field( $option, $label, function () use ( $option, $default ) {
+        printf( '<input class="regular-text" type="url" name="%1$s" id="%1$s" value="%2$s">', esc_attr( $option ), esc_attr( get_option( $option, $default ) ) );
+    }, 'general', $section, array( 'label_for' => $option ) );
+}
+
 add_action( 'admin_init', function () {
     add_settings_section( 'phinix_social', 'Social-Media-Profile', function () {
         echo '<p>Diese Links erscheinen im Footer. Ein leeres Feld blendet den jeweiligen Kanal aus.</p>';
     }, 'general' );
     foreach ( phinix_social_channels() as $service => list( $label, $default ) ) {
-        $option = 'phinix_social_' . $service;
-        register_setting( 'general', $option, array(
-            'type' => 'string', 'default' => $default,
-            'sanitize_callback' => function ( $value ) { return esc_url_raw( (string) $value, array( 'https' ) ); },
-        ) );
-        add_settings_field( $option, $label, function () use ( $option, $default ) {
-            printf( '<input class="regular-text" type="url" name="%1$s" id="%1$s" value="%2$s">', esc_attr( $option ), esc_attr( get_option( $option, $default ) ) );
-        }, 'general', 'phinix_social', array( 'label_for' => $option ) );
+        phinix_social_url_field( 'phinix_social', 'phinix_social_' . $service, $label, $default );
+    }
+    foreach ( phinix_social_team_members() as $person => $name ) {
+        $section = 'phinix_social_' . $person;
+        add_settings_section( $section, $name . ' · Persönliche Profile', function () {
+            echo '<p>Eine Profiladresse aktiviert das jeweilige Icon in der persönlichen Footer-Reihe.</p>';
+        }, 'general' );
+        foreach ( phinix_social_channels() as $service => list( $label ) ) {
+            phinix_social_url_field( $section, $section . '_' . $service, $label );
+        }
     }
 } );
 
 function phinix_social_link( $service, $url, $label, $accessible_label ) {
     return '<a href="' . esc_url( $url ) . '" aria-label="' . esc_attr( $accessible_label ) . '">' .
         block_core_social_link_get_icon( $service ) . '<span>' . esc_html( $label ) . '</span></a>';
+}
+
+function phinix_team_social_rows() {
+    $has_pending = false;
+    ob_start(); ?>
+    <div id="team-profile" class="team-social">
+        <?php foreach ( phinix_social_team_members() as $person => $name ) : ?>
+            <section class="team-social-row" aria-labelledby="team-social-<?php echo esc_attr( $person ); ?>">
+                <h3 id="team-social-<?php echo esc_attr( $person ); ?>"><?php echo esc_html( $name ); ?></h3>
+                <ul class="team-social-channels" role="list">
+                    <?php foreach ( phinix_social_channels() as $service => list( $label ) ) :
+                        $url = esc_url( get_option( 'phinix_social_' . $person . '_' . $service, '' ), array( 'https' ) );
+                        $description = $name . ' auf ' . $label;
+                        $motif = 'x' === $service ? 'twitter' : $service;
+                        ?>
+                        <li>
+                            <?php if ( $url ) : ?>
+                                <a href="<?php echo $url; ?>" aria-label="<?php echo esc_attr( $description ); ?>" title="<?php echo esc_attr( $description ); ?>">
+                                    <?php phinix_kontur_icon( $motif, 'dunkel', 32 ); ?>
+                                </a>
+                            <?php else : $has_pending = true; ?>
+                                <span class="team-social-pending" title="<?php echo esc_attr( $label . ' · Link folgt' ); ?>">
+                                    <?php phinix_kontur_icon( $motif, 'dunkel', 32 ); ?>
+                                    <span class="screen-reader-text"><?php echo esc_html( $label . ' · Link folgt' ); ?></span>
+                                </span>
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </section>
+        <?php endforeach; ?>
+        <?php if ( $has_pending ) : ?><p class="team-social-note">Persönliche Links folgen.</p><?php endif; ?>
+    </div>
+    <?php return trim( ob_get_clean() );
 }
 
 function phinix_social_profiles() {
@@ -54,7 +104,8 @@ function phinix_social_profiles() {
         <?php
     }
     $links = trim( ob_get_clean() );
-    return $links ? '<nav id="social-media" class="phinix-social" aria-label="Social Media und Kontakt">' . $links . '</nav>' : '';
+    $company_nav = $links ? '<nav id="social-media" class="phinix-social" aria-label="Social Media und Kontakt">' . $links . '</nav>' : '';
+    return '<div class="footer-social-block">' . $company_nav . phinix_team_social_rows() . '</div>';
 }
 
 function phinix_share_article() {

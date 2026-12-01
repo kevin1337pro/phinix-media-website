@@ -376,5 +376,32 @@ html { scroll-padding-top: calc(6rem + var(--wp-admin--admin-bar--height, 0px));
   text-underline-offset: .2em;
 }
 .site-footer .phinix-social a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.footer-social-block { width: fit-content; max-width: 100%; min-width: 0; }
+.team-social { margin-top: 1rem; }
+.team-social-row {
+  display: grid;
+  grid-template-columns: 3.8rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: .5rem;
+  padding-block: .3rem;
+  border-top: 1px solid var(--line);
+}
+.team-social-row h3 { margin: 0; font-size: 1.35rem; line-height: 1.15; }
+.team-social-channels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.team-social-channels a, .team-social-pending {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+.team-social-pending { opacity: .68; }
+.team-social-channels a:hover, .team-social-channels a:focus-visible { background: #26272a; }
+.team-social-channels a:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+.site-footer .team-social-note { margin: .25rem 0 0; color: #b9b9b6; }
 .article-share { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .article-share > span { margin-right: .6rem; }

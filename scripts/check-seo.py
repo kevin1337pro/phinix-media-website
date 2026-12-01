@@ -42,6 +42,7 @@ SOCIAL_PROFILES = {
     "facebook": "https://www.facebook.com/share/1Fh4tE9sjM/?mibextid=wwXIfr",
     "linkedin": "https://www.linkedin.com/in/kevin-stumpe-18a31926b",
 }
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
 
 class Page(HTMLParser):
@@ -58,6 +59,8 @@ class Page(HTMLParser):
         self.picture_sources = {}
         self.current_sources = None
         self.in_footer = False
+        self.team_profiles = []
+        self.team_stack = []
         self.in_social_nav = False
         self.current_social_link = None
         self.social_links = []
@@ -78,6 +81,16 @@ class Page(HTMLParser):
             self.links.append(attributes)
         if tag == "footer":
             self.in_footer = True
+        if self.team_stack or (self.in_footer and attributes.get("id") == "team-profile"):
+            element = ElementTree.Element(tag, attributes)
+            attributes = element.attrib
+            if self.team_stack:
+                self.team_stack[-1].append(element)
+            else:
+                assert not self.in_social_nav, "Team profiles must be separate from the profile links"
+                self.team_profiles.append(element)
+            if tag not in VOID_TAGS:
+                self.team_stack.append(element)
         if tag == "nav":
             self.in_social_nav = self.in_footer and attributes.get("id") == "social-media"
             self.in_article_share = "article-share" in attributes.get("class", "").split()
@@ -93,7 +106,7 @@ class Page(HTMLParser):
             if self.current_social_link is not None:
                 self.current_social_link["images"].append(attributes)
             if self.current_sources is not None:
-                self.picture_sources[attributes.get("src")] = list(self.current_sources)
+                self.picture_sources[id(attributes)] = list(self.current_sources)
         if tag == "source":
             self.sources.append(attributes)
             if self.current_sources is not None:
@@ -109,6 +122,8 @@ class Page(HTMLParser):
             self.buffer = ""
 
     def handle_endtag(self, tag):
+        if self.team_stack and self.team_stack[-1].tag == tag:
+            self.team_stack.pop()
         if tag == "picture":
             self.current_sources = None
         if tag == "footer":
@@ -127,6 +142,9 @@ class Page(HTMLParser):
 
     def handle_data(self, text):
         self.text.append(text)
+        if self.team_stack:
+            element = self.team_stack[-1]
+            element.text = (element.text or "") + text
         if self.current_social_link is not None:
             self.current_social_link["text"].append(text)
         if self.capture:
@@ -172,7 +190,7 @@ def assert_kontur_image(page, image):
     assert width.isdecimal() and int(width) > 0 and image.get("height") == width, image
     styles = get_svg(url).findtext("{*}style", "")
     assert "@keyframes" in styles and "prefers-reduced-motion" in styles, url.path
-    sources = page.picture_sources.get(image["src"], [])
+    sources = page.picture_sources.get(id(image), [])
     assert len(sources) == 1 and sources[0].get("media") == "(prefers-reduced-motion: reduce)", (url.path, sources)
     still = urlparse(sources[0].get("srcset", ""))
     assert Path(still.path) == Path(url.path).parent / "statisch" / Path(url.path).name, (url.path, still.path)
@@ -185,8 +203,11 @@ def assert_kontur_icons(page):
         "phinix-screens", "3d-rundgang", "website-check", "kennenlernen", "klarheit",
         "gestaltung", "loslegen", "referenzen", "kontakt", "telefon", "standort",
     } | SOCIAL_PROFILES.keys()
+    team_images = {id(image.attrib) for profile in page.team_profiles for image in profile.iter("img")}
     rendered = set()
     for image in page.images:
+        if id(image) in team_images:
+            continue
         url = urlparse(image.get("src", ""))
         if "/assets/images/kontur/" not in url.path:
             continue
@@ -215,6 +236,41 @@ def assert_social_footer(page, path):
         assert link.get("href") == SOCIAL_PROFILES[motif], (path, motif, link.get("href"))
         assert "teilen" not in name.lower() and "teilen" not in label.lower(), (path, name, label)
     assert found == SOCIAL_PROFILES.keys(), (path, "Missing footer icons", SOCIAL_PROFILES.keys() - found)
+
+
+def assert_team_profiles(page, path):
+    assert len(page.team_profiles) == 1, (path, "Expected one team profile section")
+    rows = [node for node in page.team_profiles[0].iter() if "team-social-row" in node.get("class", "").split()]
+    assert len(rows) == 2, (path, "Expected both team members")
+    heading_ids = set()
+    for row, name in zip(rows, ("Janine", "Kevin")):
+        headings = list(row.iter("h3"))
+        assert len(headings) == 1 and "".join(headings[0].itertext()).strip() == name, (path, name)
+        heading_id = headings[0].get("id")
+        assert heading_id and heading_id not in heading_ids and row.get("aria-labelledby") == heading_id, (path, name)
+        heading_ids.add(heading_id)
+        for node in row.iter():
+            assert node.tag not in {"a", "button", "input", "select", "textarea"}, (path, name, node.tag)
+            assert node.get("role") not in {"button", "link"}, (path, name, node.attrib)
+            assert "href" not in node.attrib and "tabindex" not in node.attrib, (path, name, node.attrib)
+        pending = [node for node in row.iter() if "team-social-pending" in node.get("class", "").split()]
+        assert len(pending) == len(list(row.iter("picture"))) == len(SOCIAL_PROFILES), (path, name)
+        motifs = []
+        for item in pending:
+            images = item.findall(".//picture/img")
+            assert len(images) == 1, (path, name, item.attrib)
+            image = images[0].attrib
+            asset = urlparse(image["src"]).path
+            motif = Path(asset).stem
+            assert asset.endswith("/assets/images/kontur/dunkel/" + motif + ".svg"), (path, name, asset)
+            channel = "X" if motif == "twitter" else motif
+            labels = [node for node in item.iter() if "screen-reader-text" in node.get("class", "").split()]
+            assert len(labels) == 1, (path, name, motif)
+            label = "".join(labels[0].itertext()).lower()
+            assert channel.lower() in label and "link folgt" in label, (path, name, motif, label)
+            assert_kontur_image(page, image)
+            motifs.append(motif)
+        assert set(motifs) == SOCIAL_PROFILES.keys(), (path, name, motifs)
 
 
 def assert_clean_public_source(path, raw, page):
@@ -252,6 +308,7 @@ for slug in SLUGS:
     page = Page()
     page.feed(raw)
     assert_social_footer(page, path)
+    assert_team_profiles(page, path)
     assert_clean_public_source(path, raw, page)
     assert "[phinix_" not in raw, (path, "Unrendered theme shortcode")
     assert len(page.headings) == 1, (path, page.headings)
@@ -445,6 +502,7 @@ else:
 not_found = Page()
 not_found.feed(not_found_source)
 assert_social_footer(not_found, "/404.html")
+assert_team_profiles(not_found, "/404.html")
 
 if STATIC:
     rss_url = EXPECTED_BASE + "/news/feed.xml"

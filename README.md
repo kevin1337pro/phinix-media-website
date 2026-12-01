@@ -1,6 +1,6 @@
 # PHINIX.MEDIA – Website-Relaunch
 
-Stand: 01.12.2026 · Eigenes WordPress-Block-Theme 0.12.1 · statische Vorschau und Produktions-Export für Docker.
+Stand: 01.12.2026 · Eigenes WordPress-Block-Theme 0.12.2 · statische Vorschau und Produktions-Export für Docker.
 
 **DEIN UNTERNEHMEN. UNÜBERSEHBAR.**
 
@@ -14,7 +14,7 @@ Stand: 01.12.2026 · Eigenes WordPress-Block-Theme 0.12.1 · statische Vorschau 
 - Ein eigenständiger Artikel erklärt digitale Außenwerbung und verlinkt auf https://www.phinix-screens.com/. Direkter Kontakt über kontakt@phinix.media und die öffentliche Telefonnummer.
 - Der Leistungskompass enthält den neuen Bereich „Website prüfen“ mit einem rechtlich eingeordneten Impressums-Faktencheck, einer Checkliste und einer direkten WhatsApp-Anfrage.
 - Fünf gelieferte Phinix-Wallpaper prägen als responsive Motive die drei Hero-Slider-Szenen; zwei ergänzende Motive visualisieren den Website-Check im Artikel und auf der Startseite.
-- Die 21 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Im Footer verlinken fünf davon auf X (PHINIX.SCREENS), Instagram, WhatsApp, Facebook und Kevin Stumpes LinkedIn-Profil. Sie werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder.
+- Die 21 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Im Footer verlinken fünf davon auf X (PHINIX.SCREENS), Instagram, WhatsApp, Facebook und Kevin Stumpes LinkedIn-Profil. Die Icons werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder. Janine und Kevin haben im Footer jeweils eine eigene Reihe mit fünf Icons. Persönliche Profiladressen lassen sich unter **Einstellungen → Allgemein** pro Person und Kanal eintragen. Bis dahin zeigt der Footer das jeweilige Icon ohne Link.
 - Impressum und Datenschutz enthalten die bestätigten Unternehmensdaten statt Entwurfsplatzhaltern. Die Datenschutzangaben zur Hosting-Infrastruktur sind vor dem Domainwechsel mit dem tatsächlichen Serveranbieter abzugleichen.
 - `dist/` bleibt eine private, nicht indexierbare Vorschau. `dist-production/` ist der getrennte öffentliche Build mit Canonicals, Sitemap, freigegebener `robots.txt`, deutschen Sprachangaben und ohne WordPress-Generator-/Preview-Hinweise.
 - Dockerfile und Compose liefern ausschließlich `dist-production/` über einen gehärteten Non-Root-Nginx aus.
@@ -47,7 +47,7 @@ ZIP und Vorschauen liegen lokal in `output/` und werden nicht in Git gespeichert
 
 ## Prüfstand
 
-Version 0.12.1: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und vier redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
+Version 0.12.2: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und vier redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
 
 Vorheriger visueller Prüfstand:
 
