@@ -359,5 +359,22 @@ html { scroll-padding-top: calc(6rem + var(--wp-admin--admin-bar--height, 0px));
 .phinix-social a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; gap: .4rem; border: 1px solid currentColor; color: inherit; font: 600 .88rem/1.2 Arial,sans-serif; text-decoration: none; }
 .phinix-social a:hover, .phinix-social a:focus-visible { background: var(--orange); color: var(--ink); border-color: var(--orange); }
 .phinix-social svg { fill: currentColor; width: 1.12rem; height: 1.12rem; }
+.site-footer .phinix-social { max-width: 100%; gap: .25rem .4rem; }
+.site-footer .phinix-social a {
+  flex-direction: column;
+  justify-content: center;
+  min-width: 3rem;
+  gap: .2rem;
+  padding: .35rem .4rem;
+  border: 0;
+  color: var(--paper);
+}
+.site-footer .phinix-social a:hover,
+.site-footer .phinix-social a:focus-visible {
+  background: #26272a;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.site-footer .phinix-social a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .article-share { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .article-share > span { margin-right: .6rem; }

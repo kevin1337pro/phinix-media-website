@@ -4,11 +4,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function phinix_social_channels() {
     return array(
-        'linkedin'  => array( 'LinkedIn', '' ),
         'x'         => array( 'X', 'https://x.com/realgoat31337' ),
         'instagram' => array( 'Instagram', 'https://www.instagram.com/phinix.media/' ),
-        'facebook'  => array( 'Facebook', '' ),
         'whatsapp'  => array( 'WhatsApp', 'https://wa.me/4917655376651' ),
+        'facebook'  => array( 'Facebook', 'https://www.facebook.com/share/1Fh4tE9sjM/?mibextid=wwXIfr' ),
+        'linkedin'  => array( 'LinkedIn', 'https://www.linkedin.com/in/kevin-stumpe-18a31926b' ),
     );
 }
 
@@ -34,19 +34,27 @@ function phinix_social_link( $service, $url, $label, $accessible_label ) {
 }
 
 function phinix_social_profiles() {
-    $links = '';
+    ob_start();
     foreach ( phinix_social_channels() as $service => list( $label, $default ) ) {
         $url = get_option( 'phinix_social_' . $service, $default );
-        if ( $url ) {
-            $action = 'whatsapp' === $service ? 'Phinix Media auf WhatsApp kontaktieren' : 'Phinix Media auf ' . $label;
-            if ( 'x' === $service && $url === $default ) {
-                $label = 'X · Phinix Screens';
-                $action = 'Phinix Screens auf X';
-            }
-            $links .= phinix_social_link( $service, $url, $label, $action );
+        if ( ! $url ) { continue; }
+        $action = 'Phinix Media auf ' . $label;
+        if ( 'whatsapp' === $service ) {
+            $action = 'Phinix Media auf WhatsApp kontaktieren';
+        } elseif ( 'x' === $service && $url === $default ) {
+            $action = 'Phinix Screens auf X';
+        } elseif ( 'linkedin' === $service && $url === $default ) {
+            $action = 'Kevin Stumpe auf LinkedIn';
         }
+        ?>
+        <a href="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $action ); ?>" title="<?php echo esc_attr( $action ); ?>">
+            <?php phinix_kontur_icon( 'x' === $service ? 'twitter' : $service, 'dunkel', 38 ); ?>
+            <span><?php echo esc_html( $label ); ?></span>
+        </a>
+        <?php
     }
-    return $links ? '<nav class="phinix-social" aria-label="Social Media und Kontakt">' . $links . '</nav>' : '';
+    $links = trim( ob_get_clean() );
+    return $links ? '<nav id="social-media" class="phinix-social" aria-label="Social Media und Kontakt">' . $links . '</nav>' : '';
 }
 
 function phinix_share_article() {

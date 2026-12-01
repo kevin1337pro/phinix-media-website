@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="instagram-title">
+  <title id="instagram-title">Instagram – Kamera mit fokussierender Linse</title>
+<style>
+  #instagram-lens { transform-origin: 50px 50px; animation: instagram-focus 4s ease-in-out infinite; }
+  @keyframes instagram-focus {
+    0%, 25%, 76%, 100% { transform: scale(1); }
+    44%, 52% { transform: scale(.77); }
+    63% { transform: scale(1.035); }
+  }
+  @media (prefers-reduced-motion: reduce) { #instagram-lens { animation: none; } }
+</style>
+  <g fill="none" stroke="#f4f4f0" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="17" y="17" width="66" height="66" rx="18"/>
+  </g>
+  <circle id="instagram-lens" cx="50" cy="50" r="15.2" fill="none" stroke="#ff642e" stroke-width="5.6"/>
+  <circle cx="69" cy="31.5" r="3.8" fill="#f4f4f0"/>
+</svg>
