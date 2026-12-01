@@ -1,10 +1,12 @@
 """Create an installable theme ZIP without repository or runtime files."""
+import re
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent.parent
 theme = root / 'themes' / 'phinix-media'
-output = root / 'output' / 'phinix-media-0.11.0.zip'
+version = re.search(r'^Version:\s*([\d.]+)$', (theme / 'style.css').read_text(), re.MULTILINE).group(1)
+output = root / 'output' / f'phinix-media-{version}.zip'
 output.parent.mkdir(exist_ok=True)
 images = [path for path in (theme / 'assets' / 'images').rglob('*') if path.is_file()]
 assert images

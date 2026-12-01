@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="Aprint-title">
+  <title id="Aprint-title">Printdesign – Broschüre mit bewegtem Falz</title>
+  <style>
+    #Aprint-fold { transform-origin: 61px 50px; animation: Aprint-open 4s ease-in-out infinite; }
+    @keyframes Aprint-open {
+      0%, 24%, 78%, 100% { transform: scaleX(1); }
+      48%, 54% { transform: scaleX(.70); }
+    }
+    @media (prefers-reduced-motion: reduce) { #Aprint-fold { animation: none; } }
+  </style>
+  <path id="Aprint-fold" d="M61 26 L85 17 V74 L61 83 Z" fill="#ff642e" stroke="#ff642e" stroke-width="4.2" stroke-linejoin="round"/>
+  <g fill="none" stroke="#101113" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M15 26 L38 17 L61 26 V83 L38 74 L15 83 Z"/>
+    <path d="M38 19 V73"/>
+    <path d="M22 38 L31 34.6 M22 47 L28.2 44.7"/>
+  </g>
+</svg>

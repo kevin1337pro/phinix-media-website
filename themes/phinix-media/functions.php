@@ -45,6 +45,17 @@ require_once get_theme_file_path( 'inc/articles.php' );
 require_once get_theme_file_path( 'inc/news.php' );
 require_once get_theme_file_path( 'inc/social.php' );
 
+/** Output a decorative Kontur icon with a still image for reduced motion. */
+function phinix_kontur_icon( $motif, $surface, $size ) {
+    $directory = 'assets/images/kontur/' . $surface . '/';
+    ?>
+    <picture class="kontur-picture">
+        <source media="(prefers-reduced-motion: reduce)" srcset="<?php echo esc_url( get_theme_file_uri( $directory . 'statisch/' . $motif . '.svg' ) ); ?>">
+        <img class="kontur-icon" src="<?php echo esc_url( get_theme_file_uri( $directory . $motif . '.svg' ) ); ?>" width="<?php echo (int) $size; ?>" height="<?php echo (int) $size; ?>" alt="" loading="lazy" decoding="async">
+    </picture>
+    <?php
+}
+
 function phinix_breadcrumbs() {
     if ( ! is_singular() || is_front_page() ) { return ''; }
     return '<nav class="phinix-breadcrumbs" aria-label="Brotkrümelnavigation"><a href="' . esc_url( home_url( '/' ) ) . '">Startseite</a><span aria-hidden="true"> / </span><span aria-current="page">' . esc_html( get_the_title( get_queried_object_id() ) ) . '</span></nav>';
