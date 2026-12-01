@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="Aweb-title">
+  <title id="Aweb-title">Webdesign – Browser mit bewegtem Cursor</title>
+  <g fill="none" stroke="#101113" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M53 75 H15 V19 H77 L85 27 V56"/>
+    <path d="M16 35 H84"/>
+  </g>
+  <g fill="#101113">
+    <circle cx="23.5" cy="27" r="2.3"/>
+    <circle cx="31.5" cy="27" r="2.3"/>
+  </g>
+  <path id="Aweb-pointer" d="M56 47 L87 64 L74 68 L79.5 79 L72.4 82.6 L67 71.5 L58.7 81 Z" fill="#ff642e" stroke="#ff642e" stroke-width="1.7" stroke-linejoin="round"/>
+</svg>

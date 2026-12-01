@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="Kdesign-title">
+  <title id="Kdesign-title">Gestaltung – Bézierkurve mit ausgewähltem Ankerpunkt</title>
+  <style>
+    #Kdesign-selection { transform-origin: 50px 22px; animation: Kdesign-handle 4s ease-in-out infinite; }
+    @keyframes Kdesign-handle {
+      0%, 24%, 78%, 100% { transform: rotate(0deg); }
+      46%, 53% { transform: rotate(-6deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { #Kdesign-selection { animation: none; } }
+  </style>
+  <g fill="none" stroke="#f4f4f0" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 73 C17 47 29 22 50 22 S83 47 83 73"/>
+    <path d="M12.5 73 H21.5 V82 H12.5 Z M78.5 73 H87.5 V82 H78.5 Z"/>
+  </g>
+  <g id="Kdesign-selection">
+    <path d="M23 22 H77" fill="none" stroke="#ff642e" stroke-width="3.4" stroke-linecap="round"/>
+    <g fill="#ff642e">
+      <circle cx="23" cy="22" r="3.6"/>
+      <circle cx="77" cy="22" r="3.6"/>
+      <rect x="44.8" y="16.8" width="10.4" height="10.4" rx="1.4"/>
+    </g>
+  </g>
+</svg>

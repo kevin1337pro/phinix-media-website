@@ -35,6 +35,36 @@
 
 @media(max-width:700px){.phinix-scene{min-height:clamp(390px,112vw,500px);padding:24px}.phinix-scene::after{background:linear-gradient(180deg,#090a0cba 0%,#090a0c38 34%,#090a0c70 62%,#090a0cf2 100%)}.scene-wallpaper img,.phinix-scene:nth-child(2) .scene-wallpaper img,.phinix-scene:nth-child(3) .scene-wallpaper img{object-position:center}.service-icon{width:62px;height:62px;margin:22px 0 18px}.service-icon svg{width:32px;height:32px}.service-card .service-icon~h3{margin-top:18px}}
 
+.kontur-picture {
+  display: block;
+  flex: none;
+  width: fit-content;
+  max-width: 100%;
+}
+.kontur-icon {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.service-card .kontur-picture { margin: 24px 0 0; }
+.service-card .kontur-picture + h3 { margin-top: 16px; }
+.wp-block-group.kontur-label { gap: 12px; }
+.kontur-label > p { margin: 0; }
+.website-check-card__copy .kontur-icon,
+.contact-slot .kontur-icon {
+  box-sizing: border-box;
+  padding: 5px;
+  background: var(--ink);
+}
+.footer-business .footer-detail {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.site-footer .footer-detail > p { margin: 0; }
+.footer-detail + .footer-detail { margin-top: 12px; }
+
 .contact-slot .wp-block-button__link{background:var(--ink);color:var(--paper)}
 .local-section{background:#20221f}.local-section>p{max-width:900px}.local-section a{color:var(--paper)}.footer-business p{margin:0 0 12px}.footer-business{max-width:420px}.page-body .wp-block-post-content h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin-top:3rem}.page-body .service-lead{font-size:1.25rem;line-height:1.7}.page-body .wp-block-details{padding:20px 0;border-bottom:1px solid var(--line)}.page-body summary{cursor:pointer;font-weight:600}.page-body li{margin-bottom:.75rem}.phinix-breadcrumbs{font-size:14px;color:#ccc;line-height:1.6;margin-bottom:24px}.phinix-breadcrumbs a{color:inherit}.service-card a{display:inline-block;line-height:1.5}.hero-copy .eyebrow{letter-spacing:.07em}
 

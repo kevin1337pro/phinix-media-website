@@ -45,7 +45,8 @@ class Page(HTMLParser):
         self.images = []
         self.sources = []
         self.pictures = []
-        self.spans = []
+        self.picture_sources = {}
+        self.current_sources = None
         self.json = []
         self.capture = None
         self.buffer = ""
@@ -63,12 +64,15 @@ class Page(HTMLParser):
             self.anchors.append(attributes)
         if tag == "img":
             self.images.append(attributes)
+            if self.current_sources is not None:
+                self.picture_sources[attributes.get("src")] = list(self.current_sources)
         if tag == "source":
             self.sources.append(attributes)
+            if self.current_sources is not None:
+                self.current_sources.append(attributes)
         if tag == "picture":
             self.pictures.append(attributes)
-        if tag == "span":
-            self.spans.append(attributes)
+            self.current_sources = []
         if tag == "script" and attributes.get("type") == "application/ld+json":
             self.capture = "json"
             self.buffer = ""
@@ -77,6 +81,8 @@ class Page(HTMLParser):
             self.buffer = ""
 
     def handle_endtag(self, tag):
+        if tag == "picture":
+            self.current_sources = None
         if tag == "script" and self.capture == "json":
             self.json.append(json.loads(self.buffer))
             self.capture = None
@@ -106,6 +112,46 @@ def get(path):
 
 def meta_values(page, attribute, value):
     return [item.get("content", "") for item in page.meta if item.get(attribute, "").lower() == value]
+
+
+def get_svg(url):
+    assert url.netloc in {"", urlparse(EXPECTED_BASE).netloc}, url.geturl()
+    if STATIC:
+        svg = (STATIC_ROOT / url.path.lstrip("/")).read_bytes()
+    else:
+        with urlopen(ORIGIN + url.path, timeout=20) as response:
+            assert response.status == 200, url.path
+            svg = response.read()
+    root = ElementTree.fromstring(svg)
+    assert root.tag == "{http://www.w3.org/2000/svg}svg", url.path
+    return root
+
+
+def assert_kontur_icons(page):
+    expected = {
+        "webdesign", "branding", "printdesign", "marketing-content", "lokale-suche",
+        "phinix-screens", "3d-rundgang", "website-check", "kennenlernen", "klarheit",
+        "gestaltung", "loslegen", "referenzen", "kontakt", "telefon", "standort",
+    }
+    rendered = set()
+    for image in page.images:
+        url = urlparse(image.get("src", ""))
+        if "/assets/images/kontur/" not in url.path:
+            continue
+        assert url.path.endswith(".svg") and image.get("alt") == "", image
+        width = image.get("width", "")
+        assert width.isdecimal() and int(width) > 0 and image.get("height") == width, image
+        name = Path(url.path).stem
+        assert name not in rendered, ("Duplicate homepage icon", name)
+        rendered.add(name)
+        styles = get_svg(url).findtext("{*}style", "")
+        assert "@keyframes" in styles and "prefers-reduced-motion" in styles, url.path
+        sources = page.picture_sources.get(image["src"], [])
+        assert len(sources) == 1 and sources[0].get("media") == "(prefers-reduced-motion: reduce)", (name, sources)
+        still = urlparse(sources[0].get("srcset", ""))
+        assert Path(still.path) == Path(url.path).parent / "statisch" / (name + ".svg"), (name, still.path)
+        assert "@keyframes" not in get_svg(still).findtext("{*}style", ""), still.path
+    assert rendered == expected, (expected - rendered, rendered - expected)
 
 
 def assert_clean_public_source(path, raw, page):
@@ -302,22 +348,7 @@ for slug in SLUGS:
         mobile_wallpapers = [source.get("srcset", "").split()[0] for source in page.sources if "/brand-world/" in source.get("srcset", "")]
         assert len(mobile_wallpapers) == 3
         assert "brand-world__hero" not in raw and "brand-world__gallery" not in raw and '<section class="brand-world"' not in raw
-        expected_icons = {
-            "service-icon--websites",
-            "service-icon--branding",
-            "service-icon--print",
-            "service-icon--marketing",
-            "service-icon--seo",
-            "service-icon--screens",
-            "service-icon--tour",
-        }
-        rendered_icons = {
-            name
-            for span in page.spans
-            for name in span.get("class", "").split()
-            if name.startswith("service-icon--")
-        }
-        assert rendered_icons == expected_icons, (rendered_icons, expected_icons)
+        assert_kontur_icons(page)
         for asset in [image.get("src") for image in brand_world] + mobile_wallpapers:
             asset_path = urlparse(asset).path
             if STATIC:

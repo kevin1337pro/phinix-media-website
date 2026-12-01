@@ -1,6 +1,6 @@
 # PHINIX.MEDIA – Website-Relaunch
 
-Stand: 20.11.2026 · Eigenes WordPress-Block-Theme 0.11.0 · geprüfter Produktions-Export und Docker-Auslieferung.
+Stand: 01.12.2026 · Eigenes WordPress-Block-Theme 0.12.0 · statische Vorschau und Produktions-Export für Docker.
 
 **DEIN UNTERNEHMEN. UNÜBERSEHBAR.**
 
@@ -14,7 +14,7 @@ Stand: 20.11.2026 · Eigenes WordPress-Block-Theme 0.11.0 · geprüfter Produkti
 - Ein eigenständiger Artikel erklärt digitale Außenwerbung und verlinkt auf https://www.phinix-screens.com/. Direkter Kontakt über kontakt@phinix.media und die öffentliche Telefonnummer.
 - Der Leistungskompass enthält den neuen Bereich „Website prüfen“ mit einem rechtlich eingeordneten Impressums-Faktencheck, einer Checkliste und einer direkten WhatsApp-Anfrage.
 - Fünf gelieferte Phinix-Wallpaper prägen als responsive Motive die drei Hero-Slider-Szenen; zwei ergänzende Motive visualisieren den Website-Check im Artikel und auf der Startseite.
-- Jede der sieben zentralen Leistungsrubriken hat ein eigenes, lokal eingebettetes Linien-Icon für Website, Branding, Print, Marketing, SEO, PHINIX.SCREENS und 3D-Rundgänge.
+- Die 16 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Sie werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder.
 - Impressum und Datenschutz enthalten die bestätigten Unternehmensdaten statt Entwurfsplatzhaltern. Die Datenschutzangaben zur Hosting-Infrastruktur sind vor dem Domainwechsel mit dem tatsächlichen Serveranbieter abzugleichen.
 - `dist/` bleibt eine private, nicht indexierbare Vorschau. `dist-production/` ist der getrennte öffentliche Build mit Canonicals, Sitemap, freigegebener `robots.txt`, deutschen Sprachangaben und ohne WordPress-Generator-/Preview-Hinweise.
 - Dockerfile und Compose liefern ausschließlich `dist-production/` über einen gehärteten Non-Root-Nginx aus.
@@ -37,17 +37,17 @@ Für einen späteren Metricool-Workflow eignet sich WordPress als redaktionelle 
 2. [Repository und WordPress.com – Schritt für Schritt](docs/02-repository-und-wordpress.md)
 3. [Status und benötigtes Material](docs/03-status-und-materialliste.md)
 4. [Theme-Quellcode](themes/phinix-media/)
-5. [Installierbares Theme-ZIP](https://github.com/kevin1337pro/phinix-media-website/releases/download/v0.11.0/phinix-media-0.11.0.zip)
+5. Installierbares Theme-ZIP mit `python3 scripts/package-theme.py` unter `output/` erzeugen.
 6. [SEO-/GEO-Plan mit 90-Tage-Maßnahmen](docs/04-seo-geo-plan-2026-09-04.md)
 7. [Google-, Apple- und KI-Sichtbarkeitsplan](docs/05-online-auffallen-google-apple-ki-2026-09-18.md)
 8. [Docker-Deployment für den Server](docs/06-docker-deployment.md)
-9. [Server-Paket für das Docker-Update](https://github.com/kevin1337pro/phinix-media-website/releases/download/v0.11.0/phinix-media-server-0.11.0.zip)
+9. [Früheres Server-Paket für Version 0.11.0](https://github.com/kevin1337pro/phinix-media-website/releases/download/v0.11.0/phinix-media-server-0.11.0.zip)
 
 ZIP und Vorschauen liegen lokal in `output/` und werden nicht in Git gespeichert. Das Paket lässt sich mit `python3 scripts/package-theme.py` erneut erstellen.
 
 ## Prüfstand
 
-Version 0.11.0: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und vier redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
+Version 0.12.0: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und vier redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
 
 Vorheriger visueller Prüfstand:
 
