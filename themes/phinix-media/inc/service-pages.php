@@ -12,7 +12,7 @@ function phinix_service_lead( $intro ) {
 }
 function phinix_service_content( $data ) {
     $out = phinix_service_lead( $data['intro'] );
-    $out .= '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media">Projekt per E-Mail besprechen ↗</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
+    $out .= '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media">Projekt per E-Mail besprechen</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
     foreach ( $data['sections'] as $section ) {
         $out .= '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( $section['title'] ) . '</h2><!-- /wp:heading -->';
         if ( ! empty( $section['text'] ) ) { $out .= phinix_block_paragraph( $section['text'] ); }
@@ -27,7 +27,7 @@ function phinix_service_content( $data ) {
     $out .= '<!-- wp:heading --><h2 class="wp-block-heading">Passende Leistungen</h2><!-- /wp:heading -->';
     $pages = phinix_service_pages();
     foreach ( $data['related'] as $slug ) {
-        $out .= '<!-- wp:paragraph --><p><a href="' . esc_url( home_url( '/' . $slug . '/' ) ) . '">' . esc_html( $pages[$slug]['service'] ) . ' ↗</a></p><!-- /wp:paragraph -->';
+        $out .= '<!-- wp:paragraph --><p><a href="' . esc_url( home_url( '/' . $slug . '/' ) ) . '">' . esc_html( $pages[$slug]['service'] ) . '</a></p><!-- /wp:paragraph -->';
     }
     return $out;
 }
@@ -44,7 +44,7 @@ add_filter( 'render_block_core/post-content', function ( $html, $block, $instanc
     if ( ! $article || 'publish' !== $article->post_status || $article->post_password ) { return $html; }
     $url = get_permalink( $article );
     if ( false !== strpos( $html, esc_url( $url ) . '"' ) || false !== strpos( $html, '/' . $article_slug . '/"' ) ) { return $html; }
-    return $html . '<aside aria-label="Weiterlesen"><h2>Aus unserem Blog</h2><p><a href="' . esc_url( $url ) . '">' . esc_html( get_the_title( $article ) ) . ' ↗</a></p></aside>';
+    return $html . '<aside aria-label="Weiterlesen"><h2>Aus unserem Blog</h2><p><a href="' . esc_url( $url ) . '">' . esc_html( get_the_title( $article ) ) . '</a></p></aside>';
 }, 10, 3 );
 
 // Older releases stored starter copy in the database. Update only fields/blocks still

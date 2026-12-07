@@ -35,6 +35,36 @@
 
 @media(max-width:700px){.phinix-scene{min-height:clamp(390px,112vw,500px);padding:24px}.phinix-scene::after{background:linear-gradient(180deg,#090a0cba 0%,#090a0c38 34%,#090a0c70 62%,#090a0cf2 100%)}.scene-wallpaper img,.phinix-scene:nth-child(2) .scene-wallpaper img,.phinix-scene:nth-child(3) .scene-wallpaper img{object-position:center}.service-icon{width:62px;height:62px;margin:22px 0 18px}.service-icon svg{width:32px;height:32px}.service-card .service-icon~h3{margin-top:18px}}
 
+.kontur-picture {
+  display: block;
+  flex: none;
+  width: fit-content;
+  max-width: 100%;
+}
+.kontur-icon {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.service-card .kontur-picture { margin: 24px 0 0; }
+.service-card .kontur-picture + h3 { margin-top: 16px; }
+.wp-block-group.kontur-label { gap: 12px; }
+.kontur-label > p { margin: 0; }
+.website-check-card__copy .kontur-icon,
+.contact-slot .kontur-icon {
+  box-sizing: border-box;
+  padding: 5px;
+  background: var(--ink);
+}
+.footer-business .footer-detail {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.site-footer .footer-detail > p { margin: 0; }
+.footer-detail + .footer-detail { margin-top: 12px; }
+
 .contact-slot .wp-block-button__link{background:var(--ink);color:var(--paper)}
 .local-section{background:#20221f}.local-section>p{max-width:900px}.local-section a{color:var(--paper)}.footer-business p{margin:0 0 12px}.footer-business{max-width:420px}.page-body .wp-block-post-content h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin-top:3rem}.page-body .service-lead{font-size:1.25rem;line-height:1.7}.page-body .wp-block-details{padding:20px 0;border-bottom:1px solid var(--line)}.page-body summary{cursor:pointer;font-weight:600}.page-body li{margin-bottom:.75rem}.phinix-breadcrumbs{font-size:14px;color:#ccc;line-height:1.6;margin-bottom:24px}.phinix-breadcrumbs a{color:inherit}.service-card a{display:inline-block;line-height:1.5}.hero-copy .eyebrow{letter-spacing:.07em}
 
@@ -329,5 +359,49 @@ html { scroll-padding-top: calc(6rem + var(--wp-admin--admin-bar--height, 0px));
 .phinix-social a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; gap: .4rem; border: 1px solid currentColor; color: inherit; font: 600 .88rem/1.2 Arial,sans-serif; text-decoration: none; }
 .phinix-social a:hover, .phinix-social a:focus-visible { background: var(--orange); color: var(--ink); border-color: var(--orange); }
 .phinix-social svg { fill: currentColor; width: 1.12rem; height: 1.12rem; }
+.site-footer .phinix-social { max-width: 100%; gap: .25rem .4rem; }
+.site-footer .phinix-social a {
+  flex-direction: column;
+  justify-content: center;
+  min-width: 3rem;
+  gap: .2rem;
+  padding: .35rem .4rem;
+  border: 0;
+  color: var(--paper);
+}
+.site-footer .phinix-social a:hover,
+.site-footer .phinix-social a:focus-visible {
+  background: #26272a;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.site-footer .phinix-social a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.footer-social-block { width: fit-content; max-width: 100%; min-width: 0; }
+.team-social { margin-top: 1rem; }
+.team-social-row {
+  display: grid;
+  grid-template-columns: 3.8rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: .5rem;
+  padding-block: .3rem;
+  border-top: 1px solid var(--line);
+}
+.team-social-row h3 { margin: 0; font-size: 1.35rem; line-height: 1.15; }
+.team-social-channels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.team-social-channels a, .team-social-pending {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+.team-social-pending { opacity: .68; }
+.team-social-channels a:hover, .team-social-channels a:focus-visible { background: #26272a; }
+.team-social-channels a:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+.site-footer .team-social-note { margin: .25rem 0 0; color: #b9b9b6; }
 .article-share { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .article-share > span { margin-right: .6rem; }

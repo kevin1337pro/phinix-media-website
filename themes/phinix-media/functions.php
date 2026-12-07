@@ -38,12 +38,70 @@ add_filter( 'gettext', function ( $translation, $text ) {
     return isset( $labels[ $text ] ) ? $labels[ $text ] : $translation;
 }, 20, 2 );
 
+// Templates and page content already saved in the Site Editor keep their original
+// HTML. Clean only the theme's former link labels at render time, without rewriting posts.
+add_filter( 'render_block', function ( $html ) {
+	if ( false === strpos( $html, '↗' ) && false === strpos( $html, '↓' ) ) { return $html; }
+
+	static $labels = array(
+		'3D-Rundgänge und Drohnenfilm entdecken',
+		'3D-Rundgänge, virtuelle 360°-Touren und Drohnenfilm',
+		'Alle Beiträge ansehen',
+		'Branding und Corporate Design',
+		'Branding und Logodesign entdecken',
+		'Branding, Logodesign und Corporate Design',
+		'Digitale Außenwerbung in Gladbeck mit PHINIX.SCREENS',
+		'Faktencheck und Checkliste lesen',
+		'Janine auf Instagram',
+		'Lokales SEO und GEO entdecken',
+		'Markenidentität – woran Kunden dich wiedererkennen',
+		'Marketing und Content entdecken',
+		'Marketing und Content planen',
+		'Marketing, Content und Social Media',
+		'Meine Rundgang-Idee besprechen',
+		'Neu im Ratgeber: Impressum prüfen – welche Folgen Fehler wirklich haben',
+		'PHINIX.SCREENS besuchen',
+		'PHINIX.SCREENS kennenlernen',
+		'Per WhatsApp anfragen · +49 176 5537 6651',
+		'Projekt besprechen',
+		'Projekt per E-Mail besprechen',
+		'SEO und KI-Sichtbarkeit verbessern',
+		'Stadion-Demo starten',
+		'Suchmaschinenoptimierung, Local SEO und GEO',
+		'Visitenkarten und Printdesign entdecken',
+		'Visitenkarten, Printdesign und Geschäftsausstattung',
+		'Vom Spielertunnel bis zur Hotelsuite – was virtuelle Rundgänge zeigen können',
+		'Webdesign und WordPress entdecken',
+		'Webdesign und WordPress-Websites',
+		'Website erstellen lassen',
+		'Weiter entdecken',
+	);
+	return preg_replace_callback(
+		'~(<a\b[^>]*>)([^<>]*?) (?:↗|↓|<span aria-hidden="true">↗</span>)</a>~u',
+		static function ( $link ) use ( $labels ) {
+			return in_array( $link[2], $labels, true ) ? $link[1] . $link[2] . '</a>' : $link[0];
+		},
+		$html
+	);
+} );
+
 require_once get_theme_file_path( 'inc/seo.php' );
 require_once get_theme_file_path( 'inc/legal-pages.php' );
 require_once get_theme_file_path( 'inc/service-pages.php' );
 require_once get_theme_file_path( 'inc/articles.php' );
 require_once get_theme_file_path( 'inc/news.php' );
 require_once get_theme_file_path( 'inc/social.php' );
+
+/** Output a decorative Kontur icon with a still image for reduced motion. */
+function phinix_kontur_icon( $motif, $surface, $size ) {
+    $directory = 'assets/images/kontur/' . $surface . '/';
+    ?>
+    <picture class="kontur-picture">
+        <source media="(prefers-reduced-motion: reduce)" srcset="<?php echo esc_url( get_theme_file_uri( $directory . 'statisch/' . $motif . '.svg' ) ); ?>">
+        <img class="kontur-icon" src="<?php echo esc_url( get_theme_file_uri( $directory . $motif . '.svg' ) ); ?>" width="<?php echo (int) $size; ?>" height="<?php echo (int) $size; ?>" alt="" loading="lazy" decoding="async">
+    </picture>
+    <?php
+}
 
 function phinix_breadcrumbs() {
     if ( ! is_singular() || is_front_page() ) { return ''; }

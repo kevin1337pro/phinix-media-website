@@ -15,6 +15,7 @@ function phinix_theme_picture_shortcode( $attributes ) {
     $images = array(
         'phinix-brand-stage.webp' => array( 'people', 1600, 900 ),
         '3d-stadionmodell.webp' => array( 'articles', 1440, 810 ),
+        'echo-3-plattenladen.webp' => array( 'articles', 1440, 810 ),
         'markenidentitaet-roesterei.webp' => array( 'articles', 1440, 810 ),
         'markenidentitaet-kontaktpunkte.webp' => array( 'articles', 1440, 810 ),
         'markenidentitaet-regal.webp' => array( 'articles', 1440, 810 ),
@@ -132,7 +133,7 @@ function phinix_screens_article_content() {
 <!-- wp:paragraph --><p>Wichtig bleibt die Trennung: Phinix Media plant und gestaltet den vereinbarten Auftritt. Buchbare Standorte, Zeiten und technische Vorgaben werden bei PHINIX.SCREENS geprüft.</p><!-- /wp:paragraph -->
 <!-- wp:heading --><h2 class="wp-block-heading">Was wir für ein Screen-Motiv brauchen</h2><!-- /wp:heading -->
 <!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Ziel der Kampagne und gewünschter Zeitraum.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Produkt, Angebot oder Veranstaltung mit den finalen Angaben.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Logo und vorhandene Markenfarben in geeigneter Qualität.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Freigegebenes Bild- oder Videomaterial.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Das aktuelle Display-Format und die technischen Vorgaben der Plattform.</li><!-- /wp:list-item --></ul><!-- /wp:list -->
-<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.phinix-screens.com/">PHINIX.SCREENS besuchen ↗</a></div><!-- /wp:button --><!-- wp:button {"className":"is-style-outline"} --><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media?subject=Screen-Motiv%20anfragen">Screen-Motiv besprechen</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
+<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.phinix-screens.com/">PHINIX.SCREENS besuchen</a></div><!-- /wp:button --><!-- wp:button {"className":"is-style-outline"} --><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media?subject=Screen-Motiv%20anfragen">Screen-Motiv besprechen</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
 }
 
 function phinix_website_check_article_content() {
@@ -160,6 +161,10 @@ function phinix_website_check_article_content() {
 
 function phinix_rundgaenge_article_content() {
     return file_get_contents( get_theme_file_path( 'content/virtuelle-rundgaenge-branchen.html' ) );
+}
+
+function phinix_echo_3_article_content() {
+    return file_get_contents( get_theme_file_path( 'content/echo-3-meshes-iphone-3d-scan.html' ) );
 }
 
 function phinix_markenidentitaet_article_content() {
@@ -275,6 +280,24 @@ function phinix_editorial_articles() {
                 array( '@type' => 'Thing', 'name' => 'Impressumspflicht' ),
                 array( '@type' => 'Thing', 'name' => 'Digitale-Dienste-Gesetz' ),
                 array( '@type' => 'Thing', 'name' => 'Website-Check' ),
+            ),
+        ),
+        'echo-3-meshes-iphone-3d-scan' => array(
+            'post_type' => 'post',
+            'title' => 'Echo-3 und Meshes – passt der Plattentisch in den Laden?',
+            'excerpt' => 'Passt zwischen Plattenregal und Säule noch ein Tisch? Ein fiktiver Laden zeigt, was Echo-3 sichtbar macht und wie du sein Mesh prüfst.',
+            'content' => 'phinix_echo_3_article_content',
+            'seo_title' => 'Echo-3 und Meshes – vom iPhone-Scan zum 3D-Modell | Phinix Media',
+            'seo_description' => 'Am Beispiel eines Plattenladens lernst du, was Gaussian Splats und Meshes zeigen, wie du einen Raum mit Echo-3 aufnimmst und Maße vor Ort prüfst.',
+            'image' => 'assets/images/articles/echo-3-plattenladen.webp',
+            'image_width' => 1440,
+            'image_height' => 810,
+            'image_alt' => 'Plattenkiste im Laden mit orangefarbenem Dreiecksnetz über dem Holz und dem Boden',
+            'schema_type' => 'BlogPosting',
+            'about' => array(
+                array( '@type' => 'Thing', 'name' => 'Echo-3', 'url' => 'https://spaitial.ai/blog/echo-3-release' ),
+                array( '@type' => 'Thing', 'name' => '3D Gaussian Splatting' ),
+                array( '@type' => 'Thing', 'name' => 'Texturiertes Dreiecksnetz' ),
             ),
         ),
     );

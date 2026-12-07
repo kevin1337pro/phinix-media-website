@@ -1,9 +1,14 @@
 """Integration checks against rendered WordPress or either static export."""
 import json
 import os
+import re
 import sys
+from datetime import date, datetime
+from email.utils import parsedate_to_datetime
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlparse
 from urllib.request import urlopen
 from xml.etree import ElementTree
@@ -22,7 +27,13 @@ EXPECT_NOINDEX = not PRODUCTION and (STATIC or os.environ.get("PHINIX_EXPECT_NOI
 EXPECTED_BASE = PUBLIC_URL if PRODUCTION else (PREVIEW_URL if STATIC else ORIGIN)
 
 PAGES = json.loads((ROOT / "themes/phinix-media/content/seo-pages.json").read_text())
+ECHO_SLUG = "echo-3-meshes-iphone-3d-scan"
+ECHO_TITLE = "Echo-3 und Meshes – passt der Plattentisch in den Laden?"
+ECHO_PUBLISHED = datetime(2026, 12, 7, 10, 0)
+ECHO_IMAGE = "/wp-content/themes/phinix-media/assets/images/articles/echo-3-plattenladen.webp"
+ARROW_GLYPH = re.compile(r"[\u2190-\u21ff\u2794-\u27be\u27f0-\u27ff]")
 ARTICLES = {
+    ECHO_SLUG: "BlogPosting",
     "digitale-aussenwerbung-gladbeck-phinix-screens": "Article",
     "impressum-pruefen-website-check": "BlogPosting",
     "virtuelle-rundgaenge-branchen": "BlogPosting",
@@ -32,6 +43,15 @@ SERVICE_AREA = {"Gelsenkirchen", "Gladbeck", "Bottrop", "Dorsten", "Bochum"}
 LEGAL = ["impressum", "datenschutz"]
 SLUGS = ["", "news"] + LEGAL + list(PAGES) + list(ARTICLES)
 PUBLIC_PATHS = ["/" + slug + ("/" if slug else "") for slug in SLUGS]
+# Default destinations used by the repository's WordPress blueprint and its exports.
+SOCIAL_PROFILES = {
+    "twitter": "https://x.com/realgoat31337",
+    "instagram": "https://www.instagram.com/phinix.media/",
+    "whatsapp": "https://wa.me/4917655376651",
+    "facebook": "https://www.facebook.com/share/1Fh4tE9sjM/?mibextid=wwXIfr",
+    "linkedin": "https://www.linkedin.com/in/kevin-stumpe-18a31926b",
+}
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
 
 class Page(HTMLParser):
@@ -42,10 +62,24 @@ class Page(HTMLParser):
         self.meta = []
         self.links = []
         self.anchors = []
+        self.times = []
+        self.current_news_card = None
+        self.news_cards = []
+        self.control = None
+        self.arrows_in_controls = []
         self.images = []
         self.sources = []
         self.pictures = []
-        self.spans = []
+        self.picture_sources = {}
+        self.current_sources = None
+        self.in_footer = False
+        self.team_profiles = []
+        self.team_stack = []
+        self.in_social_nav = False
+        self.current_social_link = None
+        self.social_links = []
+        self.in_article_share = False
+        self.share_links = []
         self.json = []
         self.capture = None
         self.buffer = ""
@@ -53,22 +87,60 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        classes = attributes.get("class", "").split()
+        if tag == "article" and "news-card" in classes:
+            self.current_news_card = {}
+            self.news_cards.append(self.current_news_card)
+        if self.current_news_card is not None:
+            if tag == "time":
+                self.current_news_card["date"] = date.fromisoformat(attributes["datetime"])
+            if tag == "a" and "news-card__link" in classes:
+                self.current_news_card["path"] = urlparse(attributes["href"]).path
+        if tag in {"a", "button"}:
+            self.control = tag
+        if tag == "time":
+            self.times.append(attributes.get("datetime"))
         if tag == "html":
             self.html = attributes
         if tag == "meta":
             self.meta.append(attributes)
         if tag == "link":
             self.links.append(attributes)
+        if tag == "footer":
+            self.in_footer = True
+        if self.team_stack or (self.in_footer and attributes.get("id") == "team-profile"):
+            element = ElementTree.Element(tag, attributes)
+            attributes = element.attrib
+            if self.team_stack:
+                self.team_stack[-1].append(element)
+            else:
+                assert not self.in_social_nav, "Team profiles must be separate from the profile links"
+                self.team_profiles.append(element)
+            if tag not in VOID_TAGS:
+                self.team_stack.append(element)
+        if tag == "nav":
+            self.in_social_nav = self.in_footer and attributes.get("id") == "social-media"
+            self.in_article_share = "article-share" in attributes.get("class", "").split()
         if tag == "a":
             self.anchors.append(attributes)
+            if self.in_social_nav:
+                self.current_social_link = {"anchor": attributes, "images": [], "text": []}
+                self.social_links.append(self.current_social_link)
+            if self.in_article_share:
+                self.share_links.append(attributes)
         if tag == "img":
             self.images.append(attributes)
+            if self.current_social_link is not None:
+                self.current_social_link["images"].append(attributes)
+            if self.current_sources is not None:
+                self.picture_sources[id(attributes)] = list(self.current_sources)
         if tag == "source":
             self.sources.append(attributes)
+            if self.current_sources is not None:
+                self.current_sources.append(attributes)
         if tag == "picture":
             self.pictures.append(attributes)
-        if tag == "span":
-            self.spans.append(attributes)
+            self.current_sources = []
         if tag == "script" and attributes.get("type") == "application/ld+json":
             self.capture = "json"
             self.buffer = ""
@@ -77,6 +149,21 @@ class Page(HTMLParser):
             self.buffer = ""
 
     def handle_endtag(self, tag):
+        if tag == "article":
+            self.current_news_card = None
+        if tag == self.control:
+            self.control = None
+        if self.team_stack and self.team_stack[-1].tag == tag:
+            self.team_stack.pop()
+        if tag == "picture":
+            self.current_sources = None
+        if tag == "footer":
+            self.in_footer = False
+        if tag == "a":
+            self.current_social_link = None
+        if tag == "nav":
+            self.in_social_nav = False
+            self.in_article_share = False
         if tag == "script" and self.capture == "json":
             self.json.append(json.loads(self.buffer))
             self.capture = None
@@ -86,6 +173,13 @@ class Page(HTMLParser):
 
     def handle_data(self, text):
         self.text.append(text)
+        if self.control and ARROW_GLYPH.search(text):
+            self.arrows_in_controls.append(text.strip())
+        if self.team_stack:
+            element = self.team_stack[-1]
+            element.text = (element.text or "") + text
+        if self.current_social_link is not None:
+            self.current_social_link["text"].append(text)
         if self.capture:
             self.buffer += text
 
@@ -106,6 +200,126 @@ def get(path):
 
 def meta_values(page, attribute, value):
     return [item.get("content", "") for item in page.meta if item.get(attribute, "").lower() == value]
+
+
+@lru_cache(maxsize=None)
+def get_svg(url):
+    assert url.netloc in {"", urlparse(EXPECTED_BASE).netloc}, url.geturl()
+    if STATIC:
+        svg = (STATIC_ROOT / url.path.lstrip("/")).read_bytes()
+    else:
+        with urlopen(ORIGIN + url.path, timeout=20) as response:
+            assert response.status == 200, url.path
+            svg = response.read()
+    root = ElementTree.fromstring(svg)
+    assert root.tag == "{http://www.w3.org/2000/svg}svg", url.path
+    return root
+
+
+def assert_kontur_image(page, image):
+    url = urlparse(image["src"])
+    assert url.path.endswith(".svg") and image.get("alt") == "", image
+    width = image.get("width", "")
+    assert width.isdecimal() and int(width) > 0 and image.get("height") == width, image
+    styles = get_svg(url).findtext("{*}style", "")
+    assert "@keyframes" in styles and "prefers-reduced-motion" in styles, url.path
+    sources = page.picture_sources.get(id(image), [])
+    assert len(sources) == 1 and sources[0].get("media") == "(prefers-reduced-motion: reduce)", (url.path, sources)
+    still = urlparse(sources[0].get("srcset", ""))
+    assert Path(still.path) == Path(url.path).parent / "statisch" / Path(url.path).name, (url.path, still.path)
+    assert "@keyframes" not in get_svg(still).findtext("{*}style", ""), still.path
+
+
+def assert_kontur_icons(page):
+    expected = {
+        "webdesign", "branding", "printdesign", "marketing-content", "lokale-suche",
+        "phinix-screens", "3d-rundgang", "website-check", "kennenlernen", "klarheit",
+        "gestaltung", "loslegen", "referenzen", "kontakt", "telefon", "standort",
+    } | SOCIAL_PROFILES.keys()
+    team_images = {id(image.attrib) for profile in page.team_profiles for image in profile.iter("img")}
+    rendered = set()
+    for image in page.images:
+        if id(image) in team_images:
+            continue
+        url = urlparse(image.get("src", ""))
+        if "/assets/images/kontur/" not in url.path:
+            continue
+        assert_kontur_image(page, image)
+        name = Path(url.path).stem
+        assert name not in rendered, ("Duplicate homepage icon", name)
+        rendered.add(name)
+    assert rendered == expected, (expected - rendered, rendered - expected)
+
+
+def assert_echo_image(page, path):
+    images = [image for image in page.images if urlparse(image.get("src", "")).path == ECHO_IMAGE]
+    assert len(images) == 1, (path, "Missing or duplicate Echo-3 image")
+    image = images[0]
+    assert image.get("alt", "").strip() and (image.get("width"), image.get("height")) == ("1440", "810"), (path, image)
+    candidates = {}
+    for part in image["srcset"].split(","):
+        url, width = part.split()
+        candidates[urlparse(url).path] = width
+    expected = {ECHO_IMAGE: "1440w", ECHO_IMAGE.replace(".webp", "-720.webp"): "720w"}
+    assert image.get("sizes") and candidates == expected, (path, image)
+    if STATIC:
+        for asset in candidates:
+            assert (STATIC_ROOT / asset.lstrip("/")).is_file(), (path, asset)
+
+
+def assert_social_footer(page, path):
+    found = set()
+    for entry in page.social_links:
+        assert len(entry["images"]) == 1, (path, entry)
+        image = entry["images"][0]
+        asset = urlparse(image.get("src", "")).path
+        motif = Path(asset).stem
+        assert motif in SOCIAL_PROFILES and motif not in found, (path, motif)
+        found.add(motif)
+        assert asset.endswith("/assets/images/kontur/dunkel/" + motif + ".svg"), (path, asset)
+        assert_kontur_image(page, image)
+        link = entry["anchor"]
+        name = link.get("aria-label", "").strip()
+        label = " ".join("".join(entry["text"]).split())
+        assert name and label, (path, motif)
+        assert link.get("href") == SOCIAL_PROFILES[motif], (path, motif, link.get("href"))
+        assert "teilen" not in name.lower() and "teilen" not in label.lower(), (path, name, label)
+    assert found == SOCIAL_PROFILES.keys(), (path, "Missing footer icons", SOCIAL_PROFILES.keys() - found)
+
+
+def assert_team_profiles(page, path):
+    assert len(page.team_profiles) == 1, (path, "Expected one team profile section")
+    rows = [node for node in page.team_profiles[0].iter() if "team-social-row" in node.get("class", "").split()]
+    assert len(rows) == 2, (path, "Expected both team members")
+    heading_ids = set()
+    for row, name in zip(rows, ("Janine", "Kevin")):
+        headings = list(row.iter("h3"))
+        assert len(headings) == 1 and "".join(headings[0].itertext()).strip() == name, (path, name)
+        heading_id = headings[0].get("id")
+        assert heading_id and heading_id not in heading_ids and row.get("aria-labelledby") == heading_id, (path, name)
+        heading_ids.add(heading_id)
+        for node in row.iter():
+            assert node.tag not in {"a", "button", "input", "select", "textarea"}, (path, name, node.tag)
+            assert node.get("role") not in {"button", "link"}, (path, name, node.attrib)
+            assert "href" not in node.attrib and "tabindex" not in node.attrib, (path, name, node.attrib)
+        pending = [node for node in row.iter() if "team-social-pending" in node.get("class", "").split()]
+        assert len(pending) == len(list(row.iter("picture"))) == len(SOCIAL_PROFILES), (path, name)
+        motifs = []
+        for item in pending:
+            images = item.findall(".//picture/img")
+            assert len(images) == 1, (path, name, item.attrib)
+            image = images[0].attrib
+            asset = urlparse(image["src"]).path
+            motif = Path(asset).stem
+            assert asset.endswith("/assets/images/kontur/dunkel/" + motif + ".svg"), (path, name, asset)
+            channel = "X" if motif == "twitter" else motif
+            labels = [node for node in item.iter() if "screen-reader-text" in node.get("class", "").split()]
+            assert len(labels) == 1, (path, name, motif)
+            label = "".join(labels[0].itertext()).lower()
+            assert channel.lower() in label and "link folgt" in label, (path, name, motif, label)
+            assert_kontur_image(page, image)
+            motifs.append(motif)
+        assert set(motifs) == SOCIAL_PROFILES.keys(), (path, name, motifs)
 
 
 def assert_clean_public_source(path, raw, page):
@@ -136,15 +350,18 @@ def assert_clean_public_source(path, raw, page):
 
 
 seen_descriptions = set()
+news_paths = {}
 results = []
 for slug in SLUGS:
     path = "/" + slug + ("/" if slug else "")
     raw = get(path)
     page = Page()
     page.feed(raw)
+    assert not page.arrows_in_controls, (path, "Native arrow in link or button", page.arrows_in_controls)
+    assert_social_footer(page, path)
+    assert_team_profiles(page, path)
     assert_clean_public_source(path, raw, page)
     assert "[phinix_" not in raw, (path, "Unrendered theme shortcode")
-    assert {a.get("href") for a in page.anchors} >= {"https://wa.me/4917655376651", "https://www.instagram.com/phinix.media/"}, path
     assert len(page.headings) == 1, (path, page.headings)
     descriptions = meta_values(page, "name", "description")
     assert len(descriptions) == 1 and len(descriptions[0]) > 40, (path, descriptions)
@@ -179,9 +396,17 @@ for slug in SLUGS:
     assert "aggregateRating" not in raw and "FAQPage" not in raw
 
     if slug in {"", "news"}:
-        listed_paths = {urlparse(link.get("href", "")).path.strip("/") for link in page.anchors if "news-card__link" in link.get("class", "").split()}
+        listed_paths = [card["path"] for card in page.news_cards]
+        listed_dates = [card["date"] for card in page.news_cards]
+        assert listed_dates == sorted(listed_dates, reverse=True), (path, listed_dates)
+        if f"/{ECHO_SLUG}/" in listed_paths:
+            assert listed_dates[listed_paths.index(f"/{ECHO_SLUG}/")] == ECHO_PUBLISHED.date(), (path, listed_dates)
+            assert_echo_image(page, path)
+        news_paths[slug] = listed_paths
+        assert any(link.get("type") == "application/rss+xml" and link.get("href") in {EXPECTED_BASE + "/news/feed.xml", "/news/feed.xml"} for link in page.links), path
+        assert len(listed_paths) == len(set(listed_paths)), (path, listed_paths)
         if slug == "news":
-            assert ARTICLES.keys() <= listed_paths, (path, listed_paths)
+            assert all(f"/{name}/" in listed_paths for name in ARTICLES), (path, listed_paths)
         else:
             assert len(listed_paths) == 3, (path, listed_paths)
             assert any(a.get("href", "").rstrip("/") == "https://www.instagram.com/janinemachmueller" for a in page.anchors), path
@@ -206,7 +431,7 @@ for slug in SLUGS:
         assert "Service" not in types and "BreadcrumbList" in types
     if slug in ARTICLES:
         share_hosts = set()
-        for anchor in page.anchors:
+        for anchor in page.share_links:
             url = urlparse(anchor.get("href", ""))
             if url.path in {"/sharing/share-offsite/", "/intent/post", "/sharer/sharer.php"}:
                 share_hosts.add(url.hostname)
@@ -218,6 +443,17 @@ for slug in SLUGS:
         article = next(entity for entity in graph if entity["@type"] == schema_type)
         assert article["image"].startswith(EXPECTED_BASE + "/"), (path, article["image"])
         assert article.get("about")
+        if slug == ECHO_SLUG:
+            assert_echo_image(page, path)
+            assert page.headings[0] == article["headline"] == ECHO_TITLE, (path, page.headings, article["headline"])
+            assert article["image"] == EXPECTED_BASE + ECHO_IMAGE and meta_values(page, "property", "og:image") == [article["image"]], path
+            sources = {link.get("href", "").rstrip("/") for link in page.anchors}
+            assert {"https://spaitial.ai/blog/echo-3-release", "https://spaitial.ai/blog/echo-3-mesh-release"} <= sources, path
+            assert article["url"] == EXPECTED_BASE + path, (path, article["url"])
+            echo_published = datetime.fromisoformat(article["datePublished"])
+            assert echo_published.tzinfo and echo_published.replace(tzinfo=None) == ECHO_PUBLISHED, (path, echo_published)
+            assert article["datePublished"] in page.times, (path, page.times)
+            assert meta_values(page, "property", "article:published_time") == [article["datePublished"]], path
         if slug == "markenidentitaet-wiedererkennung":
             photos = [img for img in page.images if "/articles/markenidentitaet-" in img.get("src", "")]
             assert len({img["src"] for img in photos}) == 3, (path, photos)
@@ -302,22 +538,7 @@ for slug in SLUGS:
         mobile_wallpapers = [source.get("srcset", "").split()[0] for source in page.sources if "/brand-world/" in source.get("srcset", "")]
         assert len(mobile_wallpapers) == 3
         assert "brand-world__hero" not in raw and "brand-world__gallery" not in raw and '<section class="brand-world"' not in raw
-        expected_icons = {
-            "service-icon--websites",
-            "service-icon--branding",
-            "service-icon--print",
-            "service-icon--marketing",
-            "service-icon--seo",
-            "service-icon--screens",
-            "service-icon--tour",
-        }
-        rendered_icons = {
-            name
-            for span in page.spans
-            for name in span.get("class", "").split()
-            if name.startswith("service-icon--")
-        }
-        assert rendered_icons == expected_icons, (rendered_icons, expected_icons)
+        assert_kontur_icons(page)
         for asset in [image.get("src") for image in brand_world] + mobile_wallpapers:
             asset_path = urlparse(asset).path
             if STATIC:
@@ -340,15 +561,37 @@ for slug in SLUGS:
     )
 
 if STATIC:
-    rss_url = EXPECTED_BASE + "/news/feed.xml"
+    not_found_source = (STATIC_ROOT / "404.html").read_text()
+else:
+    try:
+        with urlopen(ORIGIN + "/?p=999999", timeout=45) as response:
+            raise AssertionError(("Expected HTTP 404", response.status))
+    except HTTPError as error:
+        assert error.code == 404, error.code
+        not_found_source = error.read().decode()
+not_found = Page()
+not_found.feed(not_found_source)
+assert_social_footer(not_found, "/404.html")
+assert_team_profiles(not_found, "/404.html")
+
+assert not not_found.arrows_in_controls, ("/404.html", not_found.arrows_in_controls)
+assert news_paths[""] == news_paths["news"][:3], news_paths
+if STATIC:
     channel = ElementTree.parse(STATIC_ROOT / "news/feed.xml").getroot().find("channel")
-    assert channel is not None and channel.findtext("link") == EXPECTED_BASE + "/news/"
-    index = Page()
-    index.feed(get("/news/"))
-    listed = [EXPECTED_BASE + urlparse(a["href"]).path for a in index.anchors if "news-card__link" in a.get("class", "").split()]
-    feed_links = [item.findtext("link") for item in channel.findall("item")]
-    assert feed_links and feed_links == listed[:len(feed_links)], (feed_links, listed)
-    assert any(link.get("type") == "application/rss+xml" and link.get("href") in {rss_url, "/news/feed.xml"} for link in index.links)
+else:
+    with urlopen(ORIGIN + "/news/feed.xml", timeout=45) as response:
+        assert response.status == 200 and response.headers.get_content_type() == "application/rss+xml"
+        channel = ElementTree.parse(response).getroot().find("channel")
+assert channel is not None and channel.findtext("link") == EXPECTED_BASE + "/news/"
+items = channel.findall("item")
+feed_links = [item.findtext("link") for item in items]
+assert feed_links and feed_links == [EXPECTED_BASE + path for path in news_paths["news"][:len(feed_links)]], feed_links
+for item in items:
+    if item.findtext("link") == f"{EXPECTED_BASE}/{ECHO_SLUG}/":
+        assert item.findtext("guid") == item.findtext("link") and item.findtext("title") == ECHO_TITLE
+        assert parsedate_to_datetime(item.findtext("pubDate")) == echo_published, item.findtext("pubDate")
+
+if STATIC:
     robots_source = (STATIC_ROOT / "robots.txt").read_text()
     if PRODUCTION:
         assert "Disallow: /" not in robots_source
@@ -365,9 +608,6 @@ if STATIC:
         for loc in sitemap.findall("{*}url/{*}image/{*}loc"):
             assert loc.text.startswith(PUBLIC_URL + "/") and (STATIC_ROOT / urlparse(loc.text).path.lstrip("/")).is_file(), loc.text
 
-        not_found_source = (STATIC_ROOT / "404.html").read_text()
-        not_found = Page()
-        not_found.feed(not_found_source)
         assert_clean_public_source("/404.html", not_found_source, not_found)
         assert any("noindex" in value for value in meta_values(not_found, "name", "robots"))
         assert not [item for item in not_found.links if item.get("rel") == "canonical"]

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="AkDR-title">
+  <title id="AkDR-title">3D-Rundgang – Offener Raum mit Umlaufpfeil</title>
+  <g fill="none" stroke="#f4f4f0" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 34 L50 20 L76 34 V60 L50 74 L24 60 Z"/>
+    <path d="M50 21 V46 M24 60 L50 46 L76 60"/>
+  </g>
+  <path id="AkDR-orbit" d="M15 51 C5 65 16 76 37 79 C55 82 77 76 85 65 M77 66 L86 63 L87 72" fill="none" stroke="#ff642e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-labelledby="AkLS-title">
+  <title id="AkLS-title">Lokale Suche – Lupe mit Standortmarkierung</title>
+  <style>
+    #AkLS-place { animation: AkLS-pin 4s ease-in-out infinite; }
+    @keyframes AkLS-pin {
+      0%, 25%, 73%, 100% { transform: translateY(0); }
+      42%, 49% { transform: translateY(-3.5px); }
+    }
+    @media (prefers-reduced-motion: reduce) { #AkLS-place { animation: none; } }
+  </style>
+  <g fill="none" stroke="#101113" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="42" cy="42" r="26"/>
+    <path d="M61 60 L84 83"/>
+  </g>
+  <path id="AkLS-place" fill="#ff642e" fill-rule="evenodd" d="M42 27 C34.9 27 30.4 32.2 30.4 38.4 C30.4 45.4 37.3 51.8 42 57 C46.7 51.8 53.6 45.4 53.6 38.4 C53.6 32.2 49.1 27 42 27 Z M42 33.8 A4.7 4.7 0 1 0 42 43.2 A4.7 4.7 0 1 0 42 33.8 Z"/>
+</svg>

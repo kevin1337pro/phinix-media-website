@@ -55,7 +55,7 @@ $groups = array(
             <?php endforeach; ?>
             <li><a class="masthead-nav__link" href="<?php echo esc_url( home_url( '/news/' ) ); ?>">News</a></li>
         </ul>
-        <a class="masthead-cta" href="<?php echo esc_url( home_url( '/#kontakt' ) ); ?>">Projekt besprechen <span aria-hidden="true">↗</span></a>
+        <a class="masthead-cta" href="<?php echo esc_url( home_url( '/#kontakt' ) ); ?>">Projekt besprechen</a>
     </nav>
 </div>
 <!-- /wp:html -->
