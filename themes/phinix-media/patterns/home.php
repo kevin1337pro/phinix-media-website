@@ -10,7 +10,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:group {"className":"phinix-hero","layout":{"type":"default"}} --><div class="wp-block-group phinix-hero"><!-- wp:group {"className":"hero-layout","layout":{"type":"default"}} --><div class="wp-block-group hero-layout"><!-- wp:group {"className":"hero-copy","layout":{"type":"default"}} --><div class="wp-block-group hero-copy"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">Webdesign · Branding · Marketing in Gelsenkirchen</p><!-- /wp:paragraph -->
 <!-- wp:heading {"level":1,"className":"hero-title hero-title-long"} --><h1 class="wp-block-heading hero-title hero-title-long">DEIN<br>UNTERNEHMEN.<br><em>UNÜBERSEHBAR.</em></h1><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"hero-description"} --><p class="hero-description">Websites, Branding und Marketing aus dem Ruhrpott!<br>Allen Unternehmen im Ruhrgebiet bieten wir einen starken Auftritt, sodass man im Pott noch gesehen wird.<br>Umsatzsteigernde Maßnahmen, die dein Unternehmen neu wachsen lassen.</p><!-- /wp:paragraph -->
-<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#kontakt">Projekt besprechen ↗</a></div><!-- /wp:button -->
+<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#kontakt">Projekt besprechen</a></div><!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} --><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="#leistungen">Leistungen entdecken</a></div><!-- /wp:button -->
 </div><!-- /wp:buttons -->
 </div><!-- /wp:group -->
@@ -39,7 +39,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"hero-footer","layout":{"type":"default"}} --><div class="wp-block-group hero-footer"><!-- wp:paragraph --><p>Wir bringen Ideen in die Realität.</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="#leistungen">Weiter entdecken ↓</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="#leistungen">Weiter entdecken</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"section services","layout":{"type":"default"},"anchor":"leistungen"} --><div id="leistungen" class="wp-block-group section services"><!-- wp:group {"className":"service-intro","layout":{"type":"default"}} --><div class="wp-block-group service-intro"><!-- wp:group {"className":"","layout":{"type":"default"}} --><div class="wp-block-group"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">01 / Was wir für dich tun</p><!-- /wp:paragraph -->
@@ -54,7 +54,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">WEBSITES</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Ein klarer Auftritt, der dein Angebot verständlich macht und den Weg zur Anfrage einfach hält.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>Konzeption · Webdesign · WordPress</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="/webdesign/">Webdesign und WordPress entdecken ↗</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/webdesign/">Webdesign und WordPress entdecken</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"service-card","layout":{"type":"default"}} --><div class="wp-block-group service-card"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">02 / Identität</p><!-- /wp:paragraph -->
 <!-- wp:html -->
@@ -63,7 +63,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">BRANDING</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Eine Marke mit Charakter. Vom Logo über die Farben bis zu einem durchgängigen Erscheinungsbild.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>Logo · Corporate Design · Markenauftritt</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="/branding/">Branding und Logodesign entdecken ↗</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/branding/">Branding und Logodesign entdecken</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"service-card","layout":{"type":"default"}} --><div class="wp-block-group service-card"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">03 / Zum Anfassen</p><!-- /wp:paragraph -->
 <!-- wp:html -->
@@ -72,7 +72,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">PRINT & DESIGN</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Visitenkarten, die man behält. Geschäftsausstattung und Werbemittel, die zu deiner Marke passen.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>Visitenkarten · Flyer · Geschäftsausstattung</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="/print-design/">Visitenkarten und Printdesign entdecken ↗</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/print-design/">Visitenkarten und Printdesign entdecken</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"service-card","layout":{"type":"default"}} --><div class="wp-block-group service-card"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">04 / Aufmerksamkeit</p><!-- /wp:paragraph -->
 <!-- wp:html -->
@@ -81,7 +81,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">MARKETING & CONTENT</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Eine klare Botschaft und Inhalte, die dein Unternehmen zeigen. Für Social Media und deine Kampagnen.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>Strategie · Social Media · Content</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="/marketing-content/">Marketing und Content entdecken ↗</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/marketing-content/">Marketing und Content entdecken</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"service-card","layout":{"type":"default"}} --><div class="wp-block-group service-card"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">05 / Auffindbarkeit</p><!-- /wp:paragraph -->
 <!-- wp:html -->
@@ -90,7 +90,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">GOOGLE-SEO</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Struktur, Inhalte und lokale Präsenz, damit passende Interessenten dein Angebot besser finden können.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>Technisches SEO · Inhalte · lokale Suche</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="/seo-local-geo/">Lokales SEO und GEO entdecken ↗</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/seo-local-geo/">Lokales SEO und GEO entdecken</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"service-card","layout":{"type":"default"}} --><div class="wp-block-group service-card"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">06 / Vor Ort</p><!-- /wp:paragraph -->
 <!-- wp:html -->
@@ -99,7 +99,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">PHINIX.SCREENS</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Digitale Außenwerbung in Gladbeck: Motiv gestalten, Werbefläche wählen und über PHINIX.SCREENS ausspielen.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>DOOH · Digital Signage · lokale Werbung</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">PHINIX.SCREENS kennenlernen ↗</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">PHINIX.SCREENS kennenlernen</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"service-card tour-card","layout":{"type":"default"}} --><div class="wp-block-group service-card tour-card">
 <!-- wp:group {"className":"tour-card__copy","layout":{"type":"default"}} --><div class="wp-block-group tour-card__copy">
@@ -109,7 +109,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- /wp:html -->
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">3D-RUNDGÄNGE</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Flieg über das Stadiondach, nimm auf der Tribüne Platz oder sieh dich in einer VIP-Loge um. Mit Drohnenfilm, 360°-Rundgang und interaktiver 3D-Präsentation bringen wir deine Räume auf die Website.</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="/3d-rundgaenge/">3D-Rundgänge und Drohnenfilm entdecken ↗</a><br><a href="/3d-rundgaenge/#stadion-demo">Stadion-Demo starten ↗</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/3d-rundgaenge/">3D-Rundgänge und Drohnenfilm entdecken</a><br><a href="/3d-rundgaenge/#stadion-demo">Stadion-Demo starten</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:html --><figure class="tour-card__visual"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/articles/3d-stadionmodell.webp' ) ); ?>" alt="Illustration eines Stadionmodells mit aufgeschnittener Tribüne und beleuchteter Loge" width="1440" height="810" loading="lazy" decoding="async"></figure><!-- /wp:html -->
 </div><!-- /wp:group -->
@@ -118,17 +118,17 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:group {"tagName":"section","className":"section capability-section","layout":{"type":"default"}} --><section class="wp-block-group section capability-section"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">Leistungskompass</p><!-- /wp:paragraph -->
 <!-- wp:heading {"level":2,"className":"section-title"} --><h2 class="wp-block-heading section-title">WONACH DU SUCHST.<br>WAS DU BEKOMMST.</h2><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"capability-intro"} --><p class="capability-intro">Phinix Media ist Werbeagentur, Designagentur und Webagentur in einem: Du bekommst die Bausteine, die dein Unternehmen für einen klaren Auftritt und mehr Sichtbarkeit wirklich braucht.</p><!-- /wp:paragraph -->
-<!-- wp:group {"className":"capability-grid","layout":{"type":"default"}} --><div class="wp-block-group capability-grid"><!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Website & digitale Basis</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Webdesign, responsive Unternehmenswebsite, Landingpage, WordPress, Website-Relaunch und eine verständliche Nutzerführung.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/webdesign/">Website erstellen lassen ↗</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
-<!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Marke & Grafikdesign</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Markenentwicklung, Logodesign, Corporate Design, Geschäftsausstattung, Visitenkarten, Flyer und Broschüren.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/branding/">Branding und Corporate Design ↗</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
-<!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Marketing & Content</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Online-Marketing, Content-Marketing, Social-Media-Inhalte, Kampagnenkonzeption und Gestaltung für digitale und gedruckte Kanäle.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/marketing-content/">Marketing und Content planen ↗</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
-<!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Google & KI-Suche</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Suchmaschinenoptimierung, Local SEO, Google-Unternehmensprofil, Google Maps, Bild-SEO sowie verständliche Inhalte für AI Overviews, GEO und AEO.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/seo-local-geo/">SEO und KI-Sichtbarkeit verbessern ↗</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
+<!-- wp:group {"className":"capability-grid","layout":{"type":"default"}} --><div class="wp-block-group capability-grid"><!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Website & digitale Basis</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Webdesign, responsive Unternehmenswebsite, Landingpage, WordPress, Website-Relaunch und eine verständliche Nutzerführung.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/webdesign/">Website erstellen lassen</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
+<!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Marke & Grafikdesign</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Markenentwicklung, Logodesign, Corporate Design, Geschäftsausstattung, Visitenkarten, Flyer und Broschüren.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/branding/">Branding und Corporate Design</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
+<!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Marketing & Content</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Online-Marketing, Content-Marketing, Social-Media-Inhalte, Kampagnenkonzeption und Gestaltung für digitale und gedruckte Kanäle.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/marketing-content/">Marketing und Content planen</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
+<!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Google & KI-Suche</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Suchmaschinenoptimierung, Local SEO, Google-Unternehmensprofil, Google Maps, Bild-SEO sowie verständliche Inhalte für AI Overviews, GEO und AEO.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/seo-local-geo/">SEO und KI-Sichtbarkeit verbessern</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
 <!-- wp:group {"anchor":"website-pruefen","className":"capability-card capability-card-featured","layout":{"type":"default"}} --><div id="website-pruefen" class="wp-block-group capability-card capability-card-featured"><!-- wp:group {"className":"website-check-card__copy","layout":{"type":"default"}} --><div class="wp-block-group website-check-card__copy"><!-- wp:group {"className":"kontur-label","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group kontur-label">
 <!-- wp:html -->
 <?php phinix_kontur_icon( 'website-check', 'dunkel', 48 ); ?>
 <!-- /wp:html -->
 <!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">05 / Website prüfen</p><!-- /wp:paragraph -->
-</div><!-- /wp:group --><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">WEBSITE<br>PRÜFEN.</h3><!-- /wp:heading --><!-- wp:paragraph {"className":"website-check-card__claim"} --><p class="website-check-card__claim">2.500 BIS 200.000 EURO WEGEN EINES FEHLERS IM IMPRESSUM?</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>Diese Spanne kursiert im Netz, ist als pauschale Abmahnkosten-Angabe aber nicht belastbar. Ein fehlerhaftes Impressum kann trotzdem Folgen haben. Unser Faktencheck erklärt, was § 5 DDG verlangt und warum ein früher Blick auf deine Pflichtseiten sinnvoll ist.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/impressum-pruefen-website-check/">Faktencheck und Checkliste lesen ↗</a><br><a href="https://wa.me/4917655376651?text=Hallo%20Phinix%20Media%2C%20ich%20m%C3%B6chte%20meine%20Website%20pr%C3%BCfen%20lassen." target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen · +49 176 5537 6651 ↗</a></p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:html --><figure class="website-check-card__visual"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/articles/website-pruefen-checkliste.webp' ) ); ?>" alt="Abstrakte Prüfung eines Website-Footers mit einem offenen Punkt" width="1536" height="1024" loading="lazy" decoding="async"></figure><!-- /wp:html --></div><!-- /wp:group --></div><!-- /wp:group -->
+</div><!-- /wp:group --><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">WEBSITE<br>PRÜFEN.</h3><!-- /wp:heading --><!-- wp:paragraph {"className":"website-check-card__claim"} --><p class="website-check-card__claim">2.500 BIS 200.000 EURO WEGEN EINES FEHLERS IM IMPRESSUM?</p><!-- /wp:paragraph --><!-- wp:paragraph --><p>Diese Spanne kursiert im Netz, ist als pauschale Abmahnkosten-Angabe aber nicht belastbar. Ein fehlerhaftes Impressum kann trotzdem Folgen haben. Unser Faktencheck erklärt, was § 5 DDG verlangt und warum ein früher Blick auf deine Pflichtseiten sinnvoll ist.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/impressum-pruefen-website-check/">Faktencheck und Checkliste lesen</a><br><a href="https://wa.me/4917655376651?text=Hallo%20Phinix%20Media%2C%20ich%20m%C3%B6chte%20meine%20Website%20pr%C3%BCfen%20lassen." target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen · +49 176 5537 6651</a></p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:html --><figure class="website-check-card__visual"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/articles/website-pruefen-checkliste.webp' ) ); ?>" alt="Abstrakte Prüfung eines Website-Footers mit einem offenen Punkt" width="1536" height="1024" loading="lazy" decoding="async"></figure><!-- /wp:html --></div><!-- /wp:group --></div><!-- /wp:group -->
 <!-- wp:paragraph {"className":"capability-note"} --><p class="capability-note">Was braucht dein Auftritt zuerst? Schick Janine deine Website oder ein Foto deiner bisherigen Werbung. Im ersten Gespräch klären wir, womit du deine Kunden am besten erreichst.</p><!-- /wp:paragraph --></section><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","anchor":"region","className":"section local-section","layout":{"type":"default"}} --><section id="region" class="wp-block-group section local-section">
 <!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">Unser Einzugsgebiet im Ruhrgebiet</p><!-- /wp:paragraph -->
@@ -147,7 +147,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:paragraph --><p>Unser eigener Markenauftritt zeigt, wie wir Strategie, Gestaltung und digitale Präsenz zu einem unverwechselbaren Gesamtbild verbinden.</p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:html --><figure class="project-visual"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/phinix-brand-stage.webp' ) ); ?>" alt="Inszeniertes Phinix Media Markenmotiv mit Kevin und Janine" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Markenvisualisierung für Phinix Media – entwickelt für einen klaren, wiedererkennbaren Auftritt.</figcaption></figure><!-- /wp:html -->
-<!-- wp:paragraph --><p><a href="/impressum-pruefen-website-check/">Neu im Ratgeber: Impressum prüfen – welche Folgen Fehler wirklich haben ↗</a><br><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">Digitale Außenwerbung in Gladbeck mit PHINIX.SCREENS ↗</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/impressum-pruefen-website-check/">Neu im Ratgeber: Impressum prüfen – welche Folgen Fehler wirklich haben</a><br><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">Digitale Außenwerbung in Gladbeck mit PHINIX.SCREENS</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"section team","layout":{"type":"default"},"anchor":"team"} --><div id="team" class="wp-block-group section team"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">03 / Die Menschen dahinter</p><!-- /wp:paragraph -->
@@ -160,7 +160,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:group {"className":"team-card","layout":{"type":"default"}} --><div class="wp-block-group team-card"><!-- wp:html --><picture class="portrait-picture"><source media="(max-width: 700px)" srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-warm-seated.webp' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-dark-portrait.webp' ) ); ?>" alt="Porträt von Janine" width="1280" height="853" loading="lazy" decoding="async"></picture><!-- /wp:html -->
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Sales Managerin & Designerin</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Deine Ansprechpartnerin für den Kundenkontakt. Janine begleitet das Gespräch und bringt ihre Perspektive aus Sales und Design in dein Projekt ein.</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="https://www.instagram.com/janinemachmueller/">Janine auf Instagram <span aria-hidden="true">↗</span></a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="https://www.instagram.com/janinemachmueller/">Janine auf Instagram</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
@@ -228,7 +228,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:group {"tagName":"section","className":"section news-home","anchor":"news","layout":{"type":"default"}} --><section id="news" class="wp-block-group section news-home">
 <!-- wp:group {"className":"news-head","layout":{"type":"default"}} --><div class="wp-block-group news-head">
 <!-- wp:heading {"level":2,"className":"section-title"} --><h2 class="wp-block-heading section-title">News (Blog)</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p><a href="<?php echo esc_url( home_url( '/news/' ) ); ?>">Alle Beiträge ansehen <span aria-hidden="true">↗</span></a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
+<!-- wp:paragraph --><p><a href="<?php echo esc_url( home_url( '/news/' ) ); ?>">Alle Beiträge ansehen</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
 <!-- wp:phinix/news {"view":"home"} /-->
 </section><!-- /wp:group -->
 <!-- wp:group {"className":"section contact-section","layout":{"type":"default"},"anchor":"kontakt"} --><div id="kontakt" class="wp-block-group section contact-section"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">06 / Dein nächstes Projekt</p><!-- /wp:paragraph -->
@@ -242,6 +242,6 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:paragraph --><p><strong>Dein Projekt beginnt mit einem Gespräch.</strong></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:paragraph --><p>Schreib uns an kontakt@phinix.media oder ruf unter 0176 55376651 an. Janine ist deine Ansprechpartnerin für den Kundenkontakt. Erzähl uns, welche Leistung du brauchst und was du mit deinem Auftritt erreichen möchtest.</p><!-- /wp:paragraph -->
-<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media">Projekt per E-Mail besprechen ↗</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
+<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media">Projekt per E-Mail besprechen</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 </div><!-- /wp:group --><!-- wp:html --><figure class="contact-portrait"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-close-portrait.webp' ) ); ?>" alt="Porträt von Janine, Ansprechpartnerin für Kundenkontakt" width="900" height="900" loading="lazy" decoding="async"></figure><!-- /wp:html --></div><!-- /wp:group -->
 </div><!-- /wp:group -->

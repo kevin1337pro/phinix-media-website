@@ -43,6 +43,7 @@ function phinix_news_topic( $post ) {
     $topics = array(
         'markenidentitaet-wiedererkennung' => 'Branding',
         'virtuelle-rundgaenge-branchen' => '3D-Rundgänge',
+        'echo-3-meshes-iphone-3d-scan' => '3D-Rundgänge',
         'digitale-aussenwerbung-gladbeck-phinix-screens' => 'Digital Signage',
         'impressum-pruefen-website-check' => 'Website prüfen',
     );

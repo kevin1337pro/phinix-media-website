@@ -1,6 +1,6 @@
 # PHINIX.MEDIA – Website-Relaunch
 
-Stand: 01.12.2026 · Eigenes WordPress-Block-Theme 0.12.2 · statische Vorschau und Produktions-Export für Docker.
+Stand: 07.12.2026 · Eigenes WordPress-Block-Theme 0.13.0 · statische Vorschau und Produktions-Export für Docker.
 
 **DEIN UNTERNEHMEN. UNÜBERSEHBAR.**
 
@@ -47,7 +47,7 @@ ZIP und Vorschauen liegen lokal in `output/` und werden nicht in Git gespeichert
 
 ## Prüfstand
 
-Version 0.12.2: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und vier redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
+Version 0.13.0: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und fünf redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
 
 Vorheriger visueller Prüfstand:
 

@@ -1,0 +1,50 @@
+<!-- wp:paragraph {"className":"service-lead"} -->
+<p class="service-lead">Freitag kommt die neue Lieferung Jazzplatten. Im Laden fehlt ein Tisch, auf dem man in Ruhe durch die Hüllen blättern kann. Zwischen Regal und Betonsäule wäre noch Platz. Die Inhaberin unseres fiktiven Plattenladens zieht ihr iPhone aus der Tasche. Kann sie den Tisch schon einmal zur Probe aufstellen, bevor sie ihn bestellt?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[phinix_theme_picture name="echo-3-plattenladen.webp" alt="Holzkiste mit Schallplatten neben einer Betonsäule. Orange Dreiecke markieren die Oberfläche der Kiste und einen Teil des Bodens." caption="Illustration unseres fiktiven Plattenladens. Folge einer orangefarbenen Kante von der Vorderseite der Kiste bis zum Boden." class="article-lead-visual" priority="high"]
+<!-- /wp:shortcode -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Was das iPhone über den Raum erfährt</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Stell dich vor die Kiste und geh einen Schritt nach rechts. Die nahen Plattenhüllen schieben sich vor dem weit entfernten Regal scheinbar stärker zur Seite. Aus solchen Verschiebungen lässt sich Tiefe ableiten. Deshalb lohnt es sich, beim Aufnehmen um die Kiste herumzugehen. Wer sich nur auf der Stelle dreht, sieht die Rückseite auch nach einer ganzen Umdrehung noch nicht.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Echo-3 von SpAItial rekonstruiert aus einer räumlichen iPhone-Aufnahme eine Szene mit metrischem Maßstab. Für die Ansicht nutzt es <strong>Gaussian Splatting</strong>. Stell dir viele kleine, halbtransparente Farbflecken im Raum vor. Jeder hat eine Position, Ausdehnung und Ausrichtung. Auf dem Bildschirm überlagern sie sich. So kann beim Vorbeigehen sogar der Glanz einer Plattenhülle je nach Blickwinkel anders aussehen. <a href="https://spaitial.ai/blog/echo-3-release">So beschreibt SpAItial Echo-3</a>. <a href="https://arxiv.org/abs/2308.04079">Die Forschungsarbeit zu 3D Gaussian Splatting</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Der Ast im Holz ist ein guter Test</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Für den neuen Tisch brauchen wir eine Fläche, auf der seine Beine stehen können. Hier hilft ein <strong>Mesh</strong>, ein Netz aus Eckpunkten, Kanten und Flächen. Schon zwei Dreiecke mit einer gemeinsamen Diagonale können eine rechteckige, ebene Tischplatte bilden. Auf diese Fläche legt die Software ein Bild der Holzmaserung. Sogenannte UV-Koordinaten legen fest, welcher Ausschnitt des Bildes auf welchem Dreieck sitzt.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Probier in einem 3D-Editor wie Blender etwas aus. Such dir ein Astloch in der Holzfront und schalte die Textur aus. Verschwindet das Astloch auf einer glatten Fläche, steckte es im Bild. Bleibt beim Blick von der Seite eine Vertiefung, steckt sie auch in der Form. Genauso lässt sich prüfen, ob der dunkle Streifen unter einem Regal im Modell ein Spalt ist oder ein auf die Fläche gebackener Schatten.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Seit dem 1. Dezember 2026 kann <strong>Echo-3 Mesh</strong> aus einer vorhandenen Echo-3-Aufnahme ein solches texturiertes Dreiecksnetz erzeugen. Für den Laden genügt also dieselbe Aufnahme. Die einfachere Kollisionsgeometrie des Rundgangs hat eine andere Aufgabe. Sie hilft dabei, dass die virtuelle Kamera beim Gang durch den Laden an der Kiste hängen bleibt. <a href="https://spaitial.ai/blog/echo-3-mesh-release">SpAItials Ankündigung zu Echo-3 Mesh</a>. <a href="https://docs.spaitial.ai/create/echo-3-mesh">Dokumentation zu Geometrie, Texturen und Export</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Was zwischen Regal und Säule wirklich frei ist</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Für die Aufnahme geht die Inhaberin einmal um den geplanten Stellplatz. Sie erfasst die Säule von beiden Seiten, geht für den vorspringenden Sockel in die Knie und hält ein Stück der gerade aufgenommenen Umgebung im nächsten Bild. Eine verborgene Rückseite kann Echo-3 plausibel ergänzen. Ob dort eine Steckdose sitzt, erfährt sie erst, wenn sie selbst dahinter schaut. <a href="https://spaitial.ai/blog/capture-guide">SpAItials Leitfaden für die Aufnahme</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Angenommen, das Modell zeigt an der engsten Stelle 1,70 Meter und der neue Tisch ist 90 Zentimeter breit. Rechnerisch bleiben 80 Zentimeter. Jetzt kommt der Teil, den die Subtraktion auslässt. Öffne im echten Laden die unterste Schublade und lass jemanden vor der gedachten Tischkante in einer Platte blättern. Wo kommt eine zweite Person noch vorbei? Miss genau dort mit dem Maßband nach. Der Maßstab hilft beim Entwurf. Die Messung vor Ort entscheidet über die Bestellung.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Was kommt auf die Website?</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Wer vor dem Besuch durch die Kisten stöbern möchte, bekommt mit dem Splat einen Eindruck vom Ladenlicht und den glänzenden Hüllen. Wer zwei Tischpositionen vergleichen will, kann das Mesh als GLB in Blender öffnen und einen einfachen Quader mit den echten Tischmaßen verschieben. Dasselbe Dateiformat lässt sich in einem passenden 3D-Viewer im Browser anzeigen. Welche Entscheidung Besucher bei einem virtuellen Besuch treffen sollen, zeigen weitere <a href="/virtuelle-rundgaenge-branchen/">Beispiele für 3D-Rundgänge</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Und der Plattentisch? Kleb seinen Umriss einmal mit Kreppband auf den Ladenboden. Stell dich mit deiner Lieblingsplatte in der Hand davor. Jetzt hast du einen direkten Vergleich für deinen digitalen Entwurf – und merkst beim Umdrehen sofort, ob dein Ellbogen die Säule streift.</p>
+<!-- /wp:paragraph -->
