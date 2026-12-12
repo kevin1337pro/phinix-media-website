@@ -14,7 +14,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:html -->
 <?php phinix_kontur_icon( 'standort', 'dunkel', 28 ); ?>
 <!-- /wp:html -->
-<!-- wp:paragraph --><p><strong>Phinix Media</strong><br>Buerelterstraße 27 · 45896 Gelsenkirchen<br>Für Unternehmen in <?php echo esc_html( phinix_service_area_text() ); ?></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><strong>PHINIX.MEDIA · Kevin Stumpe</strong><br>Buerelterstraße 27 · 45896 Gelsenkirchen<br>Für Unternehmen in <?php echo esc_html( phinix_service_area_text() ); ?></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"footer-detail","layout":{"type":"default"}} -->
 <div class="wp-block-group footer-detail">

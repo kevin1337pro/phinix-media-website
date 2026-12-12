@@ -8,6 +8,15 @@ add_action( 'after_setup_theme', function () {
     add_editor_style( 'assets/theme.css' );
 } );
 
+add_action( 'wp_head', function () {
+    if ( has_site_icon() ) { return; }
+    ?>
+    <link rel="icon" type="image/png" sizes="96x96" href="<?php echo esc_url( get_theme_file_uri( 'assets/icons/favicon-96.png' ) ); ?>">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="<?php echo esc_url( get_theme_file_uri( 'assets/icons/favicon.svg' ) ); ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( get_theme_file_uri( 'assets/icons/apple-touch-icon.png' ) ); ?>">
+    <?php
+} );
+
 add_action( 'wp_enqueue_scripts', function () {
     $version = wp_get_theme()->get( 'Version' );
     $style_file = get_theme_file_path( 'assets/theme.css' );

@@ -1,6 +1,6 @@
 # PHINIX.MEDIA – Website-Relaunch
 
-Stand: 07.12.2026 · Eigenes WordPress-Block-Theme 0.13.0 · statische Vorschau und Produktions-Export für Docker.
+Stand: 12.12.2026 · Eigenes WordPress-Block-Theme 0.14.0 · statische Vorschau und Produktions-Export für Docker.
 
 **DEIN UNTERNEHMEN. UNÜBERSEHBAR.**
 
@@ -8,10 +8,10 @@ Stand: 07.12.2026 · Eigenes WordPress-Block-Theme 0.13.0 · statische Vorschau 
 
 - Individuelles Theme für WordPress.com mit lokal eingebundener Bebas Neue und eigenem animiertem Hero.
 - Websites, Branding, Print, Marketing/Content und Google-SEO; PHINIX.SCREENS ergänzend.
-- Kevin und Janine mit Janines bestätigter Rolle: Sales Managerin, Designerin und Kundenkontakt.
+- Kevin Stumpe ist Inhaber und Vertragspartner. Janine Machmüller übernimmt als selbstständige Kooperationspartnerin Kundenkontakt und Design.
 - Bearbeitbare Block-Patterns, Startseite, allgemeine Seiten/Beiträge, Index und 404.
 - Acht gelieferte Team- und Markenmotive sind als WebP ohne EXIF-/XMP-/IPTC-Metadaten in Hero-/Arbeiten-, Team-, Prozess- und Kontaktkontext eingebaut; reale Kundenreferenzen fehlen weiterhin.
-- Ein eigenständiger Artikel erklärt digitale Außenwerbung und verlinkt auf https://www.phinix-screens.com/. Direkter Kontakt über kontakt@phinix.media und die öffentliche Telefonnummer.
+- Der Digital-Signage-Ratgeber beschreibt die Planung im Ruhrgebiet, am Niederrhein und im Münsterland. Der Echo-3-Beitrag zeigt eine virtuelle Hausbesichtigung mit einer Beispielrechnung. **Design → Phinix einrichten** aktualisiert die Originalbeiträge aus Version 0.13 und die vom Theme erstellten, unveränderten Rechtstexte.
 - Der Leistungskompass enthält den neuen Bereich „Website prüfen“ mit einem rechtlich eingeordneten Impressums-Faktencheck, einer Checkliste und einer direkten WhatsApp-Anfrage.
 - Fünf gelieferte Phinix-Wallpaper prägen als responsive Motive die drei Hero-Slider-Szenen; zwei ergänzende Motive visualisieren den Website-Check im Artikel und auf der Startseite.
 - Die 21 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Im Footer verlinken fünf davon auf X (PHINIX.SCREENS), Instagram, WhatsApp, Facebook und Kevin Stumpes LinkedIn-Profil. Die Icons werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder. Janine und Kevin haben im Footer jeweils eine eigene Reihe mit fünf Icons. Persönliche Profiladressen lassen sich unter **Einstellungen → Allgemein** pro Person und Kanal eintragen. Bis dahin zeigt der Footer das jeweilige Icon ohne Link.
@@ -47,7 +47,7 @@ ZIP und Vorschauen liegen lokal in `output/` und werden nicht in Git gespeichert
 
 ## Prüfstand
 
-Version 0.13.0: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und fünf redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
+Version 0.14.0: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und fünf redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
 
 Vorheriger visueller Prüfstand:
 

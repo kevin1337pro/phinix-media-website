@@ -15,6 +15,7 @@ function phinix_theme_picture_shortcode( $attributes ) {
     $images = array(
         'phinix-brand-stage.webp' => array( 'people', 1600, 900 ),
         '3d-stadionmodell.webp' => array( 'articles', 1440, 810 ),
+        'echo-3-hausbesichtigung.webp' => array( 'articles', 1440, 810 ),
         'echo-3-plattenladen.webp' => array( 'articles', 1440, 810 ),
         'markenidentitaet-roesterei.webp' => array( 'articles', 1440, 810 ),
         'markenidentitaet-kontaktpunkte.webp' => array( 'articles', 1440, 810 ),
@@ -67,7 +68,7 @@ function phinix_screens_story_shortcode() {
         <div class="screens-story__head">
             <p class="eyebrow">PHINIX.SCREENS / SO FUNKTIONIERT ES</p>
             <h2 id="screens-story-title">BUCHEN.<br>SCANNEN.<br><em>AUFFALLEN.</em></h2>
-            <p>Eine kurze Szene zeigt den ganzen Weg: ankommen, QR-Code scannen und den eigenen Spot direkt auf dem Display erleben.</p>
+            <p>In diesem Beispiel öffnet ein Kunde die Buchung per QR-Code und sieht seinen freigegebenen Spot auf dem Display.</p>
         </div>
         <div class="screens-story__stage" data-screens-story>
             <p class="screen-reader-text">Eine Person geht mit einem Smartphone zu einem Digital-Signage-Display, scannt den QR-Code, sieht den Werbespot auf dem Screen und springt vor Freude.</p>
@@ -88,7 +89,7 @@ function phinix_screens_story_shortcode() {
                     <div class="screens-story__screen">
                         <div class="screens-story__idle"><span>PHINIX.</span><strong>SCREENS</strong><small>DEINE STADT. DEINE BÜHNE.</small></div>
                         <div class="screens-story__qr"><img src="' . esc_url( $qr_code ) . '" alt="" width="512" height="512" loading="lazy" decoding="async"></div>
-                        <div class="screens-story__ad"><small>NEU IN GLADBECK</small><strong>DEIN<br>ANGEBOT.</strong><b>JETZT ENTDECKEN</b></div>
+                        <div class="screens-story__ad"><small>NEU IN DER NÄHE</small><strong>DEIN<br>ANGEBOT.</strong><b>JETZT ENTDECKEN</b></div>
                         <div class="screens-story__flash"></div>
                     </div>
                     <div class="screens-story__stand"></div>
@@ -118,21 +119,21 @@ add_filter( 'the_content', function ( $content ) {
 
 function phinix_screens_article_content() {
     return '<!-- wp:shortcode -->[phinix_article_meta]<!-- /wp:shortcode -->
-<!-- wp:paragraph {"className":"service-lead"} --><p class="service-lead">Digitale Außenwerbung bringt eine Botschaft auf Displays im öffentlichen Raum. PHINIX.SCREENS beschreibt dafür eine Plattform, über die Unternehmen in Gladbeck einen Standort und eine Ausspielung wählen, ihr Motiv hochladen und die Kampagne nach Freigabe ausspielen lassen können.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"service-lead"} --><p class="service-lead">Würdest du für eine Schüssel Suppe von Essen nach Gladbeck fahren? Und für ein Konzert deiner Lieblingsband? Phinix Media plant und gestaltet digitale Außenwerbung für das Ruhrgebiet, den Niederrhein und das Münsterland. Welche Displays zu deinem Termin buchbar sind, prüfst du bei PHINIX.SCREENS.</p><!-- /wp:paragraph -->
 <!-- wp:shortcode -->[phinix_screens_story]<!-- /wp:shortcode -->
 <!-- wp:shortcode -->[phinix_theme_picture name="phinix-brand-stage.webp" alt="Inszeniertes Phinix Media Markenmotiv mit Kevin und Janine" class="article-lead-visual"]<!-- /wp:shortcode -->
-<!-- wp:heading --><h2 class="wp-block-heading">Was ist digitale Außenwerbung?</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Digital Out of Home, kurz DOOH, bezeichnet digitale Werbeflächen außerhalb der eigenen Website und Social-Media-Kanäle. Dazu zählen Stadt-Displays und andere Digital-Signage-Flächen. Motive lassen sich zeitlich planen und ohne einen neuen Plakatdruck wechseln. Das macht lokale Werbung beispielsweise für Angebote, Veranstaltungen, Neueröffnungen oder freie Termine interessant.</p><!-- /wp:paragraph -->
-<!-- wp:heading --><h2 class="wp-block-heading">So beschreibt PHINIX.SCREENS den Ablauf</h2><!-- /wp:heading -->
-<!-- wp:list {"ordered":true} --><ol class="wp-block-list"><!-- wp:list-item --><li><strong>Standort und Zeitraum wählen:</strong> Auf der Plattform wird eine passende digitale Werbefläche in Gladbeck ausgewählt.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Motiv hochladen:</strong> Je nach Buchung wird ein Bild oder Video für das vorgesehene Display bereitgestellt.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Prüfung und Ausspielung:</strong> Nach Autorisierung und Freigabe läuft das Motiv im gebuchten Zeitraum.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Kampagne auswerten:</strong> Die Plattform beschreibt Analytics und Reporting als Teil des Angebots.</li><!-- /wp:list-item --></ol><!-- /wp:list -->
-<!-- wp:paragraph --><p>Die aktuelle Verfügbarkeit, Display-Formate, Freigaberegeln und Preise stehen direkt bei <a href="https://www.phinix-screens.com/">PHINIX.SCREENS – digitale Außenwerbung in Gladbeck</a>. Da sich Standorte und Konditionen ändern können, ist die Plattform die maßgebliche Quelle.</p><!-- /wp:paragraph -->
-<!-- wp:heading --><h2 class="wp-block-heading">Welche lokalen Kampagnen passen auf einen City-Screen?</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Ein Display-Motiv hat nur wenige Sekunden, um verstanden zu werden. Sinnvoll sind eine klare Hauptbotschaft, ein gut sichtbarer Absender und eine eindeutige nächste Handlung. Restaurants und Cafés können auf ein aktuelles Angebot hinweisen. Einzelhandel kann eine Aktion oder neue Kollektion ankündigen. Veranstalter können Termine bekannt machen. Dienstleister können freie Termine oder eine konkrete Leistung in den Mittelpunkt stellen.</p><!-- /wp:paragraph -->
-<!-- wp:heading --><h2 class="wp-block-heading">Phinix Media gestaltet. PHINIX.SCREENS spielt aus.</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Die Werbefläche allein macht noch keine starke Kampagne. Phinix Media kann Botschaft, Layout und passende Bild- oder Videoformate entwickeln. Dabei stimmen wir das Screen-Motiv auf den vorhandenen Markenauftritt und weitere Kanäle ab. So können <a href="/branding/">Branding und Corporate Design</a>, <a href="/marketing-content/">Marketing und Content</a> sowie digitale Außenwerbung zusammenarbeiten.</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p>Wichtig bleibt die Trennung: Phinix Media plant und gestaltet den vereinbarten Auftritt. Buchbare Standorte, Zeiten und technische Vorgaben werden bei PHINIX.SCREENS geprüft.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2 class="wp-block-heading">Was unterscheidet Digital Signage und DOOH?</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p><strong>Digital Signage</strong> umfasst digital gesteuerte Bildschirme, etwa eine Speisekarte im Café oder eine Anzeigetafel im Foyer. Läuft ein Werbespot auf einem öffentlich zugänglichen Bildschirm, zum Beispiel in der Fußgängerzone, spricht man von digitaler Außenwerbung oder <strong>Digital Out of Home (DOOH)</strong>. Je nach Buchung kannst du das Motiv nach Tageszeit wechseln.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2 class="wp-block-heading">Wie weit reicht das Einzugsgebiet deiner Kampagne?</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p><strong>Mittagspause in Gladbeck.</strong> Stell dir ein Café vor, das um zwölf noch freie Tische hat. Auf einem Bildschirm um die Ecke steht „Heute Kürbissuppe · bis 14 Uhr · nächste Straße links“. Schon in den Nachbarstädten Bottrop, Dorsten, Essen und Gelsenkirchen würde die Wegbeschreibung ins Leere führen. Hier zählt der tatsächliche Fußweg vom Display bis zur Tür.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><strong>Ein Konzert in Bochum.</strong> Kommen die Gäste laut Vorverkauf auch aus Herne und dem Kreis Recklinghausen, etwa aus Herten oder Marl, lohnt sich ein Blick auf ihre Wege durch die Region. Hier gehören Band, Datum, Spielort und die kurze Adresse zum Ticketshop aufs Motiv. Ein QR-Code eignet sich dort, wo Menschen in Ruhe stehen bleiben können.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><strong>Ein Handwerksbetrieb mit mehreren Teams.</strong> Ein Team übernimmt Aufträge in Oberhausen und Duisburg, ein zweites fährt am Niederrhein nach Wesel und Moers, ein drittes ins Münsterland nach Borken und Coesfeld. Jedes Team bekommt ein eigenes Motiv mit einer kurzen Webadresse. Über die passende <a href="/webdesign/">Landingpage</a> erreichen Anfragen direkt die zuständige Mannschaft.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2 class="wp-block-heading">Wo kann ich einen Bildschirm buchen und was kostet das?</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Die genannten Orte sind Beispiele für die Kampagnenplanung. Prüfe bei <a href="https://www.phinix-screens.com/">PHINIX.SCREENS</a> die verfügbaren Standorte, Zeiträume und Preise. Vergleiche bei zwei Angeboten auch die Länge des Spots und wie oft er im gewünschten Zeitfenster läuft. Für das Café wäre eine Ausspielung nach 14 Uhr selbst zum halben Preis zu spät.</p><!-- /wp:paragraph -->
+<!-- wp:heading --><h2 class="wp-block-heading">Wie entsteht dein Werbespot?</h2><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Phinix Media gestaltet dein Motiv im passenden Hoch- oder Querformat. Wir stimmen Schrift, Farbe und Bild auf dein <a href="/branding/">Corporate Design</a> ab und entwickeln auf Wunsch eine <a href="/marketing-content/">begleitende Social-Media-Kampagne</a>. Du lädst das fertige Bild oder Video bei PHINIX.SCREENS hoch. Nach der Freigabe läuft der Spot im gebuchten Zeitraum.</p><!-- /wp:paragraph -->
 <!-- wp:heading --><h2 class="wp-block-heading">Was wir für ein Screen-Motiv brauchen</h2><!-- /wp:heading -->
-<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Ziel der Kampagne und gewünschter Zeitraum.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Produkt, Angebot oder Veranstaltung mit den finalen Angaben.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Logo und vorhandene Markenfarben in geeigneter Qualität.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Freigegebenes Bild- oder Videomaterial.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Das aktuelle Display-Format und die technischen Vorgaben der Plattform.</li><!-- /wp:list-item --></ul><!-- /wp:list -->
+<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Ziel der Kampagne, gewünschte Orte und Zeitraum.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Produkt, Angebot oder Veranstaltung mit den finalen Angaben.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Logo und vorhandene Markenfarben in geeigneter Qualität.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Freigegebenes Bild- oder Videomaterial.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Das aktuelle Display-Format und die technischen Vorgaben der Plattform.</li><!-- /wp:list-item --></ul><!-- /wp:list -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.phinix-screens.com/">PHINIX.SCREENS besuchen</a></div><!-- /wp:button --><!-- wp:button {"className":"is-style-outline"} --><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media?subject=Screen-Motiv%20anfragen">Screen-Motiv besprechen</a></div><!-- /wp:button --></div><!-- /wp:buttons -->';
 }
 
@@ -233,6 +234,7 @@ function phinix_editorial_articles() {
             'title' => 'Vom Spielertunnel bis zur Hotelsuite – was virtuelle Rundgänge zeigen können',
             'excerpt' => 'Ein Blick vom Tribünensitz beantwortet andere Fragen als ein Drohnenflug. Entdecke, wie Stadien, Hotels, Immobilien und Museen virtuelle Rundgänge einsetzen können.',
             'content' => 'phinix_rundgaenge_article_content',
+            'related_article' => 'echo-3-meshes-iphone-3d-scan',
             'seo_title' => 'Virtuelle Rundgänge für Stadien, Hotels & mehr | Phinix Media',
             'seo_description' => 'Vom Stadion über die Hotelsuite bis zur Werkhalle. Entdecke an konkreten Beispielen, wann sich ein Drohnenfilm, eine 360°-Tour oder ein interaktives 3D-Modell lohnt.',
             'image' => 'assets/images/articles/3d-stadionmodell.webp',
@@ -248,11 +250,11 @@ function phinix_editorial_articles() {
         ),
         'digitale-aussenwerbung-gladbeck-phinix-screens' => array(
             'post_type' => 'page',
-            'title' => 'Digitale Außenwerbung in Gladbeck: So funktioniert PHINIX.SCREENS',
-            'excerpt' => 'Was Digital Signage und DOOH bedeuten, wie PHINIX.SCREENS die Buchung beschreibt und wie Phinix Media ein passendes Screen-Motiv gestaltet.',
+            'title' => 'Digital Signage im Ruhrgebiet – wo lohnt sich dein Werbespot?',
+            'excerpt' => 'Vom Café um die Ecke bis zum Konzert in Bochum. Drei Beispiele zeigen, wie du Ort, Uhrzeit und Motiv für digitale Außenwerbung in deiner Region auswählst.',
             'content' => 'phinix_screens_article_content',
-            'seo_title' => 'Digitale Außenwerbung Gladbeck | PHINIX.SCREENS',
-            'seo_description' => 'Digitale Außenwerbung in Gladbeck: So funktioniert PHINIX.SCREENS – von Standort und Upload bis zur Ausspielung. Plus Gestaltung durch Phinix Media.',
+            'seo_title' => 'Digital Signage im Ruhrgebiet und Umgebung | PHINIX.SCREENS',
+            'seo_description' => 'Digitale Außenwerbung im Ruhrgebiet, am Niederrhein und im Münsterland planen. Drei Beispiele zeigen, wie Standort, Uhrzeit und Werbemotiv zusammenpassen.',
             'image' => 'assets/images/people/phinix-brand-stage.webp',
             'image_width' => 1600,
             'image_height' => 900,
@@ -261,6 +263,9 @@ function phinix_editorial_articles() {
             'about' => array(
                 array( '@type' => 'Thing', 'name' => 'Digitale Außenwerbung' ),
                 array( '@type' => 'Thing', 'name' => 'Digital Signage' ),
+                array( '@type' => 'Place', 'name' => 'Ruhrgebiet' ),
+                array( '@type' => 'Place', 'name' => 'Niederrhein' ),
+                array( '@type' => 'Place', 'name' => 'Münsterland' ),
                 array( '@type' => 'Thing', 'name' => 'PHINIX.SCREENS', 'url' => 'https://www.phinix-screens.com/' ),
             ),
         ),
@@ -284,18 +289,23 @@ function phinix_editorial_articles() {
         ),
         'echo-3-meshes-iphone-3d-scan' => array(
             'post_type' => 'post',
-            'title' => 'Echo-3 und Meshes – passt der Plattentisch in den Laden?',
-            'excerpt' => 'Passt zwischen Plattenregal und Säule noch ein Tisch? Ein fiktiver Laden zeigt, was Echo-3 sichtbar macht und wie du sein Mesh prüfst.',
+            'title' => 'Echo-3 und Meshes – welches Haus passt zu uns?',
+            'excerpt' => 'Drei Häuser und nur ein freier Samstag. Wie eine Familie mit virtuellen Besichtigungen zwei Fahrten spart und ihren Esstisch schon vor dem Umzug zur Probe aufstellt.',
             'content' => 'phinix_echo_3_article_content',
-            'seo_title' => 'Echo-3 und Meshes – vom iPhone-Scan zum 3D-Modell | Phinix Media',
-            'seo_description' => 'Am Beispiel eines Plattenladens lernst du, was Gaussian Splats und Meshes zeigen, wie du einen Raum mit Echo-3 aufnimmst und Maße vor Ort prüfst.',
-            'image' => 'assets/images/articles/echo-3-plattenladen.webp',
+            'related_article' => 'virtuelle-rundgaenge-branchen',
+            'seo_title' => 'Virtuelle Hausbesichtigung mit Echo-3 Mesh | Phinix Media',
+            'seo_description' => 'Drei Immobilien bequem von zu Hause besichtigen. Wie eine Familie mit Echo-3 Mesh ihren Esstisch platziert und im Beispiel 60 Euro und fast vier Stunden spart.',
+            'image' => 'assets/images/articles/echo-3-hausbesichtigung.webp',
             'image_width' => 1440,
             'image_height' => 810,
-            'image_alt' => 'Plattenkiste im Laden mit orangefarbenem Dreiecksnetz über dem Holz und dem Boden',
+            'image_alt' => 'Esszimmer mit Blick in den Garten und orangefarbenem Dreiecksnetz über Tisch, Stuhl und Parkett',
             'schema_type' => 'BlogPosting',
             'about' => array(
+                array( '@type' => 'Thing', 'name' => 'Virtuelle Hausbesichtigung' ),
+                array( '@type' => 'Thing', 'name' => 'Immobilienvermarktung' ),
+                array( '@type' => 'City', 'name' => 'Bottrop' ),
                 array( '@type' => 'Thing', 'name' => 'Echo-3', 'url' => 'https://spaitial.ai/blog/echo-3-release' ),
+                array( '@type' => 'Thing', 'name' => 'Echo-3 Mesh', 'url' => 'https://spaitial.ai/blog/echo-3-mesh-release' ),
                 array( '@type' => 'Thing', 'name' => '3D Gaussian Splatting' ),
                 array( '@type' => 'Thing', 'name' => 'Texturiertes Dreiecksnetz' ),
             ),
@@ -321,10 +331,73 @@ add_action( 'parse_request', function ( $wp ) {
     unset( $wp->query_vars['pagename'], $wp->query_vars['page_id'], $wp->query_vars['error'] );
 }, 1 );
 
+function phinix_article_metadata( $article ) {
+    return array(
+        '_phinix_seo_title' => $article['seo_title'],
+        '_phinix_seo_description' => $article['seo_description'],
+        '_phinix_article' => '1',
+        '_phinix_article_image' => $article['image'],
+        '_phinix_article_image_width' => $article['image_width'],
+        '_phinix_article_image_height' => $article['image_height'],
+        '_phinix_article_image_alt' => $article['image_alt'],
+        '_phinix_article_schema_type' => $article['schema_type'],
+        '_phinix_article_about' => wp_json_encode( $article['about'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
+        '_phinix_article_mentions' => wp_json_encode( $article['mentions'] ?? array(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
+    );
+}
+
+// Only the explicit setup action upgrades installed articles. A custom body may
+// describe a different subject, so keep its title, artwork and search data together.
+function phinix_upgrade_article_defaults( $post, $article, $old ) {
+    if ( $post->post_type !== $article['post_type'] || ! current_user_can( 'edit_post', $post->ID ) ) { return 0; }
+    $content = call_user_func( $article['content'] );
+    if ( ! $content ) { return new WP_Error( 'phinix_article_missing', 'Artikelinhalt fehlt.' ); }
+
+    $changes = array();
+    if ( $post->post_content !== $content ) {
+        if ( hash( 'sha256', $post->post_content ) !== $old['content_sha256'] ) { return 0; }
+        $changes['post_content'] = $content;
+    }
+    foreach ( array( 'post_title' => 'title', 'post_excerpt' => 'excerpt' ) as $field => $key ) {
+        if ( $post->$field === $old[ $key ] && $post->$field !== $article[ $key ] ) {
+            $changes[ $field ] = $article[ $key ];
+        }
+    }
+
+    // Rechecking each value also repairs interrupted upgrades on the next run.
+    $previous = phinix_article_metadata( array_replace( $article, $old ) );
+    $metadata = phinix_article_metadata( $article );
+    $image = get_post_meta( $post->ID, '_phinix_article_image', true );
+    if ( $image && $image !== $previous['_phinix_article_image'] && $image !== $article['image'] ) {
+        unset( $metadata['_phinix_article_image_alt'] );
+    }
+    foreach ( $metadata as $key => $value ) {
+        $stored = get_post_meta( $post->ID, $key, true );
+        if ( ! metadata_exists( 'post', $post->ID, $key ) || ( $stored === $previous[ $key ] && $stored !== $value ) ) {
+            $changes['meta_input'][ $key ] = $value;
+        }
+    }
+    if ( ! $changes ) { return 0; }
+    $changes['ID'] = $post->ID;
+    return wp_update_post( wp_slash( $changes ), true );
+}
+
 function phinix_install_editorial_articles( $status = 'draft' ) {
     $result = array( 'created' => array(), 'skipped' => array(), 'errors' => array() );
+    $previous = json_decode( file_get_contents( get_theme_file_path( 'content/article-defaults-0.13.json' ) ), true );
     foreach ( phinix_editorial_articles() as $slug => $article ) {
         $post = get_page_by_path( $slug, OBJECT, array( 'page', 'post' ) );
+        if ( $post && isset( $previous[ $slug ] ) && '1' === get_post_meta( $post->ID, '_phinix_article', true ) ) {
+            $updated = phinix_upgrade_article_defaults( $post, $article, $previous[ $slug ] );
+            if ( is_wp_error( $updated ) ) {
+                $result['errors'][] = $updated->get_error_message();
+            } elseif ( $updated ) {
+                $result['updated'][] = $slug;
+            } else {
+                $result['skipped'][] = $slug;
+            }
+            continue;
+        }
         if ( $post ) {
             $id = $post->ID;
             $result['skipped'][] = $slug;
@@ -343,19 +416,7 @@ function phinix_install_editorial_articles( $status = 'draft' ) {
             }
             $result['created'][] = $slug;
         }
-        $metadata = array(
-            '_phinix_seo_title' => $article['seo_title'],
-            '_phinix_seo_description' => $article['seo_description'],
-            '_phinix_article' => '1',
-            '_phinix_article_image' => $article['image'],
-            '_phinix_article_image_width' => $article['image_width'],
-            '_phinix_article_image_height' => $article['image_height'],
-            '_phinix_article_image_alt' => $article['image_alt'],
-            '_phinix_article_schema_type' => $article['schema_type'],
-            '_phinix_article_about' => wp_json_encode( $article['about'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
-            '_phinix_article_mentions' => wp_json_encode( isset( $article['mentions'] ) ? $article['mentions'] : array(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
-        );
-        foreach ( $metadata as $key => $value ) {
+        foreach ( phinix_article_metadata( $article ) as $key => $value ) {
             if ( '' === get_post_meta( $id, $key, true ) ) { update_post_meta( $id, $key, $value ); }
         }
     }

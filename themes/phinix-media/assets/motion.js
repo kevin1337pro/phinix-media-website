@@ -136,7 +136,7 @@
     'Der Kunde nähert sich dem gebuchten Display.',
     'Das Smartphone erkennt den QR-Code.',
     'Der Werbespot wird auf dem Screen freigeschaltet.',
-    'Kampagne live – sichtbar mitten in Gladbeck.'
+    'Dein Spot läuft auf dem gebuchten Display.'
   ];
   if (!person || !shadow || walkFrames.length !== 8) return;
 

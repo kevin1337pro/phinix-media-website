@@ -28,9 +28,9 @@ EXPECTED_BASE = PUBLIC_URL if PRODUCTION else (PREVIEW_URL if STATIC else ORIGIN
 
 PAGES = json.loads((ROOT / "themes/phinix-media/content/seo-pages.json").read_text())
 ECHO_SLUG = "echo-3-meshes-iphone-3d-scan"
-ECHO_TITLE = "Echo-3 und Meshes – passt der Plattentisch in den Laden?"
+ECHO_TITLE = "Echo-3 und Meshes – welches Haus passt zu uns?"
 ECHO_PUBLISHED = datetime(2026, 12, 7, 10, 0)
-ECHO_IMAGE = "/wp-content/themes/phinix-media/assets/images/articles/echo-3-plattenladen.webp"
+ECHO_IMAGE = "/wp-content/themes/phinix-media/assets/images/articles/echo-3-hausbesichtigung.webp"
 ARROW_GLYPH = re.compile(r"[\u2190-\u21ff\u2794-\u27be\u27f0-\u27ff]")
 ARTICLES = {
     ECHO_SLUG: "BlogPosting",
@@ -394,6 +394,16 @@ for slug in SLUGS:
     text = " ".join(page.text)
     assert "Buerelterstraße 27" in text and "kontakt@phinix.media" in text
     assert "aggregateRating" not in raw and "FAQPage" not in raw
+    assert organization["legalName"] == "Kevin Stumpe", path
+    assert organization["contactPoint"]["email"] == "janine@phinix.media", path
+    if STATIC:
+        icons = {urlparse(link["href"]).path for link in page.links if link.get("rel") in ("icon", "apple-touch-icon")}
+        for name in ("favicon.svg", "favicon-96.png", "apple-touch-icon.png"):
+            icon = "/wp-content/themes/phinix-media/assets/icons/" + name
+            assert icon in icons and (STATIC_ROOT / icon.lstrip("/")).is_file(), (path, icon)
+    if slug == "impressum":
+        assert all(term in text for term in ("Kevin Stumpe", "Einzelunternehmen", "DE369075395", "§ 18 Abs. 2", "Janine Machmüller", "Kooperationspartnerin")), path
+        assert any(a.get("href") == "mailto:janine@phinix.media" for a in page.anchors), path
 
     if slug in {"", "news"}:
         listed_paths = [card["path"] for card in page.news_cards]
@@ -445,6 +455,7 @@ for slug in SLUGS:
         assert article.get("about")
         if slug == ECHO_SLUG:
             assert_echo_image(page, path)
+            assert all(term in text for term in ("60 Euro Fahrtkosten", "3 Stunden und 45 Minuten", "Reihenhaus in Bottrop")), path
             assert page.headings[0] == article["headline"] == ECHO_TITLE, (path, page.headings, article["headline"])
             assert article["image"] == EXPECTED_BASE + ECHO_IMAGE and meta_values(page, "property", "og:image") == [article["image"]], path
             sources = {link.get("href", "").rstrip("/") for link in page.anchors}
@@ -467,6 +478,8 @@ for slug in SLUGS:
             assert any(urlparse(a.get("href", "")).path == "/branding/" for a in page.anchors), path
         if slug == "digitale-aussenwerbung-gladbeck-phinix-screens":
             assert any(item.get("href") == "https://www.phinix-screens.com/" for item in page.anchors)
+            planning = next(item for item in article["mentions"] if item["@type"] == "Service")
+            assert {area["name"] for area in planning["areaServed"]} == {"Ruhrgebiet", "Niederrhein", "Münsterland"}
             assert all(
                 term in text
                 for term in (
@@ -475,7 +488,9 @@ for slug in SLUGS:
                     "digitale Außenwerbung",
                     "Digital Signage",
                     "DOOH",
-                    "Gladbeck",
+                    "Ruhrgebiet",
+                    "Niederrhein",
+                    "Münsterland",
                     "Phinix Media gestaltet",
                 )
             )

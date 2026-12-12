@@ -28,6 +28,8 @@ function phinix_business_data() {
     // No opening hours, walk-in availability, extra branches or review scores asserted.
     return array(
         'name' => 'Phinix Media', 'city' => 'Gelsenkirchen',
+        'owner' => 'Kevin Stumpe', 'vat_id' => 'DE369075395',
+        'partner' => 'Janine Machmüller', 'partner_email' => 'janine@phinix.media',
         'street' => 'Buerelterstraße 27', 'postal_code' => '45896', 'country' => 'DE',
         'phone' => '+4917655376651', 'phone_display' => '0176 55376651',
         'email' => 'kontakt@phinix.media', 'areas' => array( 'Gelsenkirchen', 'Gladbeck', 'Bottrop', 'Dorsten', 'Bochum' ),
@@ -51,7 +53,7 @@ function phinix_seo_page_data() {
     if ( is_front_page() && ! is_paged() ) {
         return array(
             'title' => 'Werbeagentur in Gelsenkirchen für das Ruhrgebiet | Phinix Media',
-            'description' => 'Webdesign, Branding und lokales Marketing für Unternehmen in ' . phinix_service_area_text() . '. Sprich mit Janine über dein Projekt.',
+            'description' => 'Webdesign, Branding, SEO und Digital Signage aus Gelsenkirchen. Kevin Stumpe und Janine Machmüller planen mit dir den Auftritt deines Unternehmens im Ruhrgebiet.',
             'url' => home_url( '/' ), 'name' => 'Phinix Media – Design, Web und Marketing',
         );
     }
@@ -132,6 +134,12 @@ add_action( 'wp_head', function () {
     $org = array(
         '@type' => 'LocalBusiness', '@id' => $home . '#organization',
         'name' => $business['name'], 'url' => $home,
+        'legalName' => $business['owner'],
+        'description' => 'Werbeagentur von Kevin Stumpe in Gelsenkirchen für Webdesign, Branding und Marketing in Kooperation mit der selbstständigen Designerin Janine Machmüller.',
+        'contactPoint' => array(
+            '@type' => 'ContactPoint', 'contactType' => 'Kundenbetreuung',
+            'name' => $business['partner'], 'email' => $business['partner_email'],
+        ),
         'telephone' => $business['phone'], 'email' => $business['email'],
         'logo' => phinix_absolute_theme_file_uri( 'assets/images/phinix-symbol-white.svg' ),
         'image' => phinix_absolute_theme_file_uri( 'assets/images/people/kevin-janine-dark.webp' ),
@@ -143,7 +151,9 @@ add_action( 'wp_head', function () {
     if ( $instagram ) { $org['sameAs'] = array( esc_url_raw( $instagram ) ); }
     $webpage = array( '@type' => 'WebPage', '@id' => $data['url'] . '#webpage', 'url' => $data['url'], 'name' => $data['name'], 'description' => $data['description'], 'inLanguage' => 'de-DE', 'isPartOf' => array( '@id' => $home . '#website' ) );
     $graph = array( $org, array( '@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home, 'name' => 'Phinix Media', 'inLanguage' => 'de-DE', 'publisher' => array( '@id' => $home . '#organization' ) ) );
-    if ( ! is_front_page() ) {
+    if ( is_front_page() ) {
+        $webpage['mainEntity'] = array( '@id' => $org['@id'] );
+    } else {
         $webpage['breadcrumb'] = array( '@id' => $data['url'] . '#breadcrumb' );
         $graph[] = array( '@type' => 'BreadcrumbList', '@id' => $data['url'] . '#breadcrumb', 'itemListElement' => array(
             array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Startseite', 'item' => $home ),
@@ -168,6 +178,7 @@ add_action( 'wp_head', function () {
             $article = array(
                 '@type' => $schema_type, '@id' => $article_id, 'url' => $data['url'],
                 'headline' => $data['name'], 'description' => $data['description'],
+                'inLanguage' => 'de-DE', 'articleSection' => phinix_news_topic( get_post( $data['id'] ) ),
                 'datePublished' => get_the_date( DATE_W3C, get_queried_object_id() ),
                 'dateModified' => get_the_modified_date( DATE_W3C, get_queried_object_id() ),
                 'image' => $image_path ? phinix_absolute_theme_file_uri( $image_path ) : ( get_the_post_thumbnail_url( $data['id'], 'large' ) ?: phinix_absolute_theme_file_uri( 'assets/images/people/phinix-brand-stage.webp' ) ),
@@ -176,6 +187,19 @@ add_action( 'wp_head', function () {
                 'mainEntityOfPage' => array( '@id' => $data['url'] . '#webpage' ),
             );
             if ( $about ) { $article['about'] = $about; }
+            if ( is_page( 'digitale-aussenwerbung-gladbeck-phinix-screens' ) ) {
+                // These regions describe campaign planning, not the inventory of bookable displays.
+                $regions = array_values( array_filter( $about, static function ( $topic ) {
+                    return ( $topic['@type'] ?? '' ) === 'Place';
+                } ) );
+                if ( $regions ) {
+                    $mentions[] = array(
+                        '@type' => 'Service', 'name' => 'Planung und Gestaltung von digitaler Außenwerbung',
+                        'serviceType' => 'Digital Signage', 'areaServed' => $regions,
+                        'provider' => array( '@id' => $org['@id'] ),
+                    );
+                }
+            }
             if ( $mentions ) { $article['mentions'] = $mentions; }
             $graph[] = $article;
         }

@@ -1,0 +1,28 @@
+{
+  "digitale-aussenwerbung-gladbeck-phinix-screens": {
+    "content_sha256": "fcd9e0ec47b1f36a4087bbbed621564b6469c8a6131527858514cc3fe2f11b1d",
+    "title": "Digitale Außenwerbung in Gladbeck: So funktioniert PHINIX.SCREENS",
+    "excerpt": "Was Digital Signage und DOOH bedeuten, wie PHINIX.SCREENS die Buchung beschreibt und wie Phinix Media ein passendes Screen-Motiv gestaltet.",
+    "seo_title": "Digitale Außenwerbung Gladbeck | PHINIX.SCREENS",
+    "seo_description": "Digitale Außenwerbung in Gladbeck: So funktioniert PHINIX.SCREENS – von Standort und Upload bis zur Ausspielung. Plus Gestaltung durch Phinix Media.",
+    "about": [
+      { "@type": "Thing", "name": "Digitale Außenwerbung" },
+      { "@type": "Thing", "name": "Digital Signage" },
+      { "@type": "Thing", "name": "PHINIX.SCREENS", "url": "https://www.phinix-screens.com/" }
+    ]
+  },
+  "echo-3-meshes-iphone-3d-scan": {
+    "content_sha256": "411d5292f0143b13f5aa0e75c1682c0f7f5242343352d6c307d1c64e294b512d",
+    "title": "Echo-3 und Meshes – passt der Plattentisch in den Laden?",
+    "excerpt": "Passt zwischen Plattenregal und Säule noch ein Tisch? Ein fiktiver Laden zeigt, was Echo-3 sichtbar macht und wie du sein Mesh prüfst.",
+    "seo_title": "Echo-3 und Meshes – vom iPhone-Scan zum 3D-Modell | Phinix Media",
+    "seo_description": "Am Beispiel eines Plattenladens lernst du, was Gaussian Splats und Meshes zeigen, wie du einen Raum mit Echo-3 aufnimmst und Maße vor Ort prüfst.",
+    "image": "assets/images/articles/echo-3-plattenladen.webp",
+    "image_alt": "Plattenkiste im Laden mit orangefarbenem Dreiecksnetz über dem Holz und dem Boden",
+    "about": [
+      { "@type": "Thing", "name": "Echo-3", "url": "https://spaitial.ai/blog/echo-3-release" },
+      { "@type": "Thing", "name": "3D Gaussian Splatting" },
+      { "@type": "Thing", "name": "Texturiertes Dreiecksnetz" }
+    ]
+  }
+}

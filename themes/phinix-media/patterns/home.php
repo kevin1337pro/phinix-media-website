@@ -97,7 +97,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <?php phinix_kontur_icon( 'phinix-screens', 'hell', 64 ); ?>
 <!-- /wp:html -->
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">PHINIX.SCREENS</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Digitale Außenwerbung in Gladbeck: Motiv gestalten, Werbefläche wählen und über PHINIX.SCREENS ausspielen.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Wir gestalten digitale Außenwerbung für das Ruhrgebiet, den Niederrhein und das Münsterland. Bei PHINIX.SCREENS prüfst du die verfügbaren Displays.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>DOOH · Digital Signage · lokale Werbung</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">PHINIX.SCREENS kennenlernen</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
@@ -117,7 +117,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 </div><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"section capability-section","layout":{"type":"default"}} --><section class="wp-block-group section capability-section"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">Leistungskompass</p><!-- /wp:paragraph -->
 <!-- wp:heading {"level":2,"className":"section-title"} --><h2 class="wp-block-heading section-title">WONACH DU SUCHST.<br>WAS DU BEKOMMST.</h2><!-- /wp:heading -->
-<!-- wp:paragraph {"className":"capability-intro"} --><p class="capability-intro">Phinix Media ist Werbeagentur, Designagentur und Webagentur in einem: Du bekommst die Bausteine, die dein Unternehmen für einen klaren Auftritt und mehr Sichtbarkeit wirklich braucht.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"capability-intro"} --><p class="capability-intro">Bei PHINIX.MEDIA arbeiten zwei selbstständige Einzelunternehmer zusammen. Wir gestalten deine Marke, bauen deine Website und planen Werbung für die Orte, an denen du deine Kunden erreichst.</p><!-- /wp:paragraph -->
 <!-- wp:group {"className":"capability-grid","layout":{"type":"default"}} --><div class="wp-block-group capability-grid"><!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Website & digitale Basis</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Webdesign, responsive Unternehmenswebsite, Landingpage, WordPress, Website-Relaunch und eine verständliche Nutzerführung.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/webdesign/">Website erstellen lassen</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
 <!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Marke & Grafikdesign</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Markenentwicklung, Logodesign, Corporate Design, Geschäftsausstattung, Visitenkarten, Flyer und Broschüren.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/branding/">Branding und Corporate Design</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
 <!-- wp:group {"className":"capability-card","layout":{"type":"default"}} --><div class="wp-block-group capability-card"><!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Marketing & Content</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Online-Marketing, Content-Marketing, Social-Media-Inhalte, Kampagnenkonzeption und Gestaltung für digitale und gedruckte Kanäle.</p><!-- /wp:paragraph --><!-- wp:paragraph --><p><a href="/marketing-content/">Marketing und Content planen</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
@@ -144,23 +144,24 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">02 / Einblicke</p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:heading {"level":2,"className":"section-title"} --><h2 class="wp-block-heading section-title">WIR SIND<br>PHINIX.MEDIA.</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Unser eigener Markenauftritt zeigt, wie wir Strategie, Gestaltung und digitale Präsenz zu einem unverwechselbaren Gesamtbild verbinden.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Janine Machmüller und Kevin Stumpe verbinden Design, Webentwicklung und Marketing. Unser eigener Markenauftritt zeigt, wie eine Idee auf dem Bildschirm und im Druck wirkt.</p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:html --><figure class="project-visual"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/phinix-brand-stage.webp' ) ); ?>" alt="Inszeniertes Phinix Media Markenmotiv mit Kevin und Janine" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Markenvisualisierung für Phinix Media – entwickelt für einen klaren, wiedererkennbaren Auftritt.</figcaption></figure><!-- /wp:html -->
-<!-- wp:paragraph --><p><a href="/impressum-pruefen-website-check/">Neu im Ratgeber: Impressum prüfen – welche Folgen Fehler wirklich haben</a><br><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">Digitale Außenwerbung in Gladbeck mit PHINIX.SCREENS</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/impressum-pruefen-website-check/">Impressum prüfen – welche Folgen Fehler wirklich haben</a><br><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">Digital Signage im Ruhrgebiet, am Niederrhein und im Münsterland</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"section team","layout":{"type":"default"},"anchor":"team"} --><div id="team" class="wp-block-group section team"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">03 / Die Menschen dahinter</p><!-- /wp:paragraph -->
 <!-- wp:heading {"level":2,"className":"section-title"} --><h2 class="wp-block-heading section-title">KEVIN & JANINE.<br>DIREKT. PERSÖNLICH. KREATIV.</h2><!-- /wp:heading -->
 <!-- wp:html --><figure class="team-lead-visual"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/kevin-janine-dark.webp' ) ); ?>" alt="Kevin und Janine gemeinsam vor dunklem Hintergrund" width="1280" height="853" loading="lazy" decoding="async"></figure><!-- /wp:html -->
 <!-- wp:group {"className":"team-grid","layout":{"type":"default"}} --><div class="wp-block-group team-grid"><!-- wp:group {"className":"team-card","layout":{"type":"default"}} --><div class="wp-block-group team-card"><!-- wp:html --><picture class="portrait-picture"><source media="(max-width: 700px)" srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/kevin-warm-seated.webp' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/kevin-dark-portrait.webp' ) ); ?>" alt="Porträt von Kevin" width="1280" height="853" loading="lazy" decoding="async"></picture><!-- /wp:html -->
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Design, Web & Markenauftritt</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Von der Idee bis zur Gestaltung: Kevin verbindet den visuellen Auftritt mit der digitalen Präsenz deines Unternehmens.</p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"anchor":"kevin-stumpe"} --><h3 id="kevin-stumpe" class="wp-block-heading">Kevin Stumpe</h3><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Kevin führt die Werbeagentur PHINIX.MEDIA in Gelsenkirchen. Er gestaltet deinen Markenauftritt, entwickelt deine Website und ist dein Vertragspartner.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="mailto:kontakt@phinix.media">kontakt@phinix.media</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"team-card","layout":{"type":"default"}} --><div class="wp-block-group team-card"><!-- wp:html --><picture class="portrait-picture"><source media="(max-width: 700px)" srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-warm-seated.webp' ) ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-dark-portrait.webp' ) ); ?>" alt="Porträt von Janine" width="1280" height="853" loading="lazy" decoding="async"></picture><!-- /wp:html -->
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Sales Managerin & Designerin</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Deine Ansprechpartnerin für den Kundenkontakt. Janine begleitet das Gespräch und bringt ihre Perspektive aus Sales und Design in dein Projekt ein.</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="https://www.instagram.com/janinemachmueller/">Janine auf Instagram</a></p><!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"anchor":"janine-machmueller"} --><h3 id="janine-machmueller" class="wp-block-heading">Janine Machmüller</h3><!-- /wp:heading -->
+<!-- wp:paragraph --><p>Janine ist selbstständige Sales Managerin und Designerin. Als freie Kooperationspartnerin von Kevin bespricht sie mit dir die ersten Ideen und gestaltet dein Projekt mit.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="mailto:janine@phinix.media">janine@phinix.media</a><br><a href="https://www.instagram.com/janinemachmueller/">Janine auf Instagram</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
@@ -221,9 +222,9 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 </details><!-- /wp:details -->
 <!-- wp:details --><details class="wp-block-details"><summary>Wie schnell bin ich mit SEO bei Google auf Platz eins?</summary><!-- wp:paragraph --><p>Eine feste Platzierung lässt sich nicht versprechen. Wir besprechen passende Suchanfragen und arbeiten an Struktur, Inhalten und technischer Qualität. Fortschritte bewerten wir anhand echter Daten.</p><!-- /wp:paragraph -->
 </details><!-- /wp:details -->
-<!-- wp:details --><details class="wp-block-details"><summary>Ist Phinix Media eine Werbeagentur, Designagentur oder Webagentur?</summary><!-- wp:paragraph --><p>Wir verbinden diese Bereiche. Je nach Ziel starten wir mit Webdesign, Branding, Grafikdesign, Print, Marketing oder Suchmaschinenoptimierung und stimmen die nächsten Bausteine darauf ab.</p><!-- /wp:paragraph --></details><!-- /wp:details -->
+<!-- wp:details --><details class="wp-block-details"><summary>Mit wem schließe ich den Vertrag bei PHINIX.MEDIA?</summary><!-- wp:paragraph --><p>Du schließt deinen Vertrag mit Kevin Stumpe. Er betreibt PHINIX.MEDIA als Einzelunternehmen. Janine Machmüller arbeitet als selbstständige Designerin und Ansprechpartnerin für Kunden in seinem Auftrag.</p><!-- /wp:paragraph --></details><!-- /wp:details -->
 <!-- wp:details --><details class="wp-block-details"><summary>Wie kann meine Website in Google und KI-Suchen erscheinen?</summary><!-- wp:paragraph --><p>Die Grundlage sind öffentlich erreichbare Seiten, klare Antworten, konsistente Unternehmensdaten, echte Erfahrungen und gute Bilder. Für Google Maps kommt ein korrekt geführtes Unternehmensprofil hinzu. Eine Aufnahme in AI Overviews oder andere KI-Antworten lässt sich nicht garantieren.</p><!-- /wp:paragraph --></details><!-- /wp:details -->
-<!-- wp:details --><details class="wp-block-details"><summary>Was ist PHINIX.SCREENS?</summary><!-- wp:paragraph --><p>PHINIX.SCREENS ist ein Angebot für digitale Außenwerbung in Gladbeck. Unternehmen können eine digitale Werbefläche und Ausspielung auswählen; Phinix Media kann dafür ein passendes Motiv gestalten. <a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">So funktioniert das Angebot.</a></p><!-- /wp:paragraph --></details><!-- /wp:details -->
+<!-- wp:details --><details class="wp-block-details"><summary>Wo kann ich digitale Außenwerbung mit PHINIX.SCREENS buchen?</summary><!-- wp:paragraph --><p>Auf PHINIX.SCREENS findest du die aktuell buchbaren Werbeflächen und Zeiten. Phinix Media plant deine Kampagne im Ruhrgebiet, am Niederrhein oder im Münsterland und gestaltet das Motiv passend zum Display. <a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">So wählst du den richtigen Standort.</a></p><!-- /wp:paragraph --></details><!-- /wp:details -->
 </div><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"section news-home","anchor":"news","layout":{"type":"default"}} --><section id="news" class="wp-block-group section news-home">
 <!-- wp:group {"className":"news-head","layout":{"type":"default"}} --><div class="wp-block-group news-head">
@@ -241,7 +242,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- /wp:html -->
 <!-- wp:paragraph --><p><strong>Dein Projekt beginnt mit einem Gespräch.</strong></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
-<!-- wp:paragraph --><p>Schreib uns an kontakt@phinix.media oder ruf unter 0176 55376651 an. Janine ist deine Ansprechpartnerin für den Kundenkontakt. Erzähl uns, welche Leistung du brauchst und was du mit deinem Auftritt erreichen möchtest.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Erzähl Janine, was du mit deinem Auftritt erreichen möchtest. Schreib ihr an <a href="mailto:janine@phinix.media">janine@phinix.media</a> oder ruf uns unter <a href="tel:+4917655376651">0176 55376651</a> an.</p><!-- /wp:paragraph -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media">Projekt per E-Mail besprechen</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 </div><!-- /wp:group --><!-- wp:html --><figure class="contact-portrait"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-close-portrait.webp' ) ); ?>" alt="Porträt von Janine, Ansprechpartnerin für Kundenkontakt" width="900" height="900" loading="lazy" decoding="async"></figure><!-- /wp:html --></div><!-- /wp:group -->
 </div><!-- /wp:group -->

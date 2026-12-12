@@ -35,11 +35,14 @@ function phinix_service_content( $data ) {
 // Resolve the article at render time so older service pages also link to newly published posts.
 add_filter( 'render_block_core/post-content', function ( $html, $block, $instance ) {
     $id = get_queried_object_id();
-    if ( ! is_page() || (int) ( $instance->context['postId'] ?? 0 ) !== $id || ! get_post_meta( $id, '_phinix_service', true ) ) { return $html; }
-    $pages = phinix_service_pages();
+    if ( ! is_singular() || post_password_required() || (int) ( $instance->context['postId'] ?? 0 ) !== $id ) { return $html; }
     $slug = get_post_field( 'post_name', $id );
-    if ( empty( $pages[ $slug ]['related_article'] ) ) { return $html; }
-    $article_slug = $pages[ $slug ]['related_article'];
+    if ( get_post_meta( $id, '_phinix_service', true ) ) {
+        $article_slug = phinix_service_pages()[ $slug ]['related_article'] ?? '';
+    } elseif ( get_post_meta( $id, '_phinix_article', true ) ) {
+        $article_slug = phinix_editorial_articles()[ $slug ]['related_article'] ?? '';
+    }
+    if ( empty( $article_slug ) ) { return $html; }
     $article = get_page_by_path( $article_slug, OBJECT, array( 'post', 'page' ) );
     if ( ! $article || 'publish' !== $article->post_status || $article->post_password ) { return $html; }
     $url = get_permalink( $article );
@@ -93,9 +96,9 @@ function phinix_install_service_pages( $status = 'draft' ) {
 add_action( 'admin_menu', function () {
     add_theme_page( 'Phinix einrichten', 'Phinix einrichten', 'edit_theme_options', 'phinix-setup', function () {
         if ( ! current_user_can( 'edit_theme_options' ) ) { return; }
-        echo '<div class="wrap"><h1>Phinix: Inhalte einrichten</h1><p>Erstellt fehlende Leistungsseiten, News, Artikel und Rechtstexte als Entwürfe. Auf vorhandenen Leistungsseiten aktualisiert das Theme seine ursprünglichen Titel, Einleitungen und Suchbeschreibungen, wenn sie noch mit der ausgelieferten Fassung übereinstimmen. Redaktionell angepasste Felder bleiben erhalten. Das Einrichten aktualisiert auch verwaltete Rechtstexte. Prüfe die Entwürfe und veröffentliche sie, sobald sie bereit sind.</p><p>Bei einem aktiven SEO-Plugin trägst du Titel, Beschreibungen und Unternehmensdaten dort ein.</p>';
+        echo '<div class="wrap"><h1>Phinix: Inhalte einrichten</h1><p>Erstellt fehlende Leistungsseiten, News, Artikel und Rechtstexte als Entwürfe. Das Theme aktualisiert seine ursprünglichen Titel, Einleitungen und Suchbeschreibungen auf Leistungsseiten. Bei den Beiträgen zu Digital Signage und Echo-3 aktualisiert es die Originaltexte aus Version 0.13 einschließlich der zugehörigen Bild- und Suchangaben. Diese Änderungen sind bei veröffentlichten Beiträgen sofort sichtbar. Redaktionell angepasste Felder bleiben erhalten. Das Einrichten aktualisiert auch die vom Theme erstellten Rechtstexte, wenn du deren Inhalt noch nicht selbst bearbeitet hast. Prüfe die Entwürfe und veröffentliche sie, sobald sie bereit sind.</p><p>Bei einem aktiven SEO-Plugin trägst du Titel, Beschreibungen und Unternehmensdaten dort ein.</p>';
         echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="phinix_setup_pages">';
-        wp_nonce_field( 'phinix_setup_pages' ); submit_button( 'Fehlende Seiten und Artikel als Entwürfe anlegen' ); echo '</form></div>';
+        wp_nonce_field( 'phinix_setup_pages' ); submit_button( 'Entwürfe anlegen und Originalinhalte aktualisieren' ); echo '</form></div>';
     } );
 } );
 add_action( 'admin_post_phinix_setup_pages', function () {

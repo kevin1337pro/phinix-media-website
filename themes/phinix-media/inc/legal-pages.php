@@ -23,24 +23,56 @@ function phinix_legal_list( $items ) {
     return $out . '</ul><!-- /wp:list -->';
 }
 
+function phinix_provider_details() {
+    $business = phinix_business_data();
+    return phinix_legal_paragraph( sprintf(
+        '<strong>%s</strong><br>PHINIX.MEDIA · Einzelunternehmen<br>%s<br>%s %s<br>Deutschland',
+        esc_html( $business['owner'] ), esc_html( $business['street'] ),
+        esc_html( $business['postal_code'] ), esc_html( $business['city'] )
+    ) );
+}
+
+function phinix_provider_contact() {
+    $business = phinix_business_data();
+    return phinix_legal_paragraph( sprintf(
+        'Telefon: <a href="tel:%1$s">%2$s</a><br>E-Mail: <a href="mailto:%3$s">%3$s</a>',
+        esc_attr( $business['phone'] ), esc_html( $business['phone_display'] ), esc_attr( $business['email'] )
+    ) );
+}
+
 function phinix_imprint_content() {
-    $out  = phinix_legal_paragraph( '<strong>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</strong>' );
-    $out .= phinix_legal_paragraph( "Phinix Media<br>Kevin Stumpe<br>Buerelterstraße 27<br>45896 Gelsenkirchen<br>Deutschland" );
+    $business = phinix_business_data();
+    $out  = phinix_legal_heading( 'Diensteanbieter' );
+    $out .= phinix_legal_paragraph( 'Angaben gemäß <a href="https://www.gesetze-im-internet.de/ddg/__5.html">§ 5 Digitale-Dienste-Gesetz (DDG)</a> und § 18 Abs. 1 Medienstaatsvertrag (MStV)' );
+    $out .= phinix_provider_details();
     $out .= phinix_legal_heading( 'Kontakt' );
-    $out .= phinix_legal_paragraph( 'Telefon: <a href="tel:+4917655376651">+49 176 5537 6651</a><br>E-Mail: <a href="mailto:kontakt@phinix.media">kontakt@phinix.media</a>' );
-    $out .= phinix_legal_heading( 'Umsatzsteuer-Identifikationsnummer' );
-    $out .= phinix_legal_paragraph( 'Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: <strong>DE369075395</strong>' );
-    $out .= phinix_legal_heading( 'Verantwortlich für journalistisch-redaktionelle Inhalte' );
-    $out .= phinix_legal_paragraph( 'Verantwortlich gemäß § 18 Abs. 2 Medienstaatsvertrag (MStV):<br>Kevin Stumpe, Buerelterstraße 27, 45896 Gelsenkirchen' );
+    $out .= phinix_provider_contact();
+    $out .= phinix_legal_heading( 'Umsatzsteuer' );
+    $out .= phinix_legal_paragraph( 'Umsatzsteuer-Identifikationsnummer von Kevin Stumpe gemäß § 27a UStG<br><strong>' . esc_html( $business['vat_id'] ) . '</strong>' );
+    $out .= phinix_legal_heading( 'Vertragspartner und Kooperation' );
+    $out .= phinix_legal_paragraph( 'Kevin Stumpe betreibt diese Website und schließt die Verträge über die Leistungen von PHINIX.MEDIA im eigenen Namen ab.' );
+    $out .= phinix_legal_paragraph( sprintf(
+        '%1$s arbeitet als selbstständige Kooperationspartnerin im Auftrag von Kevin Stumpe. Sie betreut Kundenanfragen und übernimmt Designaufgaben.<br>E-Mail: <a href="mailto:%2$s">%2$s</a>',
+        esc_html( $business['partner'] ), esc_attr( $business['partner_email'] )
+    ) );
+    $out .= phinix_legal_heading( 'Redaktionelle Verantwortung' );
+    $out .= phinix_legal_paragraph( sprintf(
+        'Verantwortlich für die journalistisch-redaktionellen Beiträge im Blog gemäß <a href="https://www.gesetze-bayern.de/Content/Document/MStV-18">§ 18 Abs. 2 MStV</a><br><strong>%s</strong><br>%s<br>%s %s<br>Deutschland',
+        esc_html( $business['owner'] ), esc_html( $business['street'] ),
+        esc_html( $business['postal_code'] ), esc_html( $business['city'] )
+    ) );
+    $out .= phinix_legal_heading( 'Verbraucherschlichtung' );
+    $out .= phinix_legal_paragraph( 'Für Kevin Stumpe besteht keine gesetzliche oder vertragliche Verpflichtung zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle (§ 36 VSBG).' );
     return $out;
 }
 
 function phinix_privacy_content() {
-    $out  = phinix_legal_paragraph( '<strong>Stand: November 2026</strong>' );
+    $out  = phinix_legal_paragraph( '<strong>Stand: Dezember 2026</strong>' );
     $out .= phinix_legal_paragraph( 'Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten beim Besuch dieser Website und bei einer Kontaktaufnahme verarbeitet werden. Die öffentlich bereitgestellte Website verwendet nach aktuellem technischen Stand keine Analyse-, Marketing- oder Profiling-Dienste, keine Kontaktformulare und keine extern geladenen Schriftarten.' );
 
     $out .= phinix_legal_heading( '1. Verantwortlicher' );
-    $out .= phinix_legal_paragraph( "Phinix Media<br>Kevin Stumpe<br>Buerelterstraße 27<br>45896 Gelsenkirchen<br>Deutschland<br>Telefon: <a href=\"tel:+4917655376651\">+49 176 5537 6651</a><br>E-Mail: <a href=\"mailto:kontakt@phinix.media\">kontakt@phinix.media</a>" );
+    $out .= phinix_provider_details();
+    $out .= phinix_provider_contact();
 
     $out .= phinix_legal_heading( '2. Bereitstellung der Website und Server-Protokolle' );
     $out .= phinix_legal_paragraph( 'Beim Aufruf der Website verarbeitet die ausliefernde Server-Infrastruktur technisch erforderliche Verbindungsdaten. Dazu können insbesondere IP-Adresse, Zeitpunkt, angeforderte Datei, übertragene Datenmenge, Browser, Betriebssystem, Referrer und Zugriffsstatus gehören. Die Verarbeitung ist erforderlich, um die Website sicher und zuverlässig auszuliefern, Angriffe zu erkennen und technische Fehler zu beheben.' );
@@ -48,6 +80,7 @@ function phinix_privacy_content() {
 
     $out .= phinix_legal_heading( '3. Kontaktaufnahme' );
     $out .= phinix_legal_paragraph( 'Wenn du per E-Mail oder Telefon Kontakt aufnimmst, verarbeiten wir die von dir übermittelten Angaben, um deine Anfrage zu beantworten und die Kommunikation zu dokumentieren. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um vorvertragliche oder vertragliche Kommunikation geht, und im Übrigen Art. 6 Abs. 1 lit. f DSGVO aufgrund unseres Interesses an einer sachgerechten Bearbeitung von Anfragen.' );
+    $out .= phinix_legal_paragraph( 'Janine Machmüller unterstützt Kevin Stumpe als selbstständige Kooperationspartnerin bei der Kundenbetreuung und Gestaltung. Wenn du sie direkt anschreibst oder sie deine Anfrage bearbeitet, erhält sie die dafür erforderlichen Kontaktdaten, Nachrichten und Projektunterlagen.' );
     $out .= phinix_legal_paragraph( 'Wir löschen die dabei anfallenden Daten, wenn die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten oder berechtigten Gründe für eine weitere Speicherung bestehen.' );
 
     $out .= phinix_legal_heading( '4. Externe Links und WhatsApp' );
@@ -80,7 +113,7 @@ function phinix_legal_pages() {
     return array(
         'impressum' => array(
             'title'       => 'Impressum',
-            'description' => 'Impressum von Phinix Media in Gelsenkirchen mit Anbieter-, Kontakt- und Umsatzsteuerangaben.',
+            'description' => 'Impressum von PHINIX.MEDIA in Gelsenkirchen. Anbieter und Vertragspartner ist Kevin Stumpe. Kontakt, Kooperation mit Janine Machmüller und Redaktion.',
             'content'     => phinix_imprint_content(),
         ),
         'datenschutz' => array(
@@ -97,6 +130,12 @@ function phinix_install_legal_pages( $status = 'draft' ) {
     $skipped = array();
     $legacy_placeholder = 'Entwurfsseite. Die geprüften Angaben werden vor Veröffentlichung ergänzt.';
 
+    // Version 0.13 marked generated pages, but did not yet record the installed text.
+    $previous_hashes = array(
+        'impressum'   => 'fc1b27def331815afc636f5c4f65b2693054ddf8309eccabd3ea11b95c36436b',
+        'datenschutz' => 'aba66425694922284b929bdf4bc7196b2a3bc1a83de84317e4f9f0786db45c21',
+    );
+
     foreach ( phinix_legal_pages() as $slug => $data ) {
         $existing = get_page_by_path( $slug, OBJECT, 'page' );
         $postarr = array(
@@ -109,8 +148,14 @@ function phinix_install_legal_pages( $status = 'draft' ) {
 
         if ( $existing ) {
             $managed = '1' === get_post_meta( $existing->ID, '_phinix_managed_legal_page', true );
-            $legacy  = false !== strpos( $existing->post_content, $legacy_placeholder );
-            if ( ! $managed && ! $legacy ) {
+            $legacy  = trim( wp_strip_all_tags( $existing->post_content ) ) === $legacy_placeholder;
+            $installed = get_post_meta( $existing->ID, '_phinix_legal_content_hash', true ) ?: $previous_hashes[ $slug ];
+            $original = $managed && hash( 'sha256', $existing->post_content ) === $installed;
+            if ( ( ! $original && ! $legacy ) || ! current_user_can( 'edit_post', $existing->ID ) ) {
+                $skipped[] = $slug;
+                continue;
+            }
+            if ( $existing->post_content === $data['content'] ) {
                 $skipped[] = $slug;
                 continue;
             }
@@ -133,6 +178,7 @@ function phinix_install_legal_pages( $status = 'draft' ) {
         }
 
         update_post_meta( $id, '_phinix_managed_legal_page', '1' );
+        update_post_meta( $id, '_phinix_legal_content_hash', hash( 'sha256', get_post_field( 'post_content', $id, 'raw' ) ) );
         update_post_meta( $id, '_phinix_seo_title', $data['title'] . ' | Phinix Media' );
         update_post_meta( $id, '_phinix_seo_description', $data['description'] );
     }
