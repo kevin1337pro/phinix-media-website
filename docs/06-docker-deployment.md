@@ -19,7 +19,7 @@ Am einfachsten klont der Server das öffentliche Repository. Beim Versand als Or
 Voraussetzung sind Docker Engine und Docker Compose v2. Der geprüfte Ordner `dist-production/` ist bereits im Repository enthalten; auf dem Server ist deshalb weder Node.js noch WordPress nötig.
 
 ```bash
-cp .env.example .env
+test -e .env || cp .env.example .env
 docker compose config
 docker compose build --pull
 docker compose up -d
@@ -49,18 +49,16 @@ Die Standardkonfiguration bindet den Container an `127.0.0.1:8080`. Ein vorhande
 
 Die öffentliche Startseite enthält den Verifizierungs-Tag für phinix.media. Beim erneuten Produktions-Export übernimmt das Skript den Eintrag aus der bisherigen `dist-production/index.html`. Für eine neue Verifizierung kann beim Export `PHINIX_BUSINESS_PROFILE_VERIFICATION` auf den neuen Inhalt des Attributs `content` gesetzt werden. Ein ausdrücklich leerer Wert entfernt den Tag. Die private Vorschau erhält keinen Verifizierungseintrag.
 
-## Google Analytics 4 optional einrichten
+## Google Analytics 4
 
-Für PHINIX.MEDIA ist der Webstream **Meine Website Phinix** bereits eingerichtet. Für den neuen Website-Entwurf diese beiden öffentlichen Kennungen in die auf dem Server vorhandene `.env` übernehmen und das Image gemäß dem Abschnitt „Auf dem Server aktivieren“ neu bauen.
+Für den Webstream **Meine Website Phinix** sind die öffentlichen Kennungen im Dockerfile und in Compose bereits gesetzt. Nach dem Abruf von `main` genügt ein [Neubau des Images](07-analytics-chatgpt.md). Auf dem Server ist keine zusätzliche Konfigurationsdatei erforderlich.
 
 ```dotenv
 PHINIX_GA4_ID=G-W6N1Q17065
 PHINIX_GTM_ID=GTM-58RTZ2XJ
 ```
 
-Der separate [Serverstand für die bisherige Website](https://github.com/kevin1337pro/phinix-media-website/tree/codex/analytics-chatgpt) enthält bereits alle fertigen Statistikdateien. Seine HTML-Dateien gehören ausschließlich zu diesem älteren Stand. Für den neuen Entwurf die Quelldateien des aktuellen Branches verwenden.
-
-Ohne Mess-ID bleibt die öffentliche Website unverändert. Die private Vorschau und das WordPress-Theme enthalten kein Tracking. Erst der Docker-Build mit Mess-ID ergänzt im öffentlichen Export die Statistik-Auswahl, den Widerruf im Footer und die passenden Hinweise unter [Datenschutz](https://www.phinix.media/datenschutz/#statistik). Die Quelldateien in `dist-production/` bleiben dabei unverändert.
+Der Docker-Build ergänzt die Statistik-Auswahl, den Widerruf im Footer und die Hinweise unter [Datenschutz](https://www.phinix.media/datenschutz/#statistik). Die Quelldateien in `dist-production/` bleiben dabei unverändert. Deshalb den Container neu bauen und keine Dateien aus älteren Updates darüberkopieren. Die private Vorschau und das WordPress-Theme enthalten kein Tracking.
 
 ### Nur bei einer Neueinrichtung des Google-Kontos
 
@@ -70,16 +68,14 @@ Ohne Mess-ID bleibt die öffentliche Website unverändert. Die private Vorschau 
 4. Über **Verwaltung → Datenstreams → PHINIX.MEDIA Web** die [Mess-ID](https://support.google.com/analytics/answer/12270356?hl=de) mit dem Präfix `G-` kopieren. Keine API-Schlüssel, Zugangsdaten oder Bestätigungscodes eintragen.
 5. In der Verwaltung unter **Datenaufbewahrung** die [Speicherdauer](https://support.google.com/analytics/answer/7667196?hl=de) für Nutzer- und Ereignisdaten auf **2 Monate** stellen. **Bei neuer Aktivität zurücksetzen** deaktivieren. Google-Signale, Werbefunktionen und die Erhebung von Nutzerdaten für Werbezwecke ausgeschaltet lassen. Vor Freigabe den Text in `docker/analytics/privacy.html` mit der tatsächlichen Konfiguration, den Verträgen und den Datenübermittlungen abgleichen.
 
-### Auf dem Server aktivieren
+### Standardeinstellungen ändern
 
-In der vorhandenen `.env` die Zeile `PHINIX_GA4_ID=` um die öffentliche Mess-ID ergänzen. Falls im selben Stream unter **Tag-Anleitung ansehen → Manuell installieren** eine zugehörige Container-ID angegeben wird, diese unter `PHINIX_GTM_ID=` eintragen. Das Google-Tag startet nach Einwilligung genau einmal. Im Container dürfen nur die in der Einwilligung beschriebenen Statistik-Tags feuern. Vor jeder Ergänzung die Einwilligung und den Datenschutztext prüfen. Bestehende Port- und Proxy-Einstellungen beibehalten. Die Einstellung wird beim Bau des Images gelesen. Ein Neustart allein übernimmt sie nicht.
+Einträge in der Serverumgebung oder einer vorhandenen `.env` überschreiben die Standardkennungen. Eine ausdrücklich leere Mess-ID (`PHINIX_GA4_ID=`) schaltet Analytics und den Statistikdialog ab. Durch Auskommentieren beider Variablen werden die hinterlegten öffentlichen Kennungen wieder verwendet. Bei einer Änderung von Webstream oder Container die Zuordnung beider Kennungen und die Datenschutzinformationen prüfen. Nur die in der Einwilligung beschriebenen Statistik-Tags dürfen ausgeführt werden. Nach jeder Änderung neu bauen.
 
 ```bash
-docker compose up -d --build
+docker compose up -d --build website
 docker compose ps
 ```
-
-Zum Abschalten beide Felder wieder leeren und erneut bauen. Eine falsche Mess-ID mit ungültigem Format und eine nicht mehr zur Vorlage passende Datenschutzseite brechen den Bau ab. Eine syntaktisch korrekte, aber fremde ID kann nur der Abgleich mit dem richtigen Google-Konto ausschließen.
 
 ### Messung kontrollieren und auswerten
 
@@ -104,10 +100,10 @@ Erwartet werden `204` für `/healthz`, `200` für die Start- und Leistungsseite 
 ## Aktualisierung
 
 ```bash
-git pull --ff-only
-docker compose build --pull
-docker compose up -d
-docker image prune -f
+git switch main
+git pull --ff-only origin main
+docker compose up -d --build website
+docker compose ps
 ```
 
 Der Container läuft ohne Root-Rechte, besitzt keine Linux-Capabilities, nutzt ein schreibgeschütztes Dateisystem und schreibt nur in ein kleines temporäres RAM-Dateisystem. Bilder, Fonts, CSS und JavaScript erhalten lange Browser-Caches; HTML wird bei jedem Aufruf neu validiert. Gzip ist für Textdateien aktiv.

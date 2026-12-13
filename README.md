@@ -4,6 +4,10 @@ Stand: 13.12.2026 · Eigenes WordPress-Block-Theme 0.14.1 · statische Vorschau 
 
 **DEIN UNTERNEHMEN. UNÜBERSEHBAR.**
 
+## Server-Update für PHINIX.MEDIA
+
+Der Branch `main` enthält die vollständige Website inklusive Google Analytics nach Zustimmung, ChatGPT-Verifizierung, neuem Digital-Signage-Pfad und Echo-3-Ratgeber. Für das Update im bestehenden Serverprojekt reicht der [Ablauf in der Server-Anleitung](docs/07-analytics-chatgpt.md). Die beiden früheren Updates sind bereits enthalten.
+
 ## Ergebnis
 
 - Individuelles Theme für WordPress.com mit lokal eingebundener Bebas Neue und eigenem animiertem Hero.
@@ -17,7 +21,7 @@ Stand: 13.12.2026 · Eigenes WordPress-Block-Theme 0.14.1 · statische Vorschau 
 - Die 21 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Im Footer verlinken fünf davon auf X (PHINIX.SCREENS), Instagram, WhatsApp, Facebook und Kevin Stumpes LinkedIn-Profil. Die Icons werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder. Janine und Kevin haben im Footer jeweils eine eigene Reihe mit fünf Icons. Persönliche Profiladressen lassen sich unter **Einstellungen → Allgemein** pro Person und Kanal eintragen. Bis dahin zeigt der Footer das jeweilige Icon ohne Link.
 - Impressum und Datenschutz enthalten die bestätigten Unternehmensdaten statt Entwurfsplatzhaltern. Die Datenschutzangaben zur Hosting-Infrastruktur sind vor dem Domainwechsel mit dem tatsächlichen Serveranbieter abzugleichen.
 - `dist/` bleibt eine private, nicht indexierbare Vorschau. `dist-production/` ist der getrennte öffentliche Build mit Canonicals, Sitemap, freigegebener `robots.txt`, deutschen Sprachangaben und ohne WordPress-Generator-/Preview-Hinweise.
-- Das Docker-Paket 0.14.3 liefert `dist-production/` über Nginx aus. [Google Analytics 4 für Seitenaufrufe und Kontaktklicks](docs/06-docker-deployment.md#google-analytics-4-optional-einrichten) bleibt ohne Mess-ID ausgeschaltet und startet erst nach Einwilligung.
+- Das Docker-Paket 0.14.4 erzeugt die öffentliche Website aus `dist-production/`. Es ergänzt bei der Erstellung [Analytics und die Einwilligung](docs/06-docker-deployment.md#google-analytics-4) auf allen 15 Inhaltsseiten.
 
 Sechs eigenständige Leistungsseiten, regionale Inhalte für Gelsenkirchen, Gladbeck, Bottrop, Dorsten und Bochum, individuelle Metadaten, Canonicals sowie LocalBusiness-/Service-/Breadcrumb-Daten sind umgesetzt. Unter **Design → Phinix einrichten** werden die Seiten kontrolliert als Entwürfe angelegt.
 
@@ -41,7 +45,7 @@ Für einen späteren Metricool-Workflow eignet sich WordPress als redaktionelle 
 6. [SEO-/GEO-Plan mit 90-Tage-Maßnahmen](docs/04-seo-geo-plan-2026-09-04.md)
 7. [Google-, Apple- und KI-Sichtbarkeitsplan](docs/05-online-auffallen-google-apple-ki-2026-09-18.md)
 8. [Docker-Deployment für den Server](docs/06-docker-deployment.md)
-9. [Früheres Server-Paket für Version 0.11.0](https://github.com/kevin1337pro/phinix-media-website/releases/download/v0.11.0/phinix-media-server-0.11.0.zip)
+9. [Update von main und Kontrolle der Verifizierung](docs/07-analytics-chatgpt.md)
 
 ZIP und Vorschauen liegen lokal in `output/` und werden nicht in Git gespeichert. Das Paket lässt sich mit `python3 scripts/package-theme.py` erneut erstellen.
 

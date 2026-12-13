@@ -1,6 +1,6 @@
 // Run with node scripts/test-analytics.mjs. Script tags are recorded, never fetched.
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -233,4 +233,31 @@ test('Production build is opt-in and fails closed if the privacy text changes', 
     cpSync(exportDir, dir, { recursive: true });
     writeFileSync(join(dir, 'datenschutz/index.html'), home);
     assert.throws(() => build(id));
+});
+
+test('A clean main checkout measures each public content page once after consent', t => {
+    const dir = mkdtempSync(join(tmpdir(), 'phinix-main-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const repo = fileURLToPath(new URL('../', import.meta.url));
+    const read = path => readFileSync(join(repo, path), 'utf8');
+    const args = Object.fromEntries([...read('Dockerfile').matchAll(/^ARG (PHINIX_G[A-Z0-9_]+)="([^"]+)"$/gm)]
+        .map(([, key, value]) => [key, value]));
+    assert.match(args.PHINIX_GA4_ID, /^G-[A-Z0-9]+$/);
+    assert.match(args.PHINIX_GTM_ID, /^GTM-[A-Z0-9]+$/);
+    for (const [key, value] of Object.entries(args)) {
+        assert.ok(read('docker-compose.yml').includes(key + ': "${' + key + '-' + value + '}"'));
+    }
+    cpSync(join(repo, 'dist-production'), dir, { recursive: true });
+    execFileSync('sh', [join(repo, 'docker/analytics/install.sh'), dir], { env: { ...process.env, ...args } });
+    for (const file of readdirSync(dir, { recursive: true }).filter(path => path.endsWith('.html'))) {
+        const html = readFileSync(join(dir, file), 'utf8');
+        const shouldMeasure = file !== '404.html' && !html.includes('http-equiv="refresh"');
+        const count = marker => html.split(marker).length - 1;
+        assert.equal(count('data-phinix-analytics="' + args.PHINIX_GA4_ID + '"'), Number(shouldMeasure), file);
+        assert.equal(count('data-analytics-container="' + args.PHINIX_GTM_ID + '"'), Number(shouldMeasure), file);
+        assert.equal(count('data-analytics-settings'), Number(shouldMeasure), file);
+        assert.equal(count('name="business-profile-verification"'), Number(file === 'index.html'), file);
+        assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com/);
+    }
+    assert.doesNotMatch(read('dist/index.html'), /data-phinix-analytics|business-profile-verification/);
 });

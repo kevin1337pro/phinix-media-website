@@ -2,13 +2,13 @@ name: phinix-media
 
 services:
   website:
-    image: phinix-media-site:0.14.3
+    image: phinix-media-site:0.14.4
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        PHINIX_GA4_ID: "${PHINIX_GA4_ID:-}"
-        PHINIX_GTM_ID: "${PHINIX_GTM_ID:-}"
+        PHINIX_GA4_ID: "${PHINIX_GA4_ID-G-W6N1Q17065}"
+        PHINIX_GTM_ID: "${PHINIX_GTM_ID-GTM-58RTZ2XJ}"
     restart: unless-stopped
     init: true
     read_only: true
