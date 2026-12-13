@@ -26,6 +26,23 @@ PUBLIC_URL = os.environ.get("PHINIX_PUBLIC_URL", "https://www.phinix.media").rst
 SITE_URL = PUBLIC_URL if PRODUCTION else PREVIEW_URL
 DIST = ROOT / ("dist-production" if PRODUCTION else "dist")
 
+# Domain verification belongs only on the public homepage, never on a preview.
+verification = ""
+if PRODUCTION and PUBLIC_URL in {"https://phinix.media", "https://www.phinix.media"}:
+    verification_file = ROOT / ".local/business-profile-verification.txt"
+    verification = os.environ.get("PHINIX_BUSINESS_PROFILE_VERIFICATION")
+    if verification is None and verification_file.is_file():
+        verification = verification_file.read_text().strip()
+    if verification is None:
+        # Keep the published homepage tag when rebuilding a fresh checkout.
+        homepage = DIST / "index.html"
+        head = homepage.read_text().split("</head>", 1)[0] if homepage.is_file() else ""
+        previous = re.search(r'<meta name="business-profile-verification" content="([^"]+)">', head)
+        verification = previous[1] if previous else ""
+    if verification and not re.fullmatch(r"[A-Za-z0-9_-]+", verification):
+        raise ValueError("Invalid business profile verification value")
+
+
 def published_post_paths():
     """Use WordPress permalinks so new editorial posts survive the static export."""
     paths = []
@@ -135,6 +152,12 @@ def export_page(path, destination, canonical_path=None, is_404=False):
     if not re.search(r'<html\b[^>]*\blang\s*=', html, flags=re.I):
         html = re.sub(r'<html\b', '<html lang="de-DE"', html, count=1, flags=re.I)
     html = make_absolute_metadata(html)
+    if verification and canonical_path == "/":
+        anchor = '<meta charset="UTF-8" />'
+        if html.count(anchor) != 1 or 'name="business-profile-verification"' in html:
+            raise ValueError("Check the homepage head before adding domain verification")
+        tag = f'<meta name="business-profile-verification" content="{verification}">'
+        html = html.replace(anchor, anchor + "\n\t" + tag, 1)
     head_parts = []
     if PRODUCTION and not is_404:
         assert canonical_path is not None

@@ -5,12 +5,14 @@
     if (!/^G-[A-Z0-9]{6,16}$/.test(id) ||
         !['https://www.phinix.media', 'https://phinix.media'].includes(location.origin)) return;
 
+    const container = panel.dataset.analyticsContainer;
+    if (container && !/^GTM-[A-Z0-9]{6,16}$/.test(container)) return;
     const settings = document.querySelector('[data-analytics-settings]');
     const accept = document.querySelector('[data-analytics-accept]');
     const reject = document.querySelector('[data-analytics-reject]');
     if (!settings || !accept || !reject) return;
 
-    const key = 'phinix.analytics.v1.' + id;
+    const key = 'phinix.analytics.v2.' + id + '.' + (container || id);
     const duration = 180 * 86400;
     let active = false;
     let fromSettings = false;
@@ -37,22 +39,23 @@
             ad_personalization: 'denied', analytics_storage: 'denied'
         });
         gtag('consent', 'update', { analytics_storage: 'granted' });
-        gtag('js', new Date());
         let referrer = '';
         try {
             const url = new URL(document.referrer);
             if (['https:', 'http:'].includes(url.protocol)) referrer = url.origin;
         } catch { /* Direct visit. */ }
-        gtag('config', id, {
+        // Set parameters before the single Google tag initializes its linked destination.
+        gtag('set', {
             allow_google_signals: false,
             allow_ad_personalization_signals: false,
             cookie_expires: duration, cookie_update: false,
             page_location: location.origin + location.pathname,
             page_referrer: referrer
         });
+        gtag('js', new Date());
         const tag = document.createElement('script');
         tag.async = true;
-        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + (container || id);
         document.head.appendChild(tag);
     }
 
@@ -117,7 +120,7 @@
         if (link.protocol === 'tel:') method = 'phone';
         if (link.protocol === 'mailto:') method = 'email';
         if (link.protocol === 'https:' && link.hostname === 'wa.me') method = 'whatsapp';
-        if (method) window.gtag('event', 'contact_click', { method });
+        if (method) window.gtag('event', 'contact_click', { method, send_to: id });
     }, true);
 
     const saved = choice();

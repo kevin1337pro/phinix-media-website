@@ -4,6 +4,7 @@ USER 101:101
 COPY --chown=101:101 dist-production/ /tmp/export/
 COPY --chown=101:101 docker/analytics/ /tmp/analytics/
 ARG PHINIX_GA4_ID=""
+ARG PHINIX_GTM_ID=""
 RUN cp -R /tmp/export /tmp/public && sh /tmp/analytics/install.sh /tmp/public
 
 FROM ${NGINX_IMAGE}

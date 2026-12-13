@@ -15,6 +15,7 @@ function replace_once(before, after,    pos) {
 BEGIN {
     panel = snippet(folder "/panel.html")
     if (sub(/GA4_ID/, id, panel) != 1) exit 1
+    if (sub(/GTM_ID/, container, panel) != 1) exit 1
     privacy = snippet(folder "/privacy.html")
     footer = "<a href=\"/datenschutz/\">Datenschutz</a></p>"
     settings = "<button type=\"button\" data-analytics-settings aria-controls=\"analytics-panel\" aria-expanded=\"false\" hidden>Statistik</button>"

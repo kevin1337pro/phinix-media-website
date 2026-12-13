@@ -27,9 +27,9 @@ function element() {
     };
 }
 
-function visit({ url = production, measurementId = id, saved = new Map(), blocked = false } = {}) {
+function visit({ url = production, measurementId = id, container = 'GTM-TEST0123', saved = new Map(), blocked = false } = {}) {
     const panel = element(), accept = element(), reject = element(), settings = element();
-    panel.dataset = { phinixAnalytics: measurementId };
+    panel.dataset = { phinixAnalytics: measurementId, analyticsContainer: container };
     const elements = {
         '[data-phinix-analytics]': panel,
         '[data-analytics-accept]': accept,
@@ -68,13 +68,15 @@ function visit({ url = production, measurementId = id, saved = new Map(), blocke
     return { window, scripts, cookieWrites, panel, accept, reject, settings, saved, link, calls };
 }
 
-function checkTag(page) {
+function checkTag(page, expected = 'GTM-TEST0123') {
     assert.equal(page.scripts.length, 1);
     const src = new URL(page.scripts[0].src);
-    assert.equal(src.origin + src.pathname, 'https://www.googletagmanager.com/gtag/js');
-    assert.equal(src.searchParams.get('id'), id);
-    assert.equal(page.calls('config').length, 1);
-    assert.equal(page.calls('config')[0][1], id);
+    assert.equal(src.origin + src.pathname, 'https://www.googletagmanager.com/gtm.js');
+    assert.equal(src.searchParams.get('id'), expected);
+    assert.equal(page.calls('config').length, 0);
+    assert.deepEqual(Array.from(page.window.dataLayer, item => item[0]).slice(0, 4),
+        ['consent', 'consent', 'set', 'js']);
+    assert.equal(page.calls('js').length, 1);
 }
 
 test('No requests or events before consent, after refusal, or on revisiting', () => {
@@ -120,7 +122,7 @@ test('Only analytics is granted and private URL components are omitted', () => {
         assert.equal(initial[2][key], 'denied');
         assert.equal(updated[2][key] ?? initial[2][key], 'denied');
     }
-    const config = page.calls('config')[0][2];
+    const config = page.calls('set')[0][1];
     assert.equal(config.allow_google_signals, false);
     assert.equal(config.allow_ad_personalization_signals, false);
     assert.equal(config.page_location, production + 'news/');
@@ -136,7 +138,7 @@ test('Contact clicks report only a method and stop on withdrawal', () => {
     page.link('https://wa.me.example.org/');
     page.link(production + 'news/');
     const events = page.calls('event').map(entry => [entry[1], { ...entry[2] }]);
-    assert.deepEqual(events, ['phone', 'email', 'whatsapp'].map(method => ['contact_click', { method }]));
+    assert.deepEqual(events, ['phone', 'email', 'whatsapp'].map(method => ['contact_click', { method, send_to: id }]));
     page.settings.click();
     page.reject.click();
     page.link('tel:+4912345678');
@@ -159,12 +161,20 @@ test('Preview, lookalike domains, HTTP and invalid IDs cannot load Google', () =
         { url: 'http://www.phinix.media/' },
         { measurementId: '' },
         { measurementId: 'G-123456&test=bad' },
+        { container: 'GTM-ab&other' },
     ]) {
         const next = visit({ ...options, saved: new Map(page.saved) });
         next.accept.click();
         assert.equal(next.scripts.length, 0);
         assert.equal(next.panel.hidden, true);
     }
+});
+
+test('The Google-only variant still loads a single tag after consent', () => {
+    const page = visit({ container: '' });
+    assert.equal(page.scripts.length, 0);
+    page.accept.click();
+    checkTag(page, id);
 });
 
 test('Blocked local storage never implies consent', () => {
@@ -196,8 +206,8 @@ test('Production build is opt-in and fails closed if the privacy text changes', 
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const exportDir = new URL('../dist-production/', import.meta.url);
     const installer = fileURLToPath(new URL('../docker/analytics/install.sh', import.meta.url));
-    const build = value => execFileSync('sh', [installer, dir], {
-        env: { ...process.env, PHINIX_GA4_ID: value }, stdio: 'pipe'
+    const build = (value, container = 'GTM-TEST0123') => execFileSync('sh', [installer, dir], {
+        env: { ...process.env, PHINIX_GA4_ID: value, PHINIX_GTM_ID: container }, stdio: 'pipe'
     });
     const read = path => readFileSync(join(dir, path), 'utf8');
     cpSync(exportDir, dir, { recursive: true });
@@ -205,11 +215,13 @@ test('Production build is opt-in and fails closed if the privacy text changes', 
     build('');
     assert.equal(read('index.html'), home);
     assert.throws(() => build('G-1234567">'));
+    assert.throws(() => build(id, 'GTM-TEST0123&bad'));
     build(id);
     for (const path of ['index.html', 'datenschutz/index.html', 'digital-signage/index.html']) {
         const html = read(path);
         assert.equal(html.split('data-phinix-analytics="' + id + '"').length, 2);
         assert.match(html, /data-analytics-settings/);
+        assert.match(html, /data-analytics-container="GTM-TEST0123"/);
         assert.doesNotMatch(html, /googletagmanager|google-analytics\.com/);
         const assets = [...html.matchAll(/(?:src|href)="\/(analytics-\d+\.(?:css|js))"/g)];
         assert.equal(assets.length, 2);

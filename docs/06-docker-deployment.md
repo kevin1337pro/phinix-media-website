@@ -45,28 +45,41 @@ Nur `dist-production/404.html` darf dabei `noindex` enthalten. `robots.txt` muss
 
 Die Standardkonfiguration bindet den Container an `127.0.0.1:8080`. Ein vorhandener Nginx-, Caddy- oder Traefik-Reverse-Proxy kann die Domain mit TLS dorthin weiterleiten. Für einen bewusst direkt erreichbaren Port kann in `.env` `PHINIX_BIND=0.0.0.0` gesetzt werden; TLS sollte trotzdem am Reverse Proxy enden.
 
+## ChatGPT-Unternehmensprofil
+
+Die öffentliche Startseite enthält den Verifizierungs-Tag für phinix.media. Beim erneuten Produktions-Export übernimmt das Skript den Eintrag aus der bisherigen `dist-production/index.html`. Für eine neue Verifizierung kann beim Export `PHINIX_BUSINESS_PROFILE_VERIFICATION` auf den neuen Inhalt des Attributs `content` gesetzt werden. Ein ausdrücklich leerer Wert entfernt den Tag. Die private Vorschau erhält keinen Verifizierungseintrag.
+
 ## Google Analytics 4 optional einrichten
+
+Für PHINIX.MEDIA ist der Webstream **Meine Website Phinix** bereits eingerichtet. Für den neuen Website-Entwurf diese beiden öffentlichen Kennungen in die auf dem Server vorhandene `.env` übernehmen und das Image gemäß dem Abschnitt „Auf dem Server aktivieren“ neu bauen.
+
+```dotenv
+PHINIX_GA4_ID=G-W6N1Q17065
+PHINIX_GTM_ID=GTM-58RTZ2XJ
+```
+
+Der separate [Serverstand für die bisherige Website](https://github.com/kevin1337pro/phinix-media-website/tree/codex/analytics-chatgpt) enthält bereits alle fertigen Statistikdateien. Seine HTML-Dateien gehören ausschließlich zu diesem älteren Stand. Für den neuen Entwurf die Quelldateien des aktuellen Branches verwenden.
 
 Ohne Mess-ID bleibt die öffentliche Website unverändert. Die private Vorschau und das WordPress-Theme enthalten kein Tracking. Erst der Docker-Build mit Mess-ID ergänzt im öffentlichen Export die Statistik-Auswahl, den Widerruf im Footer und die passenden Hinweise unter [Datenschutz](https://www.phinix.media/datenschutz/#statistik). Die Quelldateien in `dist-production/` bleiben dabei unverändert.
 
-### Google-Konto vorbereiten
+### Nur bei einer Neueinrichtung des Google-Kontos
 
 1. Im eigenen Firmenkonto [Google Analytics öffnen](https://analytics.google.com/) und **Messung starten** wählen. Das Konto **PHINIX.MEDIA** und die Property **PHINIX.MEDIA Website** mit deutscher Zeitzone und EUR anlegen. Optionale Datenfreigaben ausgeschaltet lassen.
 2. Branche und Unternehmensgröße auswählen. Als Ziel passt **Lead-Generierung messen**. Die Nutzungsbedingungen und den Zusatz zur Datenverarbeitung als Verantwortlicher prüfen und abschließen. [Google erklärt die Kontoeinrichtung](https://support.google.com/analytics/answer/14183469?hl=de).
-3. **Web** wählen, HTTPS und `www.phinix.media` eintragen und den Stream **PHINIX.MEDIA Web** nennen. **Optimierte Analysen** ausschalten, damit automatische Klickereignisse keine vollständigen WhatsApp-Links mitsamt Telefonnummer oder Nachricht erfassen. Den Stream erstellen. Den Google-Code nicht zusätzlich direkt einfügen.
+3. **Web** wählen, HTTPS und `www.phinix.media` eintragen und den Stream **PHINIX.MEDIA Web** nennen. Den Stream erstellen. Über **Optimierte Analysen → Einstellungen** nur **Klicks auf externe Links** ausschalten und speichern, damit automatische Klickereignisse keine vollständigen WhatsApp-Links mitsamt Telefonnummer oder Nachricht erfassen. Die übrigen Messarten eingeschaltet lassen. Den Google-Code nicht zusätzlich direkt einfügen.
 4. Über **Verwaltung → Datenstreams → PHINIX.MEDIA Web** die [Mess-ID](https://support.google.com/analytics/answer/12270356?hl=de) mit dem Präfix `G-` kopieren. Keine API-Schlüssel, Zugangsdaten oder Bestätigungscodes eintragen.
 5. In der Verwaltung unter **Datenaufbewahrung** die [Speicherdauer](https://support.google.com/analytics/answer/7667196?hl=de) für Nutzer- und Ereignisdaten auf **2 Monate** stellen. **Bei neuer Aktivität zurücksetzen** deaktivieren. Google-Signale, Werbefunktionen und die Erhebung von Nutzerdaten für Werbezwecke ausgeschaltet lassen. Vor Freigabe den Text in `docker/analytics/privacy.html` mit der tatsächlichen Konfiguration, den Verträgen und den Datenübermittlungen abgleichen.
 
 ### Auf dem Server aktivieren
 
-In der vorhandenen `.env` die Zeile `PHINIX_GA4_ID=` um die öffentliche Mess-ID ergänzen. Bestehende Port- und Proxy-Einstellungen beibehalten. Die Einstellung wird beim Bau des Images gelesen. Ein Neustart allein übernimmt sie nicht.
+In der vorhandenen `.env` die Zeile `PHINIX_GA4_ID=` um die öffentliche Mess-ID ergänzen. Falls im selben Stream unter **Tag-Anleitung ansehen → Manuell installieren** eine zugehörige Container-ID angegeben wird, diese unter `PHINIX_GTM_ID=` eintragen. Das Google-Tag startet nach Einwilligung genau einmal. Im Container dürfen nur die in der Einwilligung beschriebenen Statistik-Tags feuern. Vor jeder Ergänzung die Einwilligung und den Datenschutztext prüfen. Bestehende Port- und Proxy-Einstellungen beibehalten. Die Einstellung wird beim Bau des Images gelesen. Ein Neustart allein übernimmt sie nicht.
 
 ```bash
 docker compose up -d --build
 docker compose ps
 ```
 
-Zum Abschalten das Feld wieder leeren und erneut bauen. Eine falsche Mess-ID mit ungültigem Format und eine nicht mehr zur Vorlage passende Datenschutzseite brechen den Bau ab. Eine syntaktisch korrekte, aber fremde ID kann nur der Abgleich mit dem richtigen Google-Konto ausschließen.
+Zum Abschalten beide Felder wieder leeren und erneut bauen. Eine falsche Mess-ID mit ungültigem Format und eine nicht mehr zur Vorlage passende Datenschutzseite brechen den Bau ab. Eine syntaktisch korrekte, aber fremde ID kann nur der Abgleich mit dem richtigen Google-Konto ausschließen.
 
 ### Messung kontrollieren und auswerten
 
