@@ -28,8 +28,8 @@ function phinix_public_news( $limit ) {
         'posts_per_page' => $limit,
         'orderby'        => array( 'date' => 'DESC', 'ID' => 'DESC' ),
     ) );
-    // The original magazine article was published as a page. Keep its public URL.
-    $screens = get_page_by_path( 'digitale-aussenwerbung-gladbeck-phinix-screens' );
+    // This magazine article was originally published as a page.
+    $screens = phinix_screens_page();
     if ( $screens && 'publish' === $screens->post_status && '' === $screens->post_password ) {
         $posts[] = $screens;
         usort( $posts, function ( $a, $b ) {
@@ -44,7 +44,8 @@ function phinix_news_topic( $post ) {
         'markenidentitaet-wiedererkennung' => 'Branding',
         'virtuelle-rundgaenge-branchen' => '3D-Rundgänge',
         'echo-3-meshes-iphone-3d-scan' => '3D-Rundgänge',
-        'digitale-aussenwerbung-gladbeck-phinix-screens' => 'Digital Signage',
+        PHINIX_SCREENS_SLUG => 'Digital Signage',
+        PHINIX_SCREENS_LEGACY_SLUG => 'Digital Signage',
         'impressum-pruefen-website-check' => 'Website prüfen',
     );
     if ( isset( $topics[ $post->post_name ] ) ) { return $topics[ $post->post_name ]; }

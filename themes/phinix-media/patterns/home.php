@@ -7,7 +7,7 @@
  */
 if ( ! defined( "ABSPATH" ) ) { exit; }
 ?>
-<!-- wp:group {"className":"phinix-hero","layout":{"type":"default"}} --><div class="wp-block-group phinix-hero"><!-- wp:group {"className":"hero-layout","layout":{"type":"default"}} --><div class="wp-block-group hero-layout"><!-- wp:group {"className":"hero-copy","layout":{"type":"default"}} --><div class="wp-block-group hero-copy"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">Webdesign · Branding · Marketing in Gelsenkirchen</p><!-- /wp:paragraph -->
+<!-- wp:group {"className":"phinix-hero","layout":{"type":"default"}} --><div class="wp-block-group phinix-hero"><!-- wp:group {"className":"hero-layout","layout":{"type":"default"}} --><div class="wp-block-group hero-layout"><!-- wp:group {"className":"hero-copy","layout":{"type":"default"}} --><div class="wp-block-group hero-copy"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">PHINIX.MEDIA · Werbeagentur in Gelsenkirchen</p><!-- /wp:paragraph -->
 <!-- wp:heading {"level":1,"className":"hero-title hero-title-long"} --><h1 class="wp-block-heading hero-title hero-title-long">DEIN<br>UNTERNEHMEN.<br><em>UNÜBERSEHBAR.</em></h1><!-- /wp:heading -->
 <!-- wp:paragraph {"className":"hero-description"} --><p class="hero-description">Websites, Branding und Marketing aus dem Ruhrpott!<br>Allen Unternehmen im Ruhrgebiet bieten wir einen starken Auftritt, sodass man im Pott noch gesehen wird.<br>Umsatzsteigernde Maßnahmen, die dein Unternehmen neu wachsen lassen.</p><!-- /wp:paragraph -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#kontakt">Projekt besprechen</a></div><!-- /wp:button -->
@@ -99,7 +99,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:heading {"level":3} --><h3 class="wp-block-heading">PHINIX.SCREENS</h3><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Wir gestalten digitale Außenwerbung für das Ruhrgebiet, den Niederrhein und das Münsterland. Bei PHINIX.SCREENS prüfst du die verfügbaren Displays.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>DOOH · Digital Signage · lokale Werbung</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">PHINIX.SCREENS kennenlernen</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/digital-signage/">PHINIX.SCREENS kennenlernen</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"service-card tour-card","layout":{"type":"default"}} --><div class="wp-block-group service-card tour-card">
 <!-- wp:group {"className":"tour-card__copy","layout":{"type":"default"}} --><div class="wp-block-group tour-card__copy">
@@ -147,7 +147,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:paragraph --><p>Janine Machmüller und Kevin Stumpe verbinden Design, Webentwicklung und Marketing. Unser eigener Markenauftritt zeigt, wie eine Idee auf dem Bildschirm und im Druck wirkt.</p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 <!-- wp:html --><figure class="project-visual"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/phinix-brand-stage.webp' ) ); ?>" alt="Inszeniertes Phinix Media Markenmotiv mit Kevin und Janine" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Markenvisualisierung für Phinix Media – entwickelt für einen klaren, wiedererkennbaren Auftritt.</figcaption></figure><!-- /wp:html -->
-<!-- wp:paragraph --><p><a href="/impressum-pruefen-website-check/">Impressum prüfen – welche Folgen Fehler wirklich haben</a><br><a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">Digital Signage im Ruhrgebiet, am Niederrhein und im Münsterland</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="/impressum-pruefen-website-check/">Impressum prüfen – welche Folgen Fehler wirklich haben</a><br><a href="/digital-signage/">Digital Signage im Ruhrgebiet, am Niederrhein und im Münsterland</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->
 <!-- wp:group {"className":"section team","layout":{"type":"default"},"anchor":"team"} --><div id="team" class="wp-block-group section team"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">03 / Die Menschen dahinter</p><!-- /wp:paragraph -->
@@ -224,7 +224,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 </details><!-- /wp:details -->
 <!-- wp:details --><details class="wp-block-details"><summary>Mit wem schließe ich den Vertrag bei PHINIX.MEDIA?</summary><!-- wp:paragraph --><p>Du schließt deinen Vertrag mit Kevin Stumpe. Er betreibt PHINIX.MEDIA als Einzelunternehmen. Janine Machmüller arbeitet als selbstständige Designerin und Ansprechpartnerin für Kunden in seinem Auftrag.</p><!-- /wp:paragraph --></details><!-- /wp:details -->
 <!-- wp:details --><details class="wp-block-details"><summary>Wie kann meine Website in Google und KI-Suchen erscheinen?</summary><!-- wp:paragraph --><p>Die Grundlage sind öffentlich erreichbare Seiten, klare Antworten, konsistente Unternehmensdaten, echte Erfahrungen und gute Bilder. Für Google Maps kommt ein korrekt geführtes Unternehmensprofil hinzu. Eine Aufnahme in AI Overviews oder andere KI-Antworten lässt sich nicht garantieren.</p><!-- /wp:paragraph --></details><!-- /wp:details -->
-<!-- wp:details --><details class="wp-block-details"><summary>Wo kann ich digitale Außenwerbung mit PHINIX.SCREENS buchen?</summary><!-- wp:paragraph --><p>Auf PHINIX.SCREENS findest du die aktuell buchbaren Werbeflächen und Zeiten. Phinix Media plant deine Kampagne im Ruhrgebiet, am Niederrhein oder im Münsterland und gestaltet das Motiv passend zum Display. <a href="/digitale-aussenwerbung-gladbeck-phinix-screens/">So wählst du den richtigen Standort.</a></p><!-- /wp:paragraph --></details><!-- /wp:details -->
+<!-- wp:details --><details class="wp-block-details"><summary>Wo kann ich digitale Außenwerbung mit PHINIX.SCREENS buchen?</summary><!-- wp:paragraph --><p>Auf PHINIX.SCREENS findest du die aktuell buchbaren Werbeflächen und Zeiten. Phinix Media plant deine Kampagne im Ruhrgebiet, am Niederrhein oder im Münsterland und gestaltet das Motiv passend zum Display. <a href="/digital-signage/">So wählst du den richtigen Standort.</a></p><!-- /wp:paragraph --></details><!-- /wp:details -->
 </div><!-- /wp:group -->
 <!-- wp:group {"tagName":"section","className":"section news-home","anchor":"news","layout":{"type":"default"}} --><section id="news" class="wp-block-group section news-home">
 <!-- wp:group {"className":"news-head","layout":{"type":"default"}} --><div class="wp-block-group news-head">

@@ -2,6 +2,73 @@
 /** Non-destructive installation of editorial content shipped with the theme. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+const PHINIX_SCREENS_SLUG = 'digital-signage';
+const PHINIX_SCREENS_LEGACY_SLUG = 'digitale-aussenwerbung-gladbeck-phinix-screens';
+
+// A theme update can precede the explicit setup action. Keep the existing page
+// reachable at the new permalink without writing to the database on public requests.
+function phinix_screens_page() {
+    $page = get_page_by_path( PHINIX_SCREENS_SLUG, OBJECT, array( 'page', 'post', 'attachment' ) );
+    if ( ! $page ) {
+        $page = get_page_by_path( PHINIX_SCREENS_LEGACY_SLUG, OBJECT, array( 'page' ) );
+    }
+    if ( ! $page || 'page' !== $page->post_type || ! get_post_meta( $page->ID, '_phinix_article', true ) ) {
+        return null;
+    }
+    return $page;
+}
+
+function phinix_is_screens_page() {
+    return is_page( array( PHINIX_SCREENS_SLUG, PHINIX_SCREENS_LEGACY_SLUG ) )
+        && get_post_meta( get_queried_object_id(), '_phinix_article', true );
+}
+
+add_filter( 'page_link', function ( $url, $id ) {
+    if ( false === strpos( $url, '/' . PHINIX_SCREENS_LEGACY_SLUG ) ) { return $url; }
+    $page = phinix_screens_page();
+    if ( ! $page || $page->ID !== (int) $id ) { return $url; }
+    return home_url( user_trailingslashit( '/' . PHINIX_SCREENS_SLUG, 'page' ) );
+}, 10, 2 );
+
+add_action( 'parse_request', function ( $wp ) {
+    if ( PHINIX_SCREENS_SLUG !== trim( $wp->request, '/' ) ) { return; }
+    $page = phinix_screens_page();
+    if ( $page && PHINIX_SCREENS_LEGACY_SLUG === $page->post_name ) {
+        $wp->query_vars['page_id'] = $page->ID;
+        unset( $wp->query_vars['pagename'], $wp->query_vars['name'], $wp->query_vars['error'] );
+    }
+}, 2 );
+
+add_action( 'template_redirect', function () {
+    global $wp;
+    $path = trim( $wp->request, '/' );
+    if ( ! in_array( $path, array( PHINIX_SCREENS_LEGACY_SLUG, PHINIX_SCREENS_LEGACY_SLUG . '/index.html' ), true ) ) { return; }
+    if ( ! in_array( $_SERVER['REQUEST_METHOD'], array( 'GET', 'HEAD' ), true ) || is_preview() ) { return; }
+    $page = phinix_screens_page();
+    if ( ! $page || 'publish' !== $page->post_status ) { return; }
+    $legacy = get_page_by_path( PHINIX_SCREENS_LEGACY_SLUG, OBJECT, array( 'page', 'post' ) );
+    if ( $legacy && $legacy->ID !== $page->ID ) { return; }
+
+    $target = get_permalink( $page );
+    $query = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_QUERY );
+    if ( '' !== $query ) {
+        $target .= ( false === strpos( $target, '?' ) ? '?' : '&' ) . $query;
+    }
+    if ( wp_safe_redirect( $target, 301 ) ) { exit; }
+}, 1 );
+
+// Saved Site Editor patterns can still contain the former root-relative links.
+add_filter( 'render_block', function ( $html ) {
+    if ( false === strpos( $html, PHINIX_SCREENS_LEGACY_SLUG ) || ! phinix_screens_page() ) { return $html; }
+    $old = '/' . PHINIX_SCREENS_LEGACY_SLUG . '/';
+    $new = '/' . PHINIX_SCREENS_SLUG . '/';
+    return str_replace(
+        array( 'href="' . $old, 'href="' . home_url( $old ) ),
+        array( 'href="' . $new, 'href="' . home_url( $new ) ),
+        $html
+    );
+} );
+
 function phinix_article_srcset_attributes( $image, $width, $sizes ) {
     if ( ! preg_match( '~^assets/images/articles/[a-z0-9-]+\.webp$~D', $image ) || $width <= 720 ) { return ''; }
     $small = substr( $image, 0, -5 ) . '-720.webp';
@@ -111,7 +178,7 @@ add_shortcode( 'phinix_screens_story', 'phinix_screens_story_shortcode' );
 
 /* Keep the story available on sites where the editorial page predates this theme update. */
 add_filter( 'the_content', function ( $content ) {
-    if ( ! is_page( 'digitale-aussenwerbung-gladbeck-phinix-screens' ) || has_shortcode( $content, 'phinix_screens_story' ) ) { return $content; }
+    if ( ! phinix_is_screens_page() || has_shortcode( $content, 'phinix_screens_story' ) ) { return $content; }
     $story = "\n[phinix_screens_story]\n";
     $updated = preg_replace( '/(<p[^>]*class="[^"]*service-lead[^"]*"[^>]*>.*?<\/p>)/s', '$1' . $story, $content, 1 );
     return $updated !== $content ? $updated : $story . $content;
@@ -248,7 +315,7 @@ function phinix_editorial_articles() {
                 array( '@type' => 'Thing', 'name' => 'Drohnenfilm' ),
             ),
         ),
-        'digitale-aussenwerbung-gladbeck-phinix-screens' => array(
+        PHINIX_SCREENS_SLUG => array(
             'post_type' => 'page',
             'title' => 'Digital Signage im Ruhrgebiet – wo lohnt sich dein Werbespot?',
             'excerpt' => 'Vom Café um die Ecke bis zum Konzert in Bochum. Drei Beispiele zeigen, wie du Ort, Uhrzeit und Motiv für digitale Außenwerbung in deiner Region auswählst.',
@@ -386,12 +453,35 @@ function phinix_install_editorial_articles( $status = 'draft' ) {
     $result = array( 'created' => array(), 'skipped' => array(), 'errors' => array() );
     $previous = json_decode( file_get_contents( get_theme_file_path( 'content/article-defaults-0.13.json' ) ), true );
     foreach ( phinix_editorial_articles() as $slug => $article ) {
-        $post = get_page_by_path( $slug, OBJECT, array( 'page', 'post' ) );
+        $renamed = false;
+        if ( PHINIX_SCREENS_SLUG === $slug ) {
+            $post = phinix_screens_page();
+            if ( ! $post && get_page_by_path( $slug, OBJECT, array( 'page', 'post', 'attachment' ) ) ) {
+                // Never claim an existing unrelated page or create a suffixed duplicate.
+                $result['skipped'][] = $slug;
+                continue;
+            }
+        } else {
+            $post = get_page_by_path( $slug, OBJECT, array( 'page', 'post' ) );
+        }
+        if ( $post && PHINIX_SCREENS_LEGACY_SLUG === $post->post_name ) {
+            if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+                $result['skipped'][] = $slug;
+                continue;
+            }
+            $id = wp_update_post( array( 'ID' => $post->ID, 'post_name' => $slug ), true );
+            if ( is_wp_error( $id ) ) {
+                $result['errors'][] = $id->get_error_message();
+                continue;
+            }
+            $post = get_post( $id );
+            $renamed = true;
+        }
         if ( $post && isset( $previous[ $slug ] ) && '1' === get_post_meta( $post->ID, '_phinix_article', true ) ) {
             $updated = phinix_upgrade_article_defaults( $post, $article, $previous[ $slug ] );
             if ( is_wp_error( $updated ) ) {
                 $result['errors'][] = $updated->get_error_message();
-            } elseif ( $updated ) {
+            } elseif ( $updated || $renamed ) {
                 $result['updated'][] = $slug;
             } else {
                 $result['skipped'][] = $slug;

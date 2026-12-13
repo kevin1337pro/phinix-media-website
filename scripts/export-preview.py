@@ -49,7 +49,9 @@ def published_post_paths():
 
 assets = set()
 service_slugs = json.loads((ROOT / "themes/phinix-media/content/seo-pages.json").read_text())
-fixed_slugs = ["impressum", "datenschutz", "news", "digitale-aussenwerbung-gladbeck-phinix-screens", *service_slugs]
+SIGNAGE_PATH = "/digital-signage/"
+LEGACY_SIGNAGE_PATH = "/digitale-aussenwerbung-gladbeck-phinix-screens/"
+fixed_slugs = ["impressum", "datenschutz", "news", SIGNAGE_PATH.strip("/"), *service_slugs]
 public_paths = list(dict.fromkeys(["/"] + [f"/{slug}/" for slug in fixed_slugs] + published_post_paths()))
 
 if DIST.exists():
@@ -154,6 +156,23 @@ def export_page(path, destination, canonical_path=None, is_404=False):
 for path in public_paths:
     export_page(path, Path(unquote(path).strip("/")) / "index.html", path)
 export_page("/?p=999999", "404.html", is_404=True)
+
+# Static hosts without Nginx still need to resolve old bookmarks. Preserve the
+# query and fragment, with an immediate HTML redirect for browsers without JS.
+legacy_page = DIST / LEGACY_SIGNAGE_PATH.strip("/") / "index.html"
+legacy_page.parent.mkdir(exist_ok=True)
+legacy_page.write_text(f"""<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Digital Signage – PHINIX.MEDIA</title>
+<link rel="canonical" href="{SITE_URL}{SIGNAGE_PATH}">
+<script>location.replace("{SIGNAGE_PATH}" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0;url={SIGNAGE_PATH}">
+</head>
+<body><a href="{SIGNAGE_PATH}">Weiter zu Digital Signage</a></body>
+</html>
+""")
 
 # Publish the same public News feed as WordPress, with absolute destination URLs.
 feed_path = "/news/feed.xml"

@@ -17,7 +17,7 @@ $groups = array(
             '/marketing-content/' => 'Marketing & Content',
             '/seo-local-geo/' => 'SEO & lokale Suche',
             '/3d-rundgaenge/' => '3D-Rundgänge',
-            '/digitale-aussenwerbung-gladbeck-phinix-screens/' => 'Digital Signage',
+            '/digital-signage/' => 'Digital Signage',
             '/#website-pruefen' => 'Website prüfen',
         ),
     ),

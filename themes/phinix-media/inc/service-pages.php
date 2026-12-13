@@ -43,7 +43,7 @@ add_filter( 'render_block_core/post-content', function ( $html, $block, $instanc
         $article_slug = phinix_editorial_articles()[ $slug ]['related_article'] ?? '';
     }
     if ( empty( $article_slug ) ) { return $html; }
-    $article = get_page_by_path( $article_slug, OBJECT, array( 'post', 'page' ) );
+    $article = PHINIX_SCREENS_SLUG === $article_slug ? phinix_screens_page() : get_page_by_path( $article_slug, OBJECT, array( 'post', 'page' ) );
     if ( ! $article || 'publish' !== $article->post_status || $article->post_password ) { return $html; }
     $url = get_permalink( $article );
     if ( false !== strpos( $html, esc_url( $url ) . '"' ) || false !== strpos( $html, '/' . $article_slug . '/"' ) ) { return $html; }
@@ -96,7 +96,7 @@ function phinix_install_service_pages( $status = 'draft' ) {
 add_action( 'admin_menu', function () {
     add_theme_page( 'Phinix einrichten', 'Phinix einrichten', 'edit_theme_options', 'phinix-setup', function () {
         if ( ! current_user_can( 'edit_theme_options' ) ) { return; }
-        echo '<div class="wrap"><h1>Phinix: Inhalte einrichten</h1><p>Erstellt fehlende Leistungsseiten, News, Artikel und Rechtstexte als Entwürfe. Das Theme aktualisiert seine ursprünglichen Titel, Einleitungen und Suchbeschreibungen auf Leistungsseiten. Bei den Beiträgen zu Digital Signage und Echo-3 aktualisiert es die Originaltexte aus Version 0.13 einschließlich der zugehörigen Bild- und Suchangaben. Diese Änderungen sind bei veröffentlichten Beiträgen sofort sichtbar. Redaktionell angepasste Felder bleiben erhalten. Das Einrichten aktualisiert auch die vom Theme erstellten Rechtstexte, wenn du deren Inhalt noch nicht selbst bearbeitet hast. Prüfe die Entwürfe und veröffentliche sie, sobald sie bereit sind.</p><p>Bei einem aktiven SEO-Plugin trägst du Titel, Beschreibungen und Unternehmensdaten dort ein.</p>';
+        echo '<div class="wrap"><h1>Phinix: Inhalte einrichten</h1><p>Erstellt fehlende Leistungsseiten, News, Artikel und Rechtstexte als Entwürfe. Das Theme aktualisiert seine ursprünglichen Titel, Einleitungen und Suchbeschreibungen auf Leistungsseiten. Der bisherige Digital-Signage-Ratgeber erhält die Adresse /digital-signage/. Die bisherige Adresse leitet dauerhaft dorthin weiter. Bei den Beiträgen zu Digital Signage und Echo-3 aktualisiert es die Originaltexte aus Version 0.13 einschließlich der zugehörigen Bild- und Suchangaben. Diese Änderungen sind bei veröffentlichten Beiträgen sofort sichtbar. Redaktionell angepasste Felder bleiben erhalten. Das Einrichten aktualisiert auch die vom Theme erstellten Rechtstexte, wenn du deren Inhalt noch nicht selbst bearbeitet hast. Prüfe die Entwürfe und veröffentliche sie, sobald sie bereit sind.</p><p>Bei einem aktiven SEO-Plugin trägst du Titel, Beschreibungen und Unternehmensdaten dort ein.</p>';
         echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="phinix_setup_pages">';
         wp_nonce_field( 'phinix_setup_pages' ); submit_button( 'Entwürfe anlegen und Originalinhalte aktualisieren' ); echo '</form></div>';
     } );

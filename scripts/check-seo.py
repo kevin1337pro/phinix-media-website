@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlparse
-from urllib.request import urlopen
+from urllib.request import HTTPRedirectHandler, build_opener, urlopen
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,6 +27,8 @@ EXPECT_NOINDEX = not PRODUCTION and (STATIC or os.environ.get("PHINIX_EXPECT_NOI
 EXPECTED_BASE = PUBLIC_URL if PRODUCTION else (PREVIEW_URL if STATIC else ORIGIN)
 
 PAGES = json.loads((ROOT / "themes/phinix-media/content/seo-pages.json").read_text())
+LEGACY_SIGNAGE_PATH = "/digitale-aussenwerbung-gladbeck-phinix-screens/"
+SIGNAGE_PATH = "/digital-signage/"
 ECHO_SLUG = "echo-3-meshes-iphone-3d-scan"
 ECHO_TITLE = "Echo-3 und Meshes – welches Haus passt zu uns?"
 ECHO_PUBLISHED = datetime(2026, 12, 7, 10, 0)
@@ -34,7 +36,7 @@ ECHO_IMAGE = "/wp-content/themes/phinix-media/assets/images/articles/echo-3-haus
 ARROW_GLYPH = re.compile(r"[\u2190-\u21ff\u2794-\u27be\u27f0-\u27ff]")
 ARTICLES = {
     ECHO_SLUG: "BlogPosting",
-    "digitale-aussenwerbung-gladbeck-phinix-screens": "Article",
+    "digital-signage": "Article",
     "impressum-pruefen-website-check": "BlogPosting",
     "virtuelle-rundgaenge-branchen": "BlogPosting",
     "markenidentitaet-wiedererkennung": "BlogPosting",
@@ -357,6 +359,7 @@ for slug in SLUGS:
     raw = get(path)
     page = Page()
     page.feed(raw)
+    assert LEGACY_SIGNAGE_PATH not in raw, (path, "Link zur alten Digital-Signage-Adresse")
     assert not page.arrows_in_controls, (path, "Native arrow in link or button", page.arrows_in_controls)
     assert_social_footer(page, path)
     assert_team_profiles(page, path)
@@ -404,6 +407,13 @@ for slug in SLUGS:
     if slug == "impressum":
         assert all(term in text for term in ("Kevin Stumpe", "Einzelunternehmen", "DE369075395", "§ 18 Abs. 2", "Janine Machmüller", "Kooperationspartnerin")), path
         assert any(a.get("href") == "mailto:janine@phinix.media" for a in page.anchors), path
+
+    if not slug:
+        website = next(entity for entity in graph if entity["@type"] == "WebSite")
+        for entity in (organization, website):
+            assert entity["name"] == "PHINIX.MEDIA" and entity["alternateName"] == "Phinix Media"
+        assert meta_values(page, "property", "og:site_name") == ["PHINIX.MEDIA"]
+        assert meta_values(page, "property", "og:title")[0].startswith("PHINIX.MEDIA")
 
     if slug in {"", "news"}:
         listed_paths = [card["path"] for card in page.news_cards]
@@ -476,7 +486,7 @@ for slug in SLUGS:
                         candidate_path = urlparse(candidate.split()[0]).path
                         assert (STATIC_ROOT / candidate_path.lstrip("/")).is_file(), candidate_path
             assert any(urlparse(a.get("href", "")).path == "/branding/" for a in page.anchors), path
-        if slug == "digitale-aussenwerbung-gladbeck-phinix-screens":
+        if slug == "digital-signage":
             assert any(item.get("href") == "https://www.phinix-screens.com/" for item in page.anchors)
             planning = next(item for item in article["mentions"] if item["@type"] == "Service")
             assert {area["name"] for area in planning["areaServed"]} == {"Ruhrgebiet", "Niederrhein", "Münsterland"}
@@ -576,6 +586,26 @@ for slug in SLUGS:
     )
 
 if STATIC:
+    redirect = static_file(LEGACY_SIGNAGE_PATH).read_text()
+    assert f'content="0;url={SIGNAGE_PATH}"' in redirect
+    assert f'rel="canonical" href="{EXPECTED_BASE}{SIGNAGE_PATH}"' in redirect
+    assert f'location.replace("{SIGNAGE_PATH}" + location.search + location.hash)' in redirect
+else:
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+
+    opener = build_opener(NoRedirect)
+    for old_path in (LEGACY_SIGNAGE_PATH.rstrip("/"), LEGACY_SIGNAGE_PATH, LEGACY_SIGNAGE_PATH + "index.html"):
+        query = "?utm_source=test&campaign=Ruhr%20Nord"
+        try:
+            with opener.open(ORIGIN + old_path + query, timeout=45) as response:
+                raise AssertionError((old_path, "Expected HTTP 301", response.status))
+        except HTTPError as error:
+            assert error.code == 301, (old_path, error.code)
+            assert error.headers["Location"] == ORIGIN + SIGNAGE_PATH + query, error.headers["Location"]
+
+if STATIC:
     not_found_source = (STATIC_ROOT / "404.html").read_text()
 else:
     try:
@@ -615,6 +645,7 @@ if STATIC:
         sitemap = ElementTree.parse(STATIC_ROOT / "sitemap.xml").getroot()
         sitemap_locations = {element.text for element in sitemap.findall("{*}url/{*}loc")}
         expected_locations = {PUBLIC_URL + path for path in PUBLIC_PATHS}
+        assert PUBLIC_URL + LEGACY_SIGNAGE_PATH not in sitemap_locations
         assert expected_locations <= sitemap_locations, (sitemap_locations, expected_locations)
         assert all(static_file(urlparse(url).path).exists() for url in sitemap_locations)
         brand_url = next(url for url in sitemap if url.findtext("{*}loc") == PUBLIC_URL + "/markenidentitaet-wiedererkennung/")

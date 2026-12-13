@@ -27,7 +27,7 @@ function phinix_business_data() {
     // Public business contact information: phinix.media/impressum/, checked 2026-09-04.
     // No opening hours, walk-in availability, extra branches or review scores asserted.
     return array(
-        'name' => 'Phinix Media', 'city' => 'Gelsenkirchen',
+        'name' => 'PHINIX.MEDIA', 'alternate_name' => 'Phinix Media', 'city' => 'Gelsenkirchen',
         'owner' => 'Kevin Stumpe', 'vat_id' => 'DE369075395',
         'partner' => 'Janine Machmüller', 'partner_email' => 'janine@phinix.media',
         'street' => 'Buerelterstraße 27', 'postal_code' => '45896', 'country' => 'DE',
@@ -52,9 +52,9 @@ function phinix_absolute_theme_file_uri( $path ) {
 function phinix_seo_page_data() {
     if ( is_front_page() && ! is_paged() ) {
         return array(
-            'title' => 'Werbeagentur in Gelsenkirchen für das Ruhrgebiet | Phinix Media',
+            'title' => 'PHINIX.MEDIA – Werbeagentur in Gelsenkirchen fürs Ruhrgebiet',
             'description' => 'Webdesign, Branding, SEO und Digital Signage aus Gelsenkirchen. Kevin Stumpe und Janine Machmüller planen mit dir den Auftritt deines Unternehmens im Ruhrgebiet.',
-            'url' => home_url( '/' ), 'name' => 'Phinix Media – Design, Web und Marketing',
+            'url' => home_url( '/' ), 'name' => 'PHINIX.MEDIA – Werbeagentur in Gelsenkirchen',
         );
     }
     if ( ! is_singular() || post_password_required() ) { return null; }
@@ -88,10 +88,11 @@ add_action( 'wp_head', function () {
     if ( $data['description'] ) {
         echo '<meta name="description" content="' . esc_attr( $data['description'] ) . '">' . "\n";
     }
+    $business = phinix_business_data();
     $is_article = ! empty( $data['id'] ) && ( is_singular( 'post' ) || get_post_meta( $data['id'], '_phinix_article', true ) );
     // Jetpack normally owns social metadata on WordPress.com; do not emit a second set.
     if ( ! class_exists( 'Jetpack' ) ) {
-        $social = array( 'og:type' => $is_article ? 'article' : 'website', 'og:locale' => 'de_DE', 'og:site_name' => 'Phinix Media', 'og:title' => $data['title'], 'og:description' => $data['description'], 'og:url' => $data['url'] );
+        $social = array( 'og:type' => $is_article ? 'article' : 'website', 'og:locale' => 'de_DE', 'og:site_name' => $business['name'], 'og:title' => $data['title'], 'og:description' => $data['description'], 'og:url' => $data['url'] );
         foreach ( $social as $property => $value ) {
             echo '<meta property="' . esc_attr( $property ) . '" content="' . esc_attr( $value ) . '">' . "\n";
         }
@@ -129,11 +130,10 @@ add_action( 'wp_head', function () {
         }
         echo '<meta name="twitter:card" content="' . esc_attr( $twitter_card ) . '">' . "\n";
     }
-    $business = phinix_business_data();
     $home = home_url( '/' );
     $org = array(
         '@type' => 'LocalBusiness', '@id' => $home . '#organization',
-        'name' => $business['name'], 'url' => $home,
+        'name' => $business['name'], 'alternateName' => $business['alternate_name'], 'url' => $home,
         'legalName' => $business['owner'],
         'description' => 'Werbeagentur von Kevin Stumpe in Gelsenkirchen für Webdesign, Branding und Marketing in Kooperation mit der selbstständigen Designerin Janine Machmüller.',
         'contactPoint' => array(
@@ -141,7 +141,7 @@ add_action( 'wp_head', function () {
             'name' => $business['partner'], 'email' => $business['partner_email'],
         ),
         'telephone' => $business['phone'], 'email' => $business['email'],
-        'logo' => phinix_absolute_theme_file_uri( 'assets/images/phinix-symbol-white.svg' ),
+        'logo' => phinix_absolute_theme_file_uri( 'assets/icons/apple-touch-icon.png' ),
         'image' => phinix_absolute_theme_file_uri( 'assets/images/people/kevin-janine-dark.webp' ),
         'knowsAbout' => array( 'Webdesign', 'WordPress', 'Responsive Webdesign', 'Branding', 'Corporate Design', 'Logodesign', 'Grafikdesign', 'Printdesign', 'Content-Marketing', 'Social-Media-Marketing', 'Suchmaschinenoptimierung', 'Local SEO', 'Generative Engine Optimization', 'Digital Signage', 'Virtuelle 360°-Rundgänge', '3D-Stadionpräsentationen' ),
         'address' => array( '@type' => 'PostalAddress', 'streetAddress' => $business['street'], 'postalCode' => $business['postal_code'], 'addressLocality' => $business['city'], 'addressCountry' => $business['country'] ),
@@ -150,7 +150,12 @@ add_action( 'wp_head', function () {
     $instagram = get_option( 'phinix_social_instagram', phinix_social_channels()['instagram'][1] );
     if ( $instagram ) { $org['sameAs'] = array( esc_url_raw( $instagram ) ); }
     $webpage = array( '@type' => 'WebPage', '@id' => $data['url'] . '#webpage', 'url' => $data['url'], 'name' => $data['name'], 'description' => $data['description'], 'inLanguage' => 'de-DE', 'isPartOf' => array( '@id' => $home . '#website' ) );
-    $graph = array( $org, array( '@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home, 'name' => 'Phinix Media', 'inLanguage' => 'de-DE', 'publisher' => array( '@id' => $home . '#organization' ) ) );
+    $website = array(
+        '@type' => 'WebSite', '@id' => $home . '#website', 'url' => $home,
+        'name' => $business['name'], 'alternateName' => $business['alternate_name'],
+        'inLanguage' => 'de-DE', 'publisher' => array( '@id' => $org['@id'] ),
+    );
+    $graph = array( $org, $website );
     if ( is_front_page() ) {
         $webpage['mainEntity'] = array( '@id' => $org['@id'] );
     } else {
@@ -187,7 +192,7 @@ add_action( 'wp_head', function () {
                 'mainEntityOfPage' => array( '@id' => $data['url'] . '#webpage' ),
             );
             if ( $about ) { $article['about'] = $about; }
-            if ( is_page( 'digitale-aussenwerbung-gladbeck-phinix-screens' ) ) {
+            if ( phinix_is_screens_page() ) {
                 // These regions describe campaign planning, not the inventory of bookable displays.
                 $regions = array_values( array_filter( $about, static function ( $topic ) {
                     return ( $topic['@type'] ?? '' ) === 'Place';
