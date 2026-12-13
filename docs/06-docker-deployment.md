@@ -11,7 +11,7 @@ Am einfachsten klont der Server das öffentliche Repository. Beim Versand als Or
 - `Dockerfile`
 - `docker-compose.yml`
 - `.dockerignore`
-- `docker/nginx.conf`
+- der vollständige Ordner `docker/` mit Nginx-Konfiguration und Statistikmodul
 - der vollständige Ordner `dist-production/`
 
 ## Start auf dem Server
@@ -44,6 +44,38 @@ cat dist-production/robots.txt
 Nur `dist-production/404.html` darf dabei `noindex` enthalten. `robots.txt` muss Crawler zulassen und auf `https://www.phinix.media/sitemap.xml` verweisen.
 
 Die Standardkonfiguration bindet den Container an `127.0.0.1:8080`. Ein vorhandener Nginx-, Caddy- oder Traefik-Reverse-Proxy kann die Domain mit TLS dorthin weiterleiten. Für einen bewusst direkt erreichbaren Port kann in `.env` `PHINIX_BIND=0.0.0.0` gesetzt werden; TLS sollte trotzdem am Reverse Proxy enden.
+
+## Google Analytics 4 optional einrichten
+
+Ohne Mess-ID bleibt die öffentliche Website unverändert. Die private Vorschau und das WordPress-Theme enthalten kein Tracking. Erst der Docker-Build mit Mess-ID ergänzt im öffentlichen Export die Statistik-Auswahl, den Widerruf im Footer und die passenden Hinweise unter [Datenschutz](https://www.phinix.media/datenschutz/#statistik). Die Quelldateien in `dist-production/` bleiben dabei unverändert.
+
+### Google-Konto vorbereiten
+
+1. Im eigenen Firmenkonto [Google Analytics öffnen](https://analytics.google.com/) und **Messung starten** wählen. Das Konto **PHINIX.MEDIA** und die Property **PHINIX.MEDIA Website** mit deutscher Zeitzone und EUR anlegen. Optionale Datenfreigaben ausgeschaltet lassen.
+2. Branche und Unternehmensgröße auswählen. Als Ziel passt **Lead-Generierung messen**. Die Nutzungsbedingungen und den Zusatz zur Datenverarbeitung als Verantwortlicher prüfen und abschließen. [Google erklärt die Kontoeinrichtung](https://support.google.com/analytics/answer/14183469?hl=de).
+3. **Web** wählen, HTTPS und `www.phinix.media` eintragen und den Stream **PHINIX.MEDIA Web** nennen. **Optimierte Analysen** ausschalten, damit automatische Klickereignisse keine vollständigen WhatsApp-Links mitsamt Telefonnummer oder Nachricht erfassen. Den Stream erstellen. Den Google-Code nicht zusätzlich direkt einfügen.
+4. Über **Verwaltung → Datenstreams → PHINIX.MEDIA Web** die [Mess-ID](https://support.google.com/analytics/answer/12270356?hl=de) mit dem Präfix `G-` kopieren. Keine API-Schlüssel, Zugangsdaten oder Bestätigungscodes eintragen.
+5. In der Verwaltung unter **Datenaufbewahrung** die [Speicherdauer](https://support.google.com/analytics/answer/7667196?hl=de) für Nutzer- und Ereignisdaten auf **2 Monate** stellen. **Bei neuer Aktivität zurücksetzen** deaktivieren. Google-Signale, Werbefunktionen und die Erhebung von Nutzerdaten für Werbezwecke ausgeschaltet lassen. Vor Freigabe den Text in `docker/analytics/privacy.html` mit der tatsächlichen Konfiguration, den Verträgen und den Datenübermittlungen abgleichen.
+
+### Auf dem Server aktivieren
+
+In der vorhandenen `.env` die Zeile `PHINIX_GA4_ID=` um die öffentliche Mess-ID ergänzen. Bestehende Port- und Proxy-Einstellungen beibehalten. Die Einstellung wird beim Bau des Images gelesen. Ein Neustart allein übernimmt sie nicht.
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Zum Abschalten das Feld wieder leeren und erneut bauen. Eine falsche Mess-ID mit ungültigem Format und eine nicht mehr zur Vorlage passende Datenschutzseite brechen den Bau ab. Eine syntaktisch korrekte, aber fremde ID kann nur der Abgleich mit dem richtigen Google-Konto ausschließen.
+
+### Messung kontrollieren und auswerten
+
+1. In einem neuen privaten Fenster die öffentliche Website öffnen. Im Netzwerkprotokoll prüfen, dass vor Zustimmung und nach Ablehnung keine Anfragen an Google Analytics oder Google Tag Manager abgehen. Unter **Statistik** anschließend zustimmen.
+2. Eine Leistung aufrufen und einen Kontaktlink anklicken. Zum Prüfen reicht der Klick. Eine Nachricht muss nicht abgeschickt werden. In [Berichte → Echtzeit](https://support.google.com/analytics/answer/9271392?hl=de) nach `page_view` und `contact_click` suchen. Ein Klick zeigt Interesse an einer Kontaktaufnahme, keinen bestätigten Auftrag.
+3. Um die Kanäle in Berichten zu trennen, unter **Verwaltung → Benutzerdefinierte Definitionen** die [ereignisbezogene Dimension](https://support.google.com/analytics/answer/14239696?hl=de) **Kontaktweg** mit dem Ereignisparameter `method` anlegen. Die Werte sind `phone`, `email` und `whatsapp`. In der explorativen Datenanalyse die Zeilen **Seitenpfad** und **Kontaktweg**, den Wert **Ereignisanzahl** und den Filter **Ereignisname = contact_click** verwenden. Berichte enthalten nur erfasste Besuche. URL-Parameter und Sprungmarken werden aus der übergebenen Seitenadresse entfernt.
+4. Unter **Statistik → Widerrufen** die Wahl zurücknehmen und eine weitere Seite öffnen. Die Statistik-Cookies sollen gelöscht sein und keine neuen Messungen erfolgen. Die Entscheidung gilt im jeweiligen Browser auf der jeweiligen Domain bis zu 180 Tage. Ohne verfügbaren lokalen Speicher gilt sie nur für die aktuelle Seite.
+
+Die lokalen Tests mit `node scripts/test-analytics.mjs` simulieren die Google-Schnittstelle und senden keine Daten an Google. Sie ersetzen die Prüfung der veröffentlichten Website nicht.
 
 ## Prüfung
 

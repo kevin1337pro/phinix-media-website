@@ -2,10 +2,12 @@ name: phinix-media
 
 services:
   website:
-    image: phinix-media-site:0.14.1
+    image: phinix-media-site:0.14.2
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        PHINIX_GA4_ID: "${PHINIX_GA4_ID:-}"
     restart: unless-stopped
     init: true
     read_only: true
