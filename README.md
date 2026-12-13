@@ -4,6 +4,10 @@ Stand: 20.11.2026 · Eigenes WordPress-Block-Theme 0.11.0 · geprüfter Produkti
 
 **DEIN UNTERNEHMEN. UNÜBERSEHBAR.**
 
+## Server-Update für PHINIX.MEDIA
+
+Der Branch `codex/analytics-chatgpt` enthält den fertigen Produktionsstand der 14 Seiten mit Google Analytics nach Zustimmung und der ChatGPT-Domainverifizierung. [Anleitung für den Server](docs/07-analytics-chatgpt.md)
+
 ## Ergebnis
 
 - Individuelles Theme für WordPress.com mit lokal eingebundener Bebas Neue und eigenem animiertem Hero.
