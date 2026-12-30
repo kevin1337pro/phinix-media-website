@@ -33,8 +33,12 @@ ECHO_SLUG = "echo-3-meshes-iphone-3d-scan"
 ECHO_TITLE = "Echo-3 und Meshes – welches Haus passt zu uns?"
 ECHO_PUBLISHED = datetime(2026, 12, 7, 10, 0)
 ECHO_IMAGE = "/wp-content/themes/phinix-media/assets/images/articles/echo-3-hausbesichtigung.webp"
+NFC_SLUG = "nfc-google-bewertungen"
+NFC_URL = "https://kevin1337pro.github.io/phinix-nfc/"
+NFC_IMAGE = "/wp-content/themes/phinix-media/assets/images/articles/nfc-aufsteller-google.webp"
 ARROW_GLYPH = re.compile(r"[\u2190-\u21ff\u2794-\u27be\u27f0-\u27ff]")
 ARTICLES = {
+    NFC_SLUG: "BlogPosting",
     ECHO_SLUG: "BlogPosting",
     "digital-signage": "Article",
     "impressum-pruefen-website-check": "BlogPosting",
@@ -52,6 +56,12 @@ SOCIAL_PROFILES = {
     "whatsapp": "https://wa.me/4917655376651",
     "facebook": "https://www.facebook.com/share/1Fh4tE9sjM/?mibextid=wwXIfr",
     "linkedin": "https://www.linkedin.com/in/kevin-stumpe-18a31926b",
+}
+JANINE_PROFILES = {
+    "twitter": "https://x.com/MiVidaLoca8896",
+    "instagram": "https://www.instagram.com/janinemachmueller/",
+    "facebook": "https://www.facebook.com/profile.php?id=61596732124112",
+    "linkedin": "https://www.linkedin.com/in/janine-machmueller-3234aa405/",
 }
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -300,14 +310,17 @@ def assert_team_profiles(page, path):
         heading_id = headings[0].get("id")
         assert heading_id and heading_id not in heading_ids and row.get("aria-labelledby") == heading_id, (path, name)
         heading_ids.add(heading_id)
+        expected = JANINE_PROFILES if name == "Janine" else {}
         for node in row.iter():
-            assert node.tag not in {"a", "button", "input", "select", "textarea"}, (path, name, node.tag)
+            assert node.tag not in {"button", "input", "select", "textarea"}, (path, name, node.tag)
             assert node.get("role") not in {"button", "link"}, (path, name, node.attrib)
-            assert "href" not in node.attrib and "tabindex" not in node.attrib, (path, name, node.attrib)
+            assert (node.tag == "a") == ("href" in node.attrib) and "tabindex" not in node.attrib, (path, name, node.attrib)
         pending = [node for node in row.iter() if "team-social-pending" in node.get("class", "").split()]
-        assert len(pending) == len(list(row.iter("picture"))) == len(SOCIAL_PROFILES), (path, name)
+        links = list(row.iter("a"))
+        assert len(links) == len(expected), (path, name)
+        assert len(pending) + len(links) == len(list(row.iter("picture"))) == len(SOCIAL_PROFILES), (path, name)
         motifs = []
-        for item in pending:
+        for item in links + pending:
             images = item.findall(".//picture/img")
             assert len(images) == 1, (path, name, item.attrib)
             image = images[0].attrib
@@ -315,13 +328,40 @@ def assert_team_profiles(page, path):
             motif = Path(asset).stem
             assert asset.endswith("/assets/images/kontur/dunkel/" + motif + ".svg"), (path, name, asset)
             channel = "X" if motif == "twitter" else motif
-            labels = [node for node in item.iter() if "screen-reader-text" in node.get("class", "").split()]
-            assert len(labels) == 1, (path, name, motif)
-            label = "".join(labels[0].itertext()).lower()
-            assert channel.lower() in label and "link folgt" in label, (path, name, motif, label)
+            if motif in expected:
+                assert item.get("href") == expected[motif], (path, name, motif)
+                assert item.get("aria-label", "").lower() == f"{name} auf {channel}".lower(), (path, name, motif)
+            else:
+                labels = [node for node in item.iter() if "screen-reader-text" in node.get("class", "").split()]
+                assert len(labels) == 1, (path, name, motif)
+                label = "".join(labels[0].itertext()).lower()
+                assert channel.lower() in label and "link folgt" in label, (path, name, motif, label)
+                assert not list(item.iter("a")), (path, name, motif)
             assert_kontur_image(page, image)
             motifs.append(motif)
         assert set(motifs) == SOCIAL_PROFILES.keys(), (path, name, motifs)
+
+
+def assert_contact_and_reviews(page, raw):
+    base = "/wp-content/themes/phinix-media/assets/"
+    photo = base + "images/people/janine-kontakt"
+    images = [i for i in page.images if urlparse(i.get("src", "")).path == photo + ".webp"]
+    assert len(images) == 1 and "Janine Machmüller" in images[0]["alt"]
+    image = images[0]
+    assert image.get("loading") == "lazy" and image["width"] == image["height"] == "960"
+    variants = {urlparse(url).path: width for url, width in (part.split() for part in image["srcset"].split(","))}
+    assert image["sizes"] and variants == {photo + "-480.webp": "480w", photo + ".webp": "960w"}
+    assert raw.index('id="bewertungen"') < raw.index('id="kontakt"') < raw.index('class="contact-portrait"')
+    assert raw.count('class="review"') == 4 and 'data-review="prev"' in raw and 'data-review="next"' in raw
+    urls = [link.get("href", "") for link in page.anchors]
+    assert urls.count("https://search.google.com/local/writereview?placeid=ChIJETCcQhF2La4RFCub5MHtUMQ") == 1
+    assert len({url for url in urls if url.startswith("https://www.google.com/maps/reviews/data=")}) == 4
+    assert any(url.startswith("https://www.google.com/maps/place/Phinix+Media/") for url in urls)
+    assert 'id="phinix-reviews-js"' in raw and 'phinix-reviews-css' in raw
+    assert not re.search(r'<(?:iframe|script|img)\b[^>]+src=["\']https?://[^/]*google\.', raw, re.I)
+    if STATIC:
+        for asset in [*variants, base + "reviews.css", base + "reviews.js"]:
+            assert (STATIC_ROOT / asset.lstrip("/")).is_file(), asset
 
 
 def assert_clean_public_source(path, raw, page):
@@ -409,6 +449,7 @@ for slug in SLUGS:
         assert any(a.get("href") == "mailto:janine@phinix.media" for a in page.anchors), path
 
     if not slug:
+        assert_contact_and_reviews(page, raw)
         website = next(entity for entity in graph if entity["@type"] == "WebSite")
         for entity in (organization, website):
             assert entity["name"] == "PHINIX.MEDIA" and entity["alternateName"] == "Phinix Media"
@@ -419,6 +460,8 @@ for slug in SLUGS:
         listed_paths = [card["path"] for card in page.news_cards]
         listed_dates = [card["date"] for card in page.news_cards]
         assert listed_dates == sorted(listed_dates, reverse=True), (path, listed_dates)
+        if f"/{NFC_SLUG}/" in listed_paths:
+            assert any(urlparse(img["src"]).path == NFC_IMAGE and img.get("alt") for img in page.images), path
         if f"/{ECHO_SLUG}/" in listed_paths:
             assert listed_dates[listed_paths.index(f"/{ECHO_SLUG}/")] == ECHO_PUBLISHED.date(), (path, listed_dates)
             assert_echo_image(page, path)
@@ -447,6 +490,8 @@ for slug in SLUGS:
         assert service["areaServed"] == organization["areaServed"], path
     if slug == "branding":
         assert any(urlparse(a.get("href", "")).path == "/markenidentitaet-wiedererkennung/" for a in page.anchors), path
+    if slug == "print-design":
+        assert any(urlparse(a.get("href", "")).path == f"/{NFC_SLUG}/" for a in page.anchors), path
     if slug in LEGAL:
         assert "Service" not in types and "BreadcrumbList" in types
     if slug in ARTICLES:
@@ -463,6 +508,18 @@ for slug in SLUGS:
         article = next(entity for entity in graph if entity["@type"] == schema_type)
         assert article["image"].startswith(EXPECTED_BASE + "/"), (path, article["image"])
         assert article.get("about")
+        if slug == NFC_SLUG:
+            assert article["headline"] == page.headings[0] and article["url"] == EXPECTED_BASE + path, path
+            assert article["image"] == EXPECTED_BASE + NFC_IMAGE, path
+            assert article["datePublished"] in page.times, path
+            targets = {a.get("href") for a in page.anchors}
+            assert all(NFC_URL + suffix in targets for suffix in ("", "#karten", "#designs", "#preise", "#funktion", "noir/", "forno/")), path
+            assert any(urlparse(link.get("href", "")).path.endswith("/assets/nfc.css") for link in page.links), path
+            assert raw.count('class="nfc-picker__panel"') == 3 and raw.count('type="radio"') >= 3, path
+            products = [img for img in page.images if "/articles/nfc-" in img.get("src", "")]
+            assert len(products) == 4 and all(img.get("alt") and img.get("width") and img.get("height") for img in products), path
+            if STATIC:
+                assert all((STATIC_ROOT / urlparse(img["src"]).path.lstrip("/")).is_file() for img in products), path
         if slug == ECHO_SLUG:
             assert_echo_image(page, path)
             assert all(term in text for term in ("60 Euro Fahrtkosten", "3 Stunden und 45 Minuten", "Reihenhaus in Bottrop")), path

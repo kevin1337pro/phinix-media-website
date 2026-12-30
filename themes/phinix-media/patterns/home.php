@@ -232,10 +232,14 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- wp:paragraph --><p><a href="<?php echo esc_url( home_url( '/news/' ) ); ?>">Alle Beiträge ansehen</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->
 <!-- wp:phinix/news {"view":"home"} /-->
 </section><!-- /wp:group -->
-<!-- wp:group {"className":"section contact-section","layout":{"type":"default"},"anchor":"kontakt"} --><div id="kontakt" class="wp-block-group section contact-section"><!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">06 / Dein nächstes Projekt</p><!-- /wp:paragraph -->
+<!-- wp:phinix/google-reviews /-->
+<!-- wp:group {"className":"section contact-section","layout":{"type":"default"},"anchor":"kontakt"} --><div id="kontakt" class="wp-block-group section contact-section">
+<!-- wp:group {"className":"contact-layout","layout":{"type":"default"}} --><div class="wp-block-group contact-layout">
+<!-- wp:group {"className":"contact-intro","layout":{"type":"default"}} --><div class="wp-block-group contact-intro">
+<!-- wp:paragraph {"className":"eyebrow"} --><p class="eyebrow">06 / Dein nächstes Projekt</p><!-- /wp:paragraph -->
 <!-- wp:heading {"level":2,"className":"section-title"} --><h2 class="wp-block-heading section-title">LASS UNS<br>ETWAS BEWEGEN.</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Eine neue Website? Ein klarer Markenauftritt? Mehr Sichtbarkeit? Erzähl Janine, was du vorhast. Gemeinsam finden wir den passenden Einstieg.</p><!-- /wp:paragraph -->
-<!-- wp:group {"className":"contact-layout","layout":{"type":"default"}} --><div class="wp-block-group contact-layout"><!-- wp:group {"className":"contact-slot","layout":{"type":"default"}} --><div class="wp-block-group contact-slot"><!-- wp:group {"className":"kontur-label","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+</div><!-- /wp:group -->
+<!-- wp:group {"className":"contact-slot","layout":{"type":"default"}} --><div class="wp-block-group contact-slot"><!-- wp:group {"className":"kontur-label","layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group kontur-label">
 <!-- wp:html -->
 <?php phinix_kontur_icon( 'kontakt', 'dunkel', 48 ); ?>
@@ -244,5 +248,12 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 </div><!-- /wp:group -->
 <!-- wp:paragraph --><p>Erzähl Janine, was du mit deinem Auftritt erreichen möchtest. Schreib ihr an <a href="mailto:janine@phinix.media">janine@phinix.media</a> oder ruf uns unter <a href="tel:+4917655376651">0176 55376651</a> an.</p><!-- /wp:paragraph -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media">Projekt per E-Mail besprechen</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
-</div><!-- /wp:group --><!-- wp:html --><figure class="contact-portrait"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-close-portrait.webp' ) ); ?>" alt="Porträt von Janine, Ansprechpartnerin für Kundenkontakt" width="900" height="900" loading="lazy" decoding="async"></figure><!-- /wp:html --></div><!-- /wp:group -->
+</div><!-- /wp:group --><!-- wp:html -->
+<figure class="contact-portrait">
+    <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-kontakt.webp' ) ); ?>"
+         srcset="<?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-kontakt-480.webp' ) ); ?> 480w, <?php echo esc_url( get_theme_file_uri( 'assets/images/people/janine-kontakt.webp' ) ); ?> 960w"
+         sizes="(max-width: 760px) min(420px, 88vw), min(520px, 36vw)"
+         alt="Janine Machmüller, deine Ansprechpartnerin bei PHINIX.MEDIA" width="960" height="960" loading="lazy" decoding="async">
+    <figcaption>Janine Machmüller</figcaption>
+</figure><!-- /wp:html --></div><!-- /wp:group -->
 </div><!-- /wp:group -->

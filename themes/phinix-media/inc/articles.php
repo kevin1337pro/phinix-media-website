@@ -82,6 +82,7 @@ function phinix_theme_picture_shortcode( $attributes ) {
     $images = array(
         'phinix-brand-stage.webp' => array( 'people', 1600, 900 ),
         '3d-stadionmodell.webp' => array( 'articles', 1440, 810 ),
+        'nfc-aufsteller-google.webp' => array( 'articles', 1100, 619 ),
         'echo-3-hausbesichtigung.webp' => array( 'articles', 1440, 810 ),
         'echo-3-plattenladen.webp' => array( 'articles', 1440, 810 ),
         'markenidentitaet-roesterei.webp' => array( 'articles', 1440, 810 ),
@@ -235,6 +236,12 @@ function phinix_echo_3_article_content() {
     return file_get_contents( get_theme_file_path( 'content/echo-3-meshes-iphone-3d-scan.html' ) );
 }
 
+function phinix_nfc_article_content() {
+    return file_get_contents( get_theme_file_path( 'content/nfc-google-bewertungen.html' ) );
+}
+
+require_once get_theme_file_path( 'inc/nfc-selector.php' );
+
 function phinix_markenidentitaet_article_content() {
     return file_get_contents( get_theme_file_path( 'content/markenidentitaet-wiedererkennung.html' ) );
 }
@@ -375,6 +382,25 @@ function phinix_editorial_articles() {
                 array( '@type' => 'Thing', 'name' => 'Echo-3 Mesh', 'url' => 'https://spaitial.ai/blog/echo-3-mesh-release' ),
                 array( '@type' => 'Thing', 'name' => '3D Gaussian Splatting' ),
                 array( '@type' => 'Thing', 'name' => 'Texturiertes Dreiecksnetz' ),
+            ),
+        ),
+        'nfc-google-bewertungen' => array(
+            'post_type' => 'post',
+            'title' => 'Google-Bewertungen per NFC – Karte oder Aufsteller?',
+            'excerpt' => 'Ein Graupapagei an der Kasse, eine Karte in der Rechnungsmappe. Welcher Weg zum Bewertungsformular passt zu deinen Gästen? Vergleiche drei Beispiele.',
+            'content' => 'phinix_nfc_article_content',
+            'related_article' => 'markenidentitaet-wiedererkennung',
+            'seo_title' => 'NFC-Karten und Aufsteller für Google-Bewertungen | PHINIX.MEDIA',
+            'seo_description' => 'Wie kommen Gäste direkt zur Google-Bewertung? Vergleiche NFC-Karten mit QR-Code, 3D-Aufsteller und Maskottchen für Tisch, Empfang und Ladentheke.',
+            'image' => 'assets/images/articles/nfc-aufsteller-google.webp',
+            'image_width' => 1100,
+            'image_height' => 619,
+            'image_alt' => 'Ein Smartphone an der NFC-Markierung eines Aufstellers mit Graupapagei für Google-Bewertungen',
+            'schema_type' => 'BlogPosting',
+            'about' => array(
+                array( '@type' => 'Thing', 'name' => 'NFC-Karten und NFC-Aufsteller', 'url' => 'https://kevin1337pro.github.io/phinix-nfc/' ),
+                array( '@type' => 'Thing', 'name' => 'Google-Bewertungen' ),
+                array( '@type' => 'Thing', 'name' => 'QR-Code' ),
             ),
         ),
     );

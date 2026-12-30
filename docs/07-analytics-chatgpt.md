@@ -1,6 +1,6 @@
 # PHINIX.MEDIA auf dem bestehenden Server aktualisieren
 
-Alle Änderungen sind in `main` enthalten. Das Docker-Image liefert die 15 aktuellen Inhaltsseiten mit dem Statistikdialog und der ChatGPT-Verifizierung aus. Die bisherige Gladbeck-Adresse leitet dauerhaft auf `/digital-signage/` weiter. Das alte ZIP und die einzelnen Entwicklungsbranches werden nicht mehr benötigt.
+Alle Änderungen sind in `main` enthalten. Das Docker-Image liefert die 16 aktuellen Inhaltsseiten mit dem Statistikdialog und dem hinterlegten Verifizierungs-Tag aus. Die bisherige Gladbeck-Adresse leitet dauerhaft auf `/digital-signage/` weiter. Das alte ZIP und die einzelnen Entwicklungsbranches werden nicht mehr benötigt.
 
 ## Vor dem Start
 
@@ -33,5 +33,7 @@ Docker ergänzt beim Build die Einwilligungsoberfläche und die Datenschutzinfor
 
 2. Die Website in einem privaten Browserfenster öffnen. Vor Zustimmung und nach Ablehnung darf kein Google-Tag laden. Im Footer über „Statistik“ zustimmen, eine weitere Seite öffnen und in Analytics unter „Berichte → Echtzeit“ nach `page_view` suchen.
 3. Einen Kontaktlink anklicken. Zum Prüfen reicht der Klick. Unter `contact_click` enthält `method` den Wert `phone`, `email` oder `whatsapp`. Danach „Statistik → Widerrufen“ prüfen.
-4. Kevin kann im bestehenden ChatGPT Business Hub die Domain bestätigen.
+4. Für eine offene Domainprüfung nur den zum aktuellen Entwurf im Business Hub passenden Tag verwenden. Die obige Prüfung zählt die Tags und vergleicht keine Werte.
 5. Die frühere Adresse `/digitale-aussenwerbung-gladbeck-phinix-screens/` muss mit Status 301 auf `/digital-signage/` weiterleiten. Den neuen Ratgeber unter `/echo-3-meshes-iphone-3d-scan/` direkt aufrufen.
+
+6. Unter `/#bewertungen` die Navigation durch die vier Rezensionen überprüfen. Unter `/#kontakt` müssen Janines Porträt und ihre vier persönlichen Links im Footer sichtbar sein. Im Blog den Produktvergleich unter `/nfc-google-bewertungen/` testen.

@@ -1,0 +1,133 @@
+.reviews {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 1.65rem clamp(2rem, 7vw, 8rem);
+  background: var(--ink);
+  color: var(--paper);
+  align-content: center;
+}
+.reviews__summary { align-self: end; }
+.reviews__summary p { margin: 0; }
+.reviews__summary .eyebrow, .reviews__summary h2 span { color: var(--orange); }
+.reviews__summary .section-title {
+  margin: .9rem 0 1.6rem;
+  font-size: clamp(2.4rem, 5.1vw, 5.3rem) !important;
+  hyphens: none;
+}
+.reviews__score { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.2rem; }
+.reviews__score strong { font: 400 clamp(4rem, 6vw, 6rem)/.87 'Bebas Neue', sans-serif; }
+.reviews__score a, .review figcaption a { color: inherit; text-decoration-thickness: 1px; }
+.reviews__score a { display: inline-block; font-size: .94rem; margin-top: .25rem; }
+.reviews__score a:hover, .review figcaption a:hover { color: var(--orange); }
+.reviews__summary .reviews__date { margin: .6rem 0 0; color: #b6b6b4; font-size: .82rem; }
+.reviews__stars { display: flex; gap: .19em; font-size: 1.4rem; }
+.reviews__stars span {
+  width: 1em;
+  aspect-ratio: 1;
+  background: linear-gradient(90deg, var(--orange) var(--star-fill), #535458 var(--star-fill));
+  clip-path: polygon(50% 1%, 64% 33%, 99% 37%, 73% 61%, 80% 96%, 50% 78%, 20% 96%, 27% 61%, 1% 37%, 36% 33%);
+}
+.reviews .reviews__write {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: .65rem;
+  margin: 0;
+  background: var(--orange);
+  color: var(--ink);
+  font: 600 1rem/1.3 Arial, sans-serif;
+  text-decoration: none;
+  padding: 1rem 1.35rem;
+}
+.reviews .reviews__write:hover { background: #ff8456; }
+.reviews .reviews__write:focus-visible { outline-color: var(--paper); }
+.reviews__slider {
+  grid-area: 1 / 2 / span 2;
+  min-width: 0;
+  align-self: center;
+  margin: 0;
+}
+.reviews__track {
+  position: relative;
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--orange) #353638;
+}
+.reviews.is-ready .reviews__track { scrollbar-width: none; }
+.reviews.is-ready .reviews__track::-webkit-scrollbar { display: none; }
+.reviews__track:focus-visible { outline: 2px solid var(--orange); outline-offset: 6px; }
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.review__rating, .reviews__controls, .review figcaption {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.review__rating { justify-content: space-between; color: var(--orange); }
+.review__rating .reviews__stars { font-size: 1.1rem; }
+.review blockquote {
+  margin: 1.45rem 0;
+  border: none;
+  padding: 0;
+  font: 400 clamp(1.6rem, 2.65vw, 2.85rem)/1.21 Arial, sans-serif;
+  letter-spacing: -.033em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.review figcaption { flex-wrap: wrap; padding-block: 6px; gap: .3rem .85rem; font-size: .95rem; }
+.review figcaption a:focus-visible { outline-offset: 1px; }
+.review figcaption a { font-weight: 600; }
+.review figcaption span { font-size: .88rem; color: #b6b6b4; }
+.reviews__controls { margin-top: 1.9rem; }
+.reviews__position { font: 400 1.3rem/1 'Bebas Neue', sans-serif; letter-spacing: .07em; }
+.reviews__progress { flex: 1; background: #424345; height: 2px; margin-inline: .5rem 1.1rem; }
+.reviews__progress::before {
+  content: "";
+  display: block;
+  background: var(--orange);
+  width: calc(100% / var(--total));
+  height: 100%;
+  transform: translateX(calc(var(--active) * 100%));
+}
+.reviews__controls button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #797a7b;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.reviews__controls button[data-review="prev"] svg { transform: rotate(180deg); }
+.reviews__controls button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (hover: hover) {
+  .reviews__controls button:hover { color: var(--ink); background: var(--orange); border-color: var(--orange); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reviews__progress::before { transition: transform .3s ease; }
+  .reviews__controls button { transition: background .2s, color .2s, border-color .2s; }
+  .reviews__track { scroll-behavior: smooth; }
+}
+@media (max-width: 760px) {
+  .reviews { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .reviews__summary .section-title { font-size: clamp(2.5rem, 12vw, 4.5rem) !important; margin-bottom: 1.2rem; }
+  .reviews__slider { grid-area: auto; border-top: 1px solid var(--line); padding-top: 1.75rem; }
+  .review__rating svg { width: 38px; height: 28px; }
+  .reviews__controls { margin-top: 1.25rem; }
+  .reviews .reviews__write { width: 100%; justify-content: center; }
+}

@@ -22,6 +22,10 @@ add_action( 'wp_enqueue_scripts', function () {
     $style_file = get_theme_file_path( 'assets/theme.css' );
     $style_version = is_readable( $style_file ) ? $version . '.' . filemtime( $style_file ) : $version;
     wp_enqueue_style( 'phinix-media', get_theme_file_uri( 'assets/theme.css' ), array(), $style_version );
+    if ( is_front_page() ) {
+        wp_enqueue_style( 'phinix-reviews', get_theme_file_uri( 'assets/reviews.css' ), array( 'phinix-media' ), $version );
+        wp_enqueue_script( 'phinix-reviews', get_theme_file_uri( 'assets/reviews.js' ), array(), $version, array( 'strategy' => 'defer', 'in_footer' => true ) );
+    }
     if ( is_page( '3d-rundgaenge' ) ) {
         wp_enqueue_style( 'phinix-stadion-demo', get_theme_file_uri( 'assets/stadion-demo.css' ), array( 'phinix-media' ), $version );
         wp_enqueue_script( 'phinix-stadion-demo', get_theme_file_uri( 'assets/stadion-demo.js' ), array(), $version, array( 'strategy' => 'defer', 'in_footer' => true ) );
@@ -100,6 +104,7 @@ require_once get_theme_file_path( 'inc/service-pages.php' );
 require_once get_theme_file_path( 'inc/articles.php' );
 require_once get_theme_file_path( 'inc/news.php' );
 require_once get_theme_file_path( 'inc/social.php' );
+require_once get_theme_file_path( 'inc/reviews.php' );
 
 /** Output a decorative Kontur icon with a still image for reduced motion. */
 function phinix_kontur_icon( $motif, $surface, $size ) {

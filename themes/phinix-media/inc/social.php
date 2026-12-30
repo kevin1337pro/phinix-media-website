@@ -16,6 +16,18 @@ function phinix_social_team_members() {
     return array( 'janine' => 'Janine', 'kevin' => 'Kevin' );
 }
 
+function phinix_team_social_default( $person, $service ) {
+    $profiles = array(
+        'janine' => array(
+            'x'         => 'https://x.com/MiVidaLoca8896',
+            'instagram' => 'https://www.instagram.com/janinemachmueller/',
+            'facebook'  => 'https://www.facebook.com/profile.php?id=61596732124112',
+            'linkedin'  => 'https://www.linkedin.com/in/janine-machmueller-3234aa405/',
+        ),
+    );
+    return $profiles[ $person ][ $service ] ?? '';
+}
+
 function phinix_social_url_field( $section, $option, $label, $default = '' ) {
     register_setting( 'general', $option, array(
         'type' => 'string', 'default' => $default,
@@ -39,7 +51,7 @@ add_action( 'admin_init', function () {
             echo '<p>Eine Profiladresse aktiviert das jeweilige Icon in der persönlichen Footer-Reihe.</p>';
         }, 'general' );
         foreach ( phinix_social_channels() as $service => list( $label ) ) {
-            phinix_social_url_field( $section, $section . '_' . $service, $label );
+            phinix_social_url_field( $section, $section . '_' . $service, $label, phinix_team_social_default( $person, $service ) );
         }
     }
 } );
@@ -58,7 +70,8 @@ function phinix_team_social_rows() {
                 <h3 id="team-social-<?php echo esc_attr( $person ); ?>"><?php echo esc_html( $name ); ?></h3>
                 <ul class="team-social-channels" role="list">
                     <?php foreach ( phinix_social_channels() as $service => list( $label ) ) :
-                        $url = esc_url( get_option( 'phinix_social_' . $person . '_' . $service, '' ), array( 'https' ) );
+                        $default = phinix_team_social_default( $person, $service );
+                        $url = esc_url( get_option( 'phinix_social_' . $person . '_' . $service, $default ), array( 'https' ) );
                         $description = $name . ' auf ' . $label;
                         $motif = 'x' === $service ? 'twitter' : $service;
                         ?>
@@ -78,7 +91,7 @@ function phinix_team_social_rows() {
                 </ul>
             </section>
         <?php endforeach; ?>
-        <?php if ( $has_pending ) : ?><p class="team-social-note">Persönliche Links folgen.</p><?php endif; ?>
+        <?php if ( $has_pending ) : ?><p class="team-social-note">Weitere Profile folgen.</p><?php endif; ?>
     </div>
     <?php return trim( ob_get_clean() );
 }

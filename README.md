@@ -1,12 +1,12 @@
 # PHINIX.MEDIA – Website-Relaunch
 
-Stand: 13.12.2026 · Eigenes WordPress-Block-Theme 0.14.1 · statische Vorschau und Produktions-Export für Docker.
+30.12.2026 · WordPress-Block-Theme 0.15.0 · statische Vorschau und Produktions-Export für Docker.
 
 **DEIN UNTERNEHMEN. UNÜBERSEHBAR.**
 
 ## Server-Update für PHINIX.MEDIA
 
-Der Branch `main` enthält die vollständige Website inklusive Google Analytics nach Zustimmung, ChatGPT-Verifizierung, neuem Digital-Signage-Pfad und Echo-3-Ratgeber. Für das Update im bestehenden Serverprojekt reicht der [Ablauf in der Server-Anleitung](docs/07-analytics-chatgpt.md). Die beiden früheren Updates sind bereits enthalten.
+Der Branch `main` enthält die Website mit Janines neuem Kontaktfoto, dem Google-Bewertungsbereich und dem NFC-Beitrag. Der bisherige Verifizierungs-Tag und Google Analytics nach Zustimmung bleiben im Serverpaket enthalten. Für das Update im bestehenden Serverprojekt reicht der [Ablauf in der Server-Anleitung](docs/07-analytics-chatgpt.md). Die beiden früheren Updates sind bereits enthalten.
 
 ## Ergebnis
 
@@ -14,14 +14,16 @@ Der Branch `main` enthält die vollständige Website inklusive Google Analytics 
 - Websites, Branding, Print, Marketing/Content und Google-SEO; PHINIX.SCREENS ergänzend.
 - Kevin Stumpe ist Inhaber und Vertragspartner. Janine Machmüller übernimmt als selbstständige Kooperationspartnerin Kundenkontakt und Design.
 - Bearbeitbare Block-Patterns, Startseite, allgemeine Seiten/Beiträge, Index und 404.
-- Acht gelieferte Team- und Markenmotive sind als WebP ohne EXIF-/XMP-/IPTC-Metadaten in Hero-/Arbeiten-, Team-, Prozess- und Kontaktkontext eingebaut; reale Kundenreferenzen fehlen weiterhin.
+- Die Team- und Markenmotive sind lokale WebP-Dateien ohne EXIF-, XMP- oder IPTC-Metadaten. Janines Schwarzweißfoto im Kontaktbereich gibt es in 480 und 960 Pixel Breite.
+- Unter `/#bewertungen` stehen vier Auszüge mit Links zu den Originalrezensionen und zum Google-Bewertungsformular. Es gibt keine automatische Synchronisierung. Bei Änderungen die [Google-Rezensionen](https://www.google.com/maps?cid=14146067846590573332) mit [inc/reviews.php](themes/phinix-media/inc/reviews.php) abgleichen, die Auszüge und den Stand aktualisieren und die Anzahl im Test anpassen. Durchschnitt und Anzahl im Slider werden aus den hinterlegten Rezensionen berechnet.
+- Der Blogartikel unter `/nfc-google-bewertungen/` vergleicht drei Produkte und verlinkt auf die [NFC-Galerie](https://kevin1337pro.github.io/phinix-nfc/). Bei Änderungen am Sortiment auch Preise und Ziele in [inc/nfc-selector.php](themes/phinix-media/inc/nfc-selector.php) sowie im [Beitrag](themes/phinix-media/content/nfc-google-bewertungen.html) prüfen.
 - Der Digital-Signage-Ratgeber unter `/digital-signage/` beschreibt die Planung im Ruhrgebiet, am Niederrhein und im Münsterland. Der Echo-3-Beitrag zeigt eine virtuelle Hausbesichtigung mit einer Beispielrechnung. **Design → Phinix einrichten** aktualisiert die Originalbeiträge aus Version 0.13 und die vom Theme erstellten, unveränderten Rechtstexte. Dabei erhält die bisherige Digital-Signage-Seite ihren neuen Permalink. WordPress und Nginx leiten die frühere Gladbeck-Adresse per HTTP 301 weiter.
 - Der Leistungskompass enthält den neuen Bereich „Website prüfen“ mit einem rechtlich eingeordneten Impressums-Faktencheck, einer Checkliste und einer direkten WhatsApp-Anfrage.
 - Fünf gelieferte Phinix-Wallpaper prägen als responsive Motive die drei Hero-Slider-Szenen; zwei ergänzende Motive visualisieren den Website-Check im Artikel und auf der Startseite.
-- Die 21 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Im Footer verlinken fünf davon auf X (PHINIX.SCREENS), Instagram, WhatsApp, Facebook und Kevin Stumpes LinkedIn-Profil. Die Icons werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder. Janine und Kevin haben im Footer jeweils eine eigene Reihe mit fünf Icons. Persönliche Profiladressen lassen sich unter **Einstellungen → Allgemein** pro Person und Kanal eintragen. Bis dahin zeigt der Footer das jeweilige Icon ohne Link.
+- Die 21 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Im Footer verlinken fünf davon auf X (PHINIX.SCREENS), Instagram, WhatsApp, Facebook und Kevin Stumpes LinkedIn-Profil. Die Icons werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder. Janine und Kevin haben im Footer jeweils eine eigene Reihe mit fünf Icons. Janines Profile für Instagram, Facebook, X und LinkedIn sind verlinkt. Persönliche Profiladressen lassen sich unter **Einstellungen → Allgemein** pro Person und Kanal eintragen. Kanäle ohne hinterlegte URL erscheinen gedimmt und ohne Link.
 - Impressum und Datenschutz enthalten die bestätigten Unternehmensdaten statt Entwurfsplatzhaltern. Die Datenschutzangaben zur Hosting-Infrastruktur sind vor dem Domainwechsel mit dem tatsächlichen Serveranbieter abzugleichen.
 - `dist/` bleibt eine private, nicht indexierbare Vorschau. `dist-production/` ist der getrennte öffentliche Build mit Canonicals, Sitemap, freigegebener `robots.txt`, deutschen Sprachangaben und ohne WordPress-Generator-/Preview-Hinweise.
-- Das Docker-Paket 0.14.4 erzeugt die öffentliche Website aus `dist-production/`. Es ergänzt bei der Erstellung [Analytics und die Einwilligung](docs/06-docker-deployment.md#google-analytics-4) auf allen 15 Inhaltsseiten.
+- Das Docker-Paket 0.15.0 erzeugt die öffentliche Website aus `dist-production/`. Es ergänzt bei der Erstellung [Analytics und die Einwilligung](docs/06-docker-deployment.md#google-analytics-4) auf allen 16 Inhaltsseiten.
 
 Sechs eigenständige Leistungsseiten, regionale Inhalte für Gelsenkirchen, Gladbeck, Bottrop, Dorsten und Bochum, individuelle Metadaten, Canonicals sowie LocalBusiness-/Service-/Breadcrumb-Daten sind umgesetzt. Unter **Design → Phinix einrichten** werden die Seiten kontrolliert als Entwürfe angelegt.
 
@@ -51,7 +53,7 @@ ZIP und Vorschauen liegen lokal in `output/` und werden nicht in Git gespeichert
 
 ## Prüfstand
 
-Version 0.14.1: Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und fünf redaktionelle Beiträge werden per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
+In Version 0.15.0 sind Startseite, Rechtstexte, sechs Leistungsseiten, die News-Übersicht und sechs redaktionelle Beiträge per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
 
 Vorheriger visueller Prüfstand:
 

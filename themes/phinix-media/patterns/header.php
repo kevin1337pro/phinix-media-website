@@ -27,6 +27,7 @@ $groups = array(
             '/#team' => 'Kevin & Janine',
             '/#arbeiten' => 'Unsere Arbeiten',
             '/#ablauf' => 'So arbeiten wir',
+            '/#bewertungen' => 'Google-Bewertungen',
         ),
     ),
 );

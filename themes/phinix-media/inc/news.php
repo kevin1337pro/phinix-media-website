@@ -41,6 +41,7 @@ function phinix_public_news( $limit ) {
 
 function phinix_news_topic( $post ) {
     $topics = array(
+        'nfc-google-bewertungen' => 'NFC & Bewertungen',
         'markenidentitaet-wiedererkennung' => 'Branding',
         'virtuelle-rundgaenge-branchen' => '3D-Rundgänge',
         'echo-3-meshes-iphone-3d-scan' => '3D-Rundgänge',
@@ -129,7 +130,7 @@ add_action( 'template_redirect', function () {
 <channel>
     <title>Phinix Media – News</title>
     <link><?php echo esc_xml( home_url( '/news/' ) ); ?></link>
-    <description>3D-Rundgänge, Digital Signage und Ideen für den digitalen Markenauftritt.</description>
+    <description>NFC-Karten, 3D-Rundgänge, Digital Signage und Ideen für den digitalen Markenauftritt.</description>
     <language>de-DE</language>
     <atom:link href="<?php echo esc_url( home_url( '/news/feed.xml' ) ); ?>" rel="self" type="application/rss+xml"/>
     <?php foreach ( phinix_public_news( max( 1, (int) get_option( 'posts_per_rss', 10 ) ) ) as $post ) : ?>
