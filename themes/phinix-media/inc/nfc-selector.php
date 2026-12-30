@@ -9,7 +9,7 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 
 add_shortcode( 'phinix_nfc_selector', function () {
-    $base = 'https://kevin1337pro.github.io/phinix-nfc/';
+    $base = home_url( '/nfc-aufsteller/' );
     $group = wp_unique_id( 'nfc-' );
     $examples = array(
         array(

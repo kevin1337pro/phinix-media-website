@@ -1,6 +1,8 @@
 # PHINIX.MEDIA mit Docker ausliefern
 
-Der Container liefert ausschließlich den geprüften statischen Produktions-Export aus `dist-production/` aus. WordPress, PHP und eine Datenbank werden auf dem Zielserver nicht benötigt. Formulare oder andere dynamische WordPress-Funktionen sind in diesem Export nicht enthalten.
+Der Webserver liefert den Produktions-Export aus `dist-production/`. Das NFC-Anfrageformular bereitet lokal einen Entwurf für WhatsApp oder E-Mail vor. Nur der Pfad `/api/google-reviews` geht an den internen Bewertungsdienst. Dieser hat keinen öffentlichen Port. WordPress, PHP und eine Datenbank werden auf dem Zielserver nicht benötigt.
+
+Der Start funktioniert ohne Google-Zugangsdaten. Bis zur [Einrichtung der Rezensionen](../docker/reviews/README.md) antwortet die API mit HTTP 204 und die Seite zeigt die datierten Auszüge. Bei einem vorgeschalteten Proxy auch `/api/google-reviews` ohne Cache an den Webserver leiten. Die fünf privaten `PHINIX_GBP_`-Werte gehören nur in die lokale Serverkonfiguration.
 
 Der getrennte Ordner `dist/` bleibt die private Sites-Vorschau und enthält absichtlich `noindex` sowie ein sperrendes `robots.txt`. Das Dockerfile kann diesen Vorschauordner nicht versehentlich ausliefern.
 
@@ -11,7 +13,7 @@ Am einfachsten klont der Server das öffentliche Repository. Beim Versand als Or
 - `Dockerfile`
 - `docker-compose.yml`
 - `.dockerignore`
-- der vollständige Ordner `docker/` mit Nginx-Konfiguration und Statistikmodul
+- der vollständige Ordner `docker/` mit Nginx-Konfiguration, Rezensionsdienst und Statistikmodul
 - der vollständige Ordner `dist-production/`
 
 ## Start auf dem Server
@@ -20,7 +22,7 @@ Voraussetzung sind Docker Engine und Docker Compose v2. Der geprüfte Ordner `di
 
 ```bash
 test -e .env || cp .env.example .env
-docker compose config
+docker compose config --quiet
 docker compose build --pull
 docker compose up -d
 docker compose ps

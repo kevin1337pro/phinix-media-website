@@ -105,6 +105,7 @@ require_once get_theme_file_path( 'inc/articles.php' );
 require_once get_theme_file_path( 'inc/news.php' );
 require_once get_theme_file_path( 'inc/social.php' );
 require_once get_theme_file_path( 'inc/reviews.php' );
+require_once get_theme_file_path( 'inc/stands.php' );
 
 /** Output a decorative Kontur icon with a still image for reduced motion. */
 function phinix_kontur_icon( $motif, $surface, $size ) {

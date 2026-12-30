@@ -101,6 +101,9 @@
       }
     }
   },
+  "customTemplates": [
+    { "name": "stands", "title": "NFC-Aufsteller", "postTypes": ["page"] }
+  ],
   "templateParts": [
     {
       "name": "header",

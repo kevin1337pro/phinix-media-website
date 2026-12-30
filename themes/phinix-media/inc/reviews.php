@@ -1,9 +1,9 @@
 <?php
-/** Public Google Maps excerpts. No map, API key, widgets or cookies on page load. */
+/** Dated public Google Maps excerpts for the static fallback. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function phinix_google_reviews() {
-    // Update the excerpts, dates and snapshot date together after checking the linked originals.
+    // The production feed replaces this snapshot only after a successful, validated response.
     $reviews = array(
         array(
             'name' => 'La Familia', 'stars' => 5, 'month' => 'Oktober 2026',

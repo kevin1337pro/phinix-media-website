@@ -3,5 +3,7 @@
 !dist-production/
 !dist-production/**
 !docker/
-!docker/**
+!docker/nginx.conf
+!docker/analytics/
+!docker/analytics/**
 

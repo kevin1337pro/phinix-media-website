@@ -26,7 +26,7 @@ BEGIN {
     links += replace_once(footer, footer "\n" settings)
     body += replace_once("</body>", panel "<script defer src=\"" js "\"></script>\n</body>")
     if (FILENAME == "./datenschutz/index.html") {
-        intro += replace_once("Die öffentlich bereitgestellte Website verwendet nach aktuellem technischen Stand keine Analyse-, Marketing- oder Profiling-Dienste, keine Kontaktformulare und keine extern geladenen Schriftarten.", "Informationen zur freiwilligen Reichweitenmessung findest du in Abschnitt 5.")
+        intro += replace_once("Die öffentlich bereitgestellte Website verwendet nach aktuellem technischen Stand keine Analyse-, Marketing- oder Profiling-Dienste und keine extern geladenen Schriftarten.", "Informationen zur freiwilligen Reichweitenmessung findest du in Abschnitt 5.")
         notice += replace_once("Die öffentlich zugängliche Website setzt keine Analyse- oder Marketing-Cookies ein und verwendet keine Reichweitenmessung. ", "")
         section += replace_once("5. Cookies, Reichweitenmessung und lokale Schriftarten</h2>", "5. Cookies, Reichweitenmessung und lokale Schriftarten</h2>\n" privacy)
     }

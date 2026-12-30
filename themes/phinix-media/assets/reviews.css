@@ -131,3 +131,17 @@
   .reviews__controls { margin-top: 1.25rem; }
   .reviews .reviews__write { width: 100%; justify-content: center; }
 }
+
+/* Keep long reviews readable in full without stretching every card. */
+.review blockquote.is-long {
+  font-size: clamp(1.15rem, 1.65vw, 1.6rem);
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  max-height: 11.2em;
+  overflow-y: auto;
+  padding-right: .55rem;
+  scrollbar-color: var(--orange) #353638;
+}
+.review figcaption a { overflow-wrap: anywhere; }
+.review.is-rating-only .review__rating svg { visibility: hidden; }
+.review blockquote.is-long:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }

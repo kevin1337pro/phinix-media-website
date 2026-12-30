@@ -21,6 +21,7 @@ function phinix_team_social_default( $person, $service ) {
         'janine' => array(
             'x'         => 'https://x.com/MiVidaLoca8896',
             'instagram' => 'https://www.instagram.com/janinemachmueller/',
+            'whatsapp'  => 'https://wa.me/4915755449902',
             'facebook'  => 'https://www.facebook.com/profile.php?id=61596732124112',
             'linkedin'  => 'https://www.linkedin.com/in/janine-machmueller-3234aa405/',
         ),

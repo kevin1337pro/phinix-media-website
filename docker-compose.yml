@@ -2,7 +2,9 @@ name: phinix-media
 
 services:
   website:
-    image: phinix-media-site:0.15.0
+    image: phinix-media-site:0.16.0
+    depends_on:
+      - reviews
     build:
       context: .
       dockerfile: Dockerfile
@@ -26,4 +28,21 @@ services:
       timeout: 3s
       start_period: 5s
       retries: 3
+
+  reviews:
+    image: phinix-media-reviews:0.16.0
+    build: ./docker/reviews
+    restart: unless-stopped
+    init: true
+    read_only: true
+    environment:
+      PHINIX_GBP_CLIENT_ID: "${PHINIX_GBP_CLIENT_ID:-}"
+      PHINIX_GBP_CLIENT_SECRET: "${PHINIX_GBP_CLIENT_SECRET:-}"
+      PHINIX_GBP_REFRESH_TOKEN: "${PHINIX_GBP_REFRESH_TOKEN:-}"
+      PHINIX_GBP_ACCOUNT_ID: "${PHINIX_GBP_ACCOUNT_ID:-}"
+      PHINIX_GBP_LOCATION_ID: "${PHINIX_GBP_LOCATION_ID:-}"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 

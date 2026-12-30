@@ -34,7 +34,9 @@ ECHO_TITLE = "Echo-3 und Meshes – welches Haus passt zu uns?"
 ECHO_PUBLISHED = datetime(2026, 12, 7, 10, 0)
 ECHO_IMAGE = "/wp-content/themes/phinix-media/assets/images/articles/echo-3-hausbesichtigung.webp"
 NFC_SLUG = "nfc-google-bewertungen"
-NFC_URL = "https://kevin1337pro.github.io/phinix-nfc/"
+NFC_URL = "/nfc-aufsteller/"
+CATALOG = json.loads((ROOT / "themes/phinix-media/content/stands/catalog.json").read_text())
+NFC_MODELS = ["nfc-aufsteller/" + model["id"] for model in CATALOG["models"]]
 NFC_IMAGE = "/wp-content/themes/phinix-media/assets/images/articles/nfc-aufsteller-google.webp"
 ARROW_GLYPH = re.compile(r"[\u2190-\u21ff\u2794-\u27be\u27f0-\u27ff]")
 ARTICLES = {
@@ -47,7 +49,7 @@ ARTICLES = {
 }
 SERVICE_AREA = {"Gelsenkirchen", "Gladbeck", "Bottrop", "Dorsten", "Bochum"}
 LEGAL = ["impressum", "datenschutz"]
-SLUGS = ["", "news"] + LEGAL + list(PAGES) + list(ARTICLES)
+SLUGS = ["", "news", "nfc-aufsteller", *NFC_MODELS] + LEGAL + list(PAGES) + list(ARTICLES)
 PUBLIC_PATHS = ["/" + slug + ("/" if slug else "") for slug in SLUGS]
 # Default destinations used by the repository's WordPress blueprint and its exports.
 SOCIAL_PROFILES = {
@@ -58,6 +60,7 @@ SOCIAL_PROFILES = {
     "linkedin": "https://www.linkedin.com/in/kevin-stumpe-18a31926b",
 }
 JANINE_PROFILES = {
+    "whatsapp": "https://wa.me/4915755449902",
     "twitter": "https://x.com/MiVidaLoca8896",
     "instagram": "https://www.instagram.com/janinemachmueller/",
     "facebook": "https://www.facebook.com/profile.php?id=61596732124112",
@@ -358,6 +361,8 @@ def assert_contact_and_reviews(page, raw):
     assert len({url for url in urls if url.startswith("https://www.google.com/maps/reviews/data=")}) == 4
     assert any(url.startswith("https://www.google.com/maps/place/Phinix+Media/") for url in urls)
     assert 'id="phinix-reviews-js"' in raw and 'phinix-reviews-css' in raw
+    assert ('data-review-feed="/api/google-reviews"' in raw) == (STATIC and PRODUCTION)
+    assert urls.count(JANINE_PROFILES["whatsapp"]) >= 2
     assert not re.search(r'<(?:iframe|script|img)\b[^>]+src=["\']https?://[^/]*google\.', raw, re.I)
     if STATIC:
         for asset in [*variants, base + "reviews.css", base + "reviews.js"]:
@@ -399,6 +404,23 @@ for slug in SLUGS:
     raw = get(path)
     page = Page()
     page.feed(raw)
+    assert "kevin1337pro.github.io/phinix-nfc" not in raw, path
+    assert all(any(a.get("href", "").endswith(NFC_URL + target) for a in page.anchors) for target in ("#funktion", "#instagram")), path
+    assert any("masthead-nav__link" in a.get("class", "") and urlparse(a["href"]).path == NFC_URL for a in page.anchors), path
+    if slug == "nfc-aufsteller" or slug in NFC_MODELS:
+        assert 'id="config"' in raw and 'id="request"' in raw and 'id="catalog"' in raw
+        assert 'phinix-stands-js' in raw and 'phinix-stands-css' in raw
+        if slug == "nfc-aufsteller":
+            assert len(NFC_MODELS) == raw.count('class="card"') == 22
+            assert 'data-platform="Instagram"' in raw and "Google-Bewertungen" in raw
+            assert all(f'id="{target}"' in raw for target in ("preise", "karten", "designs", "funktion", "instagram", "fragen"))
+            assert 'data-goal="Instagram"' in raw
+            assert all(any(urlparse(a.get("href", "")).path == f"/{model}/" for a in page.anchors) for model in NFC_MODELS)
+        else:
+            assert 'id="product"' in raw and 'id="light"' in raw, path
+        if STATIC:
+            for src in re.findall(r'(?:src|srcset|poster)="([^"]*/assets/stands/[^"]+)"', raw):
+                assert (STATIC_ROOT / urlparse(src).path.lstrip("/")).is_file(), (path, src)
     assert LEGACY_SIGNAGE_PATH not in raw, (path, "Link zur alten Digital-Signage-Adresse")
     assert not page.arrows_in_controls, (path, "Native arrow in link or button", page.arrows_in_controls)
     assert_social_footer(page, path)
@@ -429,6 +451,11 @@ for slug in SLUGS:
     graph = page.json[0]["@graph"]
     types = [entity["@type"] for entity in graph]
     assert "LocalBusiness" in types and "WebPage" in types
+    if slug in NFC_MODELS:
+        product = next(item for item in graph if item["@type"] == "Product")
+        model = next(m for m in CATALOG["models"] if m["id"] == slug.split("/")[1])
+        assert product["url"] == EXPECTED_BASE + path and product["offers"]["price"] == model["price"], path
+        assert product["image"].endswith("/assets/stands/" + model["id"] + ".webp")
     organization = next(entity for entity in graph if entity["@type"] == "LocalBusiness")
     assert organization["address"]["addressLocality"] == "Gelsenkirchen"
     cities = {area["name"] for area in organization["areaServed"] if area["@type"] == "City"}
@@ -482,7 +509,7 @@ for slug in SLUGS:
         if STATIC:
             assert all((STATIC_ROOT / urlparse(img["src"]).path.lstrip("/")).is_file() for img in tour_images)
         contacts = [urlparse(a["href"]) for a in page.anchors if "stadium-action--contact" in a.get("class", "").split()]
-        assert len(contacts) == 1 and contacts[0].netloc == "wa.me" and contacts[0].path == "/4917655376651", path
+        assert len(contacts) == 1 and contacts[0].netloc == "wa.me" and contacts[0].path == "/4915755449902", path
         assert "Janine" in parse_qs(contacts[0].query)["text"][0] and "Rundgang anfragen" in text, path
     if slug in PAGES:
         assert "Service" in types and "BreadcrumbList" in types
@@ -513,7 +540,7 @@ for slug in SLUGS:
             assert article["image"] == EXPECTED_BASE + NFC_IMAGE, path
             assert article["datePublished"] in page.times, path
             targets = {a.get("href") for a in page.anchors}
-            assert all(NFC_URL + suffix in targets for suffix in ("", "#karten", "#designs", "#preise", "#funktion", "noir/", "forno/")), path
+            assert all(any(target.endswith(NFC_URL + suffix) for target in targets) for suffix in ("", "#karten", "#designs", "#preise", "#funktion", "noir/", "forno/")), path
             assert any(urlparse(link.get("href", "")).path.endswith("/assets/nfc.css") for link in page.links), path
             assert raw.count('class="nfc-picker__panel"') == 3 and raw.count('type="radio"') >= 3, path
             products = [img for img in page.images if "/articles/nfc-" in img.get("src", "")]

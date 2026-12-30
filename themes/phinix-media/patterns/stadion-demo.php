@@ -32,7 +32,7 @@ $stations = array(
         'detail' => 'Eine Eventplanerin möchte vorab wissen, wo ihre Gäste sitzen und wie der Raum zum Empfang wirkt. In deiner eigenen Tour können an dieser Stelle Bestuhlungspläne, Raumdaten und die Terminanfrage stehen.',
     ),
 );
-$whatsapp = 'https://wa.me/' . ltrim( phinix_business_data()['phone'], '+' ) . '?text=' . rawurlencode( 'Hallo Janine, ich habe die Stadion-Demo gesehen und möchte einen Rundgang für meinen Standort anfragen.' );
+$whatsapp = phinix_team_social_default( 'janine', 'whatsapp' ) . '?text=' . rawurlencode( 'Hallo Janine, ich habe die Stadion-Demo gesehen und möchte einen Rundgang für meinen Standort anfragen.' );
 ?>
 <!-- wp:html -->
 <section class="stadium-tour" id="stadion-demo" aria-labelledby="stadium-tour-title">

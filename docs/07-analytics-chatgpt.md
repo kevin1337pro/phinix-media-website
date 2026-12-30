@@ -1,6 +1,6 @@
 # PHINIX.MEDIA auf dem bestehenden Server aktualisieren
 
-Alle Änderungen sind in `main` enthalten. Das Docker-Image liefert die 16 aktuellen Inhaltsseiten mit dem Statistikdialog und dem hinterlegten Verifizierungs-Tag aus. Die bisherige Gladbeck-Adresse leitet dauerhaft auf `/digital-signage/` weiter. Das alte ZIP und die einzelnen Entwicklungsbranches werden nicht mehr benötigt.
+Alle Änderungen sind in `main` enthalten. Das Docker-Image liefert die 39 aktuellen Inhaltsseiten mit dem Statistikdialog und dem hinterlegten Verifizierungs-Tag aus. Die bisherige Gladbeck-Adresse leitet dauerhaft auf `/digital-signage/` weiter. Das alte ZIP und die einzelnen Entwicklungsbranches werden nicht mehr benötigt.
 
 ## Vor dem Start
 
@@ -16,7 +16,7 @@ Im vorhandenen Git-Projekt mit Docker Compose v2 ausführen. Die Befehle setzen 
 git fetch origin
 git switch main
 git pull --ff-only origin main
-docker compose up -d --build website
+docker compose up -d --build
 docker compose ps
 ```
 
@@ -35,5 +35,9 @@ Docker ergänzt beim Build die Einwilligungsoberfläche und die Datenschutzinfor
 3. Einen Kontaktlink anklicken. Zum Prüfen reicht der Klick. Unter `contact_click` enthält `method` den Wert `phone`, `email` oder `whatsapp`. Danach „Statistik → Widerrufen“ prüfen.
 4. Für eine offene Domainprüfung nur den zum aktuellen Entwurf im Business Hub passenden Tag verwenden. Die obige Prüfung zählt die Tags und vergleicht keine Werte.
 5. Die frühere Adresse `/digitale-aussenwerbung-gladbeck-phinix-screens/` muss mit Status 301 auf `/digital-signage/` weiterleiten. Den neuen Ratgeber unter `/echo-3-meshes-iphone-3d-scan/` direkt aufrufen.
+6. Unter `/#bewertungen` den Slider und „Bewertung schreiben“ prüfen. Bis zur Google-Freigabe bleibt der datierte Stand sichtbar. Auf `/#kontakt` müssen Janines Porträt und im Footer ihre fünf persönlichen Links zu sehen sein.
+7. Über das Hauptmenü „NFC-Aufsteller“ öffnen. Unter `/nfc-aufsteller/#instagram` das Anfragefenster mit dem vorausgewählten Instagram-Ziel testen. Die Links im Beitrag `/nfc-google-bewertungen/` führen ebenfalls in den Katalog.
 
-6. Unter `/#bewertungen` die Navigation durch die vier Rezensionen überprüfen. Unter `/#kontakt` müssen Janines Porträt und ihre vier persönlichen Links im Footer sichtbar sein. Im Blog den Produktvergleich unter `/nfc-google-bewertungen/` testen.
+## Nach der Freigabe durch Google
+
+Die [Anleitung für den Bewertungsdienst](../docker/reviews/README.md) beschreibt die einmalige Anmeldung mit dem Inhaberkonto und die fünf Servereinstellungen. Danach beide Container aktualisieren. Der Status von `https://www.phinix.media/api/google-reviews` wechselt von 204 auf 200. Der Browser zeigt den Google-Stand mit dem Abrufdatum. Eine Änderung der Website oder ein neues Deployment pro Rezension entfällt.

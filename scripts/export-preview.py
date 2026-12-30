@@ -69,6 +69,8 @@ service_slugs = json.loads((ROOT / "themes/phinix-media/content/seo-pages.json")
 SIGNAGE_PATH = "/digital-signage/"
 LEGACY_SIGNAGE_PATH = "/digitale-aussenwerbung-gladbeck-phinix-screens/"
 fixed_slugs = ["impressum", "datenschutz", "news", SIGNAGE_PATH.strip("/"), *service_slugs]
+catalog = json.loads((ROOT / "themes/phinix-media/content/stands/catalog.json").read_text())
+fixed_slugs.extend(["nfc-aufsteller", *("nfc-aufsteller/" + model["id"] for model in catalog["models"])])
 public_paths = list(dict.fromkeys(["/"] + [f"/{slug}/" for slug in fixed_slugs] + published_post_paths()))
 
 if DIST.exists():
@@ -152,6 +154,9 @@ def export_page(path, destination, canonical_path=None, is_404=False):
     if not re.search(r'<html\b[^>]*\blang\s*=', html, flags=re.I):
         html = re.sub(r'<html\b', '<html lang="de-DE"', html, count=1, flags=re.I)
     html = make_absolute_metadata(html)
+    if PRODUCTION and canonical_path == "/":
+        # Only the production Docker stack provides the same-origin reviews API.
+        html = html.replace(" data-reviews>", ' data-reviews data-review-feed="/api/google-reviews">', 1)
     if verification and canonical_path == "/":
         anchor = '<meta charset="UTF-8" />'
         if html.count(anchor) != 1 or 'name="business-profile-verification"' in html:

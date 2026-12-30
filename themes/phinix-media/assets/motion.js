@@ -6,7 +6,7 @@
     const toggle = header.querySelector('.masthead-toggle');
     const label = toggle.querySelector('.masthead-toggle__label');
     const groups = [...header.querySelectorAll('.masthead-dropdown')];
-    const compact = window.matchMedia('(max-width: 860px)');
+    const compact = window.matchMedia('(max-width: 1000px)');
 
     function setMenu(open) {
       toggle.setAttribute('aria-expanded', String(open));
@@ -17,8 +17,9 @@
     function markCurrent() {
       header.querySelectorAll('nav a').forEach(link => {
         const samePage = link.pathname === location.pathname;
-        const current = samePage && (!link.hash || link.hash === location.hash);
-        if (current) link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+        const inCatalog = !link.hash && link.pathname.endsWith('/nfc-aufsteller/') && location.pathname.startsWith(link.pathname);
+        const current = inCatalog || (samePage && (!link.hash || link.hash === location.hash));
+        if (current) link.setAttribute('aria-current', link.hash || !samePage ? 'location' : 'page');
         else link.removeAttribute('aria-current');
       });
     }

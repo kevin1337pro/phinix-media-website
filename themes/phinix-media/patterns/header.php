@@ -30,6 +30,15 @@ $groups = array(
             '/#bewertungen' => 'Google-Bewertungen',
         ),
     ),
+    'NFC-Aufsteller' => array(
+        'href' => '/nfc-aufsteller/',
+        'links' => array(
+            '/nfc-aufsteller/#funktion' => 'Google-Bewertungen sammeln',
+            '/nfc-aufsteller/#instagram' => 'Instagram-Follower gewinnen',
+            '/nfc-aufsteller/#designs' => 'Alle 22 Designs',
+            '/nfc-aufsteller/#preise' => 'Karten und Preise',
+        ),
+    ),
 );
 ?>
 <!-- wp:html -->

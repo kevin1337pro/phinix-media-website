@@ -1,0 +1,511 @@
+{
+  "models": [
+    {
+      "id": "carbon",
+      "name": "Carbon",
+      "price": 99,
+      "tier": 1,
+      "group": 2,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Hotels – Carbon | PHINIX.MEDIA",
+      "description": "Carbon für Hotels und Autohäuser – Schwarz mit goldfarbener Kante. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Hotels",
+      "subtitle": "Schwarz mit goldfarbener Kante",
+      "paragraphs": [
+        "Die matt­schwarze Fläche neigt sich zum Gast. Durch den offenen Fuß wirkt die Tafel leicht und lässt den Blick über die Rezeption frei.",
+        "Lege beim Check-out die Rechnung neben den Aufsteller. So können Gäste den Link zu deinem Hotel öffnen, während du den Zimmerschlüssel entgegennimmst."
+      ],
+      "related": [
+        "marea",
+        "nussbaum",
+        "faecher",
+        "balance"
+      ]
+    },
+    {
+      "id": "bogen",
+      "name": "Bogen",
+      "price": 99,
+      "tier": 1,
+      "group": 0,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Friseursalons – Bogen | PHINIX.MEDIA",
+      "description": "Bogen für Friseure und Kosmetikstudios – Helle Holzoptik und Creme. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Friseursalons",
+      "subtitle": "Helle Holzoptik und Creme",
+      "paragraphs": [
+        "Feine Rippen folgen dem Bogen wie ein schmaler Bilderrahmen. Die helle, glatte Mitte bildet einen ruhigen Hintergrund für den Kontaktpunkt.",
+        "An der Kasse kannst du nach dem Haarschnitt um eine Google-Bewertung bitten. Am Spiegel führt derselbe Entwurf mit Instagram-Link zu weiteren Frisuren aus deinem Salon."
+      ],
+      "related": [
+        "werk-12",
+        "dialog",
+        "welle",
+        "carbon"
+      ]
+    },
+    {
+      "id": "marea",
+      "name": "Marea",
+      "price": 99,
+      "tier": 1,
+      "group": 2,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Spas – Marea | PHINIX.MEDIA",
+      "description": "Marea für Wellness, Praxen und Spas – Petrol mit Wellenprofil. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Spas",
+      "subtitle": "Petrol mit Wellenprofil",
+      "paragraphs": [
+        "Unter der runden Tafel laufen geschwungene Rippen zusammen. Der Aufsteller zeigt auch von der Seite sein Profil, etwa auf einer freistehenden Theke.",
+        "Am Ausgang des Wellnessbereichs können Gäste in Ruhe ihre Erfahrung teilen. Platziere die Tafel auf der trockenen Ablage neben der Handtuchrückgabe."
+      ],
+      "related": [
+        "carbon",
+        "nussbaum",
+        "faecher",
+        "balance"
+      ]
+    },
+    {
+      "id": "kontur",
+      "name": "Löwe",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Barbershops – Löwe | PHINIX.MEDIA",
+      "description": "Löwe für Barbershops und Salons – Schwarz und Messingoptik. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Barbershops",
+      "subtitle": "Schwarz und Messingoptik",
+      "paragraphs": [
+        "Die Mähne des Löwen greift den Schwung des Spiegelrahmens auf. Auf dem breiten Sockel ist Platz für deine Wortmarke.",
+        "Stell den Löwen an den Platz, an dem du den fertigen Schnitt im Spiegel zeigst. Über den NFC-Link können Kunden deine Styles auf Instagram wiederfinden."
+      ],
+      "related": [
+        "papagei",
+        "bohne",
+        "nova",
+        "berger"
+      ]
+    },
+    {
+      "id": "werk-12",
+      "name": "Werk 12",
+      "price": 99,
+      "tier": 1,
+      "group": 0,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Werkstätten – Werk 12 | PHINIX.MEDIA",
+      "description": "Werk 12 für Werkstätten und Servicebetriebe – Graphit mit farbigem Rand. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Werkstätten",
+      "subtitle": "Graphit mit farbigem Rand",
+      "paragraphs": [
+        "Ein zurückgesetzter Steg lässt die dunkle Tafel über ihrem Sockel schweben. Die kontrastreiche Beschriftung ist auch am hohen Servicetresen gut sichtbar.",
+        "Bei der Fahrzeugabholung liegen Rechnung und Schlüssel am Servicetresen bereit. Direkt daneben können Kunden die Werkstatt auf Google bewerten."
+      ],
+      "related": [
+        "bogen",
+        "dialog",
+        "welle",
+        "carbon"
+      ]
+    },
+    {
+      "id": "noir",
+      "name": "Noir",
+      "price": 99,
+      "tier": 1,
+      "group": 1,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Hotels und Restaurants – Noir | PHINIX.MEDIA",
+      "description": "Noir für Hotellerie und Gastronomie – Mattschwarz und Champagnergold. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Hotels und Restaurants",
+      "subtitle": "Mattschwarz und Champagnergold",
+      "paragraphs": [
+        "Ein filigraner Ring umrahmt die runde Tafel. Goldfarbene Schrift und ein heller Kontaktpunkt setzen sich vom matten Schwarz ab.",
+        "Im Restaurant passt Noir an die Kasse, im Hotel an die Rezeption. Wenn beide ein eigenes Google-Profil haben, richte je einen Aufsteller mit dem passenden Bewertungslink ein."
+      ],
+      "related": [
+        "ivoire",
+        "verde",
+        "rubis",
+        "carbon"
+      ]
+    },
+    {
+      "id": "papagei",
+      "name": "Papagei",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Fachgeschäfte – Papagei | PHINIX.MEDIA",
+      "description": "Papagei für Fachgeschäfte und Tierbedarf – Individuelles 3D-Maskottchen. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Fachgeschäfte",
+      "subtitle": "Individuelles 3D-Maskottchen",
+      "paragraphs": [
+        "Ein neugieriger Graupapagei hält die Tafel mit seiner Kralle. Der Ast, das Gefieder und das Logo am Fuß zeigen, wie aus einem Firmenmotiv ein persönlicher Aufsteller wird.",
+        "Ein Tier aus deinem Logo kann die Bewertungstafel halten. Schick uns ein Bild deines Maskottchens und die Breite deiner Theke, damit wir Figur und Schild passend planen."
+      ],
+      "related": [
+        "kontur",
+        "bohne",
+        "nova",
+        "berger"
+      ]
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "price": 99,
+      "tier": 1,
+      "group": 0,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Optiker – Dialog | PHINIX.MEDIA",
+      "description": "Dialog für Einzelhandel und Optiker – Zwei versetzte Sprechblasen. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Optiker",
+      "subtitle": "Zwei versetzte Sprechblasen",
+      "paragraphs": [
+        "Die Sprechblasen zeigen schon an der Form, dass Feedback gefragt ist. Die zweite Ebene setzt einen Farbakzent hinter der weißen Front.",
+        "Beim Abholen der neuen Brille bleibt neben dem Spiegel Platz für eine kurze Frage zur Beratung. Per NFC öffnen Kunden das Bewertungsformular deiner Filiale."
+      ],
+      "related": [
+        "bogen",
+        "werk-12",
+        "welle",
+        "carbon"
+      ]
+    },
+    {
+      "id": "ivoire",
+      "name": "Ivoire",
+      "price": 99,
+      "tier": 1,
+      "group": 1,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Boutiquen – Ivoire | PHINIX.MEDIA",
+      "description": "Ivoire für Parfümerien und Boutiquen – Travertinoptik mit Goldkante. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Boutiquen",
+      "subtitle": "Travertinoptik mit Goldkante",
+      "paragraphs": [
+        "Eine flache, leicht geneigte Fläche auf einem hellen Sockel in Steinoptik. Auf niedrigen Theken sehen Gäste die Kontaktfläche bequem von oben.",
+        "Stell Ivoire neben die Verpackungsstation. Während du einen Einkauf einpackst, können Kunden über den NFC-Link neue Kollektionen auf Instagram entdecken."
+      ],
+      "related": [
+        "noir",
+        "verde",
+        "rubis",
+        "carbon"
+      ]
+    },
+    {
+      "id": "verde",
+      "name": "Verde",
+      "price": 99,
+      "tier": 1,
+      "group": 1,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Immobilienmakler – Verde | PHINIX.MEDIA",
+      "description": "Verde für Maklerbüros und Kanzleien – Waldgrün mit Visitenkartenfach. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Immobilienmakler",
+      "subtitle": "Waldgrün mit Visitenkartenfach",
+      "paragraphs": [
+        "Neben der grünen Tafel steckt ein Fach für Visitenkarten im Sockel. So kann dein Gegenüber eine Karte mitnehmen und den Bewertungslink direkt am Empfang öffnen.",
+        "Nach der Beratung im Maklerbüro können Interessenten deine Kontaktdaten mitnehmen. Über den NFC-Punkt am Aufsteller gelangen sie direkt zu deinen aktuellen Immobilienangeboten."
+      ],
+      "related": [
+        "noir",
+        "ivoire",
+        "rubis",
+        "carbon"
+      ]
+    },
+    {
+      "id": "nussbaum",
+      "name": "Nussbaum",
+      "price": 99,
+      "tier": 1,
+      "group": 2,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Cafés – Nussbaum | PHINIX.MEDIA",
+      "description": "Nussbaum für Cafés und Architekturbüros – Warme Holzoptik und Kupferton. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Cafés",
+      "subtitle": "Warme Holzoptik und Kupferton",
+      "paragraphs": [
+        "Der Rahmen läuft in einem weichen Bogen von der Tafel zum Fuß. Die warme Maserung passt zu Einrichtungen mit Naturmaterialien.",
+        "An der Getränkeausgabe können Gäste beim Warten auf ihren Kaffee das Profil deines Cafés öffnen. Für wechselnde Wochenkarten eignet sich ein Link auf deine eigene Website."
+      ],
+      "related": [
+        "carbon",
+        "marea",
+        "faecher",
+        "balance"
+      ]
+    },
+    {
+      "id": "bohne",
+      "name": "Barista-Bär",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Bäckereien – Barista-Bär | PHINIX.MEDIA",
+      "description": "Barista-Bär für Kaffeebars und Bäckereien – Kaffeetasse mit Figur. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Bäckereien",
+      "subtitle": "Kaffeetasse mit Figur",
+      "paragraphs": [
+        "Der Bär greift durch den Henkel, die Untertasse trägt deinen Namen. Auf der Tasse kannst du direkt nach dem Kaffee fragen.",
+        "Neben der Kaffeestation erinnert die Figur an dein eigenes Verpackungsdesign. Bei mehreren Bäckereien bekommt jede Filiale den Bewertungslink ihres Standorts."
+      ],
+      "related": [
+        "kontur",
+        "papagei",
+        "nova",
+        "berger"
+      ]
+    },
+    {
+      "id": "welle",
+      "name": "Welle",
+      "price": 99,
+      "tier": 1,
+      "group": 0,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Physiopraxen – Welle | PHINIX.MEDIA",
+      "description": "Welle für Physiotherapie und Gesundheitsstudios – Salbeigrün und Elfenbein. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Physiopraxen",
+      "subtitle": "Salbeigrün und Elfenbein",
+      "paragraphs": [
+        "Ein geripptes Band legt sich um die untere Ecke der Tafel. Die Kontaktfläche bleibt frei, die Vorderseite des Fußes trägt den Praxisnamen.",
+        "Am Empfang können Patienten den Link zur Praxis selbst öffnen. Ein kurzer Hinweis wie „Wie war dein Besuch?“ lädt zu Feedback ein, ohne nach Behandlungsdetails zu fragen."
+      ],
+      "related": [
+        "bogen",
+        "werk-12",
+        "dialog",
+        "carbon"
+      ]
+    },
+    {
+      "id": "rubis",
+      "name": "Rubis",
+      "price": 99,
+      "tier": 1,
+      "group": 1,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Juweliere – Rubis | PHINIX.MEDIA",
+      "description": "Rubis für Juweliere und Modegeschäfte – Bordeaux und Roségold. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Juweliere",
+      "subtitle": "Bordeaux und Roségold",
+      "paragraphs": [
+        "Ein geschwungener Rand fasst die helle Tafel auf einer Seite ein. Eine schmale Linie in Roségold betont die Silhouette.",
+        "Stell Rubis auf die Kundenseite der Vitrine. So bleibt die Auslage frei und bei der Abholung eines Schmuckstücks ist der Link zu deinem Geschäft in Reichweite."
+      ],
+      "related": [
+        "noir",
+        "ivoire",
+        "verde",
+        "carbon"
+      ]
+    },
+    {
+      "id": "faecher",
+      "name": "Fächer",
+      "price": 99,
+      "tier": 1,
+      "group": 2,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Kosmetikstudios – Fächer | PHINIX.MEDIA",
+      "description": "Fächer für Kosmetikstudios und Boutiquen – Elfenbein mit gestuften Kanten. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Kosmetikstudios",
+      "subtitle": "Elfenbein mit gestuften Kanten",
+      "paragraphs": [
+        "Die geneigte Tafel sitzt auf aufgefächerten Ebenen. Schmale Goldkanten zeichnen die Ebenen nach, während die Oberseite viel Platz für die Schrift lässt.",
+        "Der Platz neben der Terminkarte eignet sich für den NFC-Aufsteller. Dort können Kundinnen nach der Behandlung dein Studio bewerten oder über einen Buchungslink den nächsten Besuch planen."
+      ],
+      "related": [
+        "carbon",
+        "marea",
+        "nussbaum",
+        "balance"
+      ]
+    },
+    {
+      "id": "balance",
+      "name": "Balance",
+      "price": 99,
+      "tier": 1,
+      "group": 2,
+      "pack": "Premium 3D",
+      "title": "NFC-Aufsteller für Galerien – Balance | PHINIX.MEDIA",
+      "description": "Balance für Galerien und Einrichtungshäuser – Rosé und Bordeaux. NFC-Aufsteller mit Bewertungslink für 99 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Galerien",
+      "subtitle": "Rosé und Bordeaux",
+      "paragraphs": [
+        "Eine lackierte Kugel stützt die geneigte Rückseite. Besonders von der Seite fällt der Kontrast zwischen der glänzenden Kugel und der ruhigen Front auf.",
+        "Am Rand der Ausstellungstheke kannst du auf deinen Onlinekatalog verlinken. So nehmen Besucher die gezeigten Werke auf dem Smartphone mit."
+      ],
+      "related": [
+        "carbon",
+        "marea",
+        "nussbaum",
+        "faecher"
+      ]
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Elektronikgeschäfte – Nova | PHINIX.MEDIA",
+      "description": "Nova für Elektronikhandel und Mobilfunk – Roboter mit dunkelblauer Tafel. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Elektronikgeschäfte",
+      "subtitle": "Roboter mit dunkelblauer Tafel",
+      "paragraphs": [
+        "Der kleine Assistent zeigt mit der Hand auf den NFC-Punkt. Die freundliche Figur lässt sich in den Farben deines Geschäfts gestalten.",
+        "Am Serviceplatz zeigt Nova Kunden, wo sie das Handy anhalten. Nach der Einrichtung eines Geräts lässt sich der Link zur Google-Bewertung gleich ausprobieren."
+      ],
+      "related": [
+        "kontur",
+        "papagei",
+        "bohne",
+        "berger"
+      ]
+    },
+    {
+      "id": "berger",
+      "name": "Baumkletterer",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Baumpflege – Baumkletterer | PHINIX.MEDIA",
+      "description": "Baumkletterer für Baumpflege und Gartenbau – Eichhörnchen mit Baumscheibe. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Baumpflege",
+      "subtitle": "Eichhörnchen mit Baumscheibe",
+      "paragraphs": [
+        "Helm, Kletterseil und Baumscheibe machen das Handwerk erkennbar. Auf dem Sockel ist Platz für Namen und Zeichen deines Betriebs.",
+        "Im Büro zeigt der Baumkletterer, welches Handwerk du anbietest. Für Abnahmen im Garten kannst du denselben Bewertungslink auf einer flachen NFC-Karte mitnehmen."
+      ],
+      "related": [
+        "kontur",
+        "papagei",
+        "bohne",
+        "nova"
+      ]
+    },
+    {
+      "id": "reifenrevier",
+      "name": "Waschbär",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Reifendienste – Waschbär | PHINIX.MEDIA",
+      "description": "Waschbär für Reifendienste und Kfz-Betriebe – Reifen mit Werkzeug und Figur. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Reifendienste",
+      "subtitle": "Reifen mit Werkzeug und Figur",
+      "paragraphs": [
+        "Ein Mechaniker mit Schraubenschlüssel lehnt am Reifen. Die Radnabe markiert die Stelle, an die Kunden das Smartphone halten.",
+        "Wenn Kunden nach dem Reifenwechsel den Schlüssel abholen, führt die Radnabe direkt zum Bewertungslink. Halte den Platz vor der Figur für das Smartphone frei."
+      ],
+      "related": [
+        "kontur",
+        "papagei",
+        "bohne",
+        "nova"
+      ]
+    },
+    {
+      "id": "pfotenglueck",
+      "name": "Pfotenliebe",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Hundesalons – Pfotenliebe | PHINIX.MEDIA",
+      "description": "Pfotenliebe für Tierarztpraxen und Hundesalons – Hund und Katze am Herzschild. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Hundesalons",
+      "subtitle": "Hund und Katze am Herzschild",
+      "paragraphs": [
+        "Ein Welpe und eine Katze halten den herzförmigen Anhänger. Praxisfarben und Name lassen sich auf Halstuch, Rahmen und Sockel wiederholen.",
+        "Stell das Herzschild neben die Leckerligläser am Empfang. Bei der Abholung können Halter deinen Salon auf Google bewerten oder auf Instagram weitere Fellpflegebeispiele ansehen."
+      ],
+      "related": [
+        "kontur",
+        "papagei",
+        "bohne",
+        "nova"
+      ]
+    },
+    {
+      "id": "forno",
+      "name": "Pizzaiolo",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Pizzerien – Pizzaiolo | PHINIX.MEDIA",
+      "description": "Pizzaiolo für Pizzerien und italienische Restaurants – Pizza mit Tomatenkoch. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Pizzerien",
+      "subtitle": "Pizza mit Tomatenkoch",
+      "paragraphs": [
+        "Die Pizza bildet den Rahmen der Kontaktfläche. Auf der Pizzaschaufel steht der Name deines Restaurants.",
+        "An der Abholtheke führt die Pizza zum Google-Profil deiner Pizzeria. Für den Tischservice lässt sich der gleiche Link auch auf eine Karte für die Rechnungsmappe legen."
+      ],
+      "related": [
+        "kontur",
+        "papagei",
+        "bohne",
+        "nova"
+      ]
+    },
+    {
+      "id": "form",
+      "name": "Hoodie",
+      "price": 249,
+      "tier": 2,
+      "group": 3,
+      "pack": "Unikat",
+      "title": "NFC-Aufsteller für Fitnessstudios – Hoodie | PHINIX.MEDIA",
+      "description": "Hoodie für Streetwear und Fitnessstudios – Anthrazit mit Limettenakzent. NFC-Aufsteller mit Bewertungslink für 249 € netto. Bei PHINIX.MEDIA anfragen.",
+      "audience": "für Fitnessstudios",
+      "subtitle": "Anthrazit mit Limettenakzent",
+      "paragraphs": [
+        "Eine Figur im Hoodie lehnt an der Tafel. Der schmale Streifen an der Seite und die Schnürsenkel greifen dieselbe Akzentfarbe auf.",
+        "Am Check-in kann die Figur das Logo deines Studios auf dem Hoodie tragen. Verlinke zum Beispiel deinen Kursplan, damit Mitglieder ihn direkt auf dem Handy öffnen können."
+      ],
+      "related": [
+        "kontur",
+        "papagei",
+        "bohne",
+        "nova"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "name": "Card",
+      "price": 49,
+      "sample": "karte"
+    },
+    {
+      "name": "Premium 3D",
+      "price": 99,
+      "sample": "premium"
+    },
+    {
+      "name": "Unikat",
+      "price": 249,
+      "sample": "eigen"
+    }
+  ],
+  "wa": "4917655376651",
+  "mail": "kontakt@phinix.media",
+  "shipping": {
+    "cents": 590,
+    "lead": "5–10 Werktage ab Freigabe"
+  }
+}

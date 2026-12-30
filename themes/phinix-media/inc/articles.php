@@ -398,7 +398,7 @@ function phinix_editorial_articles() {
             'image_alt' => 'Ein Smartphone an der NFC-Markierung eines Aufstellers mit Graupapagei für Google-Bewertungen',
             'schema_type' => 'BlogPosting',
             'about' => array(
-                array( '@type' => 'Thing', 'name' => 'NFC-Karten und NFC-Aufsteller', 'url' => 'https://kevin1337pro.github.io/phinix-nfc/' ),
+                array( '@type' => 'Thing', 'name' => 'NFC-Karten und NFC-Aufsteller', 'url' => home_url( '/nfc-aufsteller/' ) ),
                 array( '@type' => 'Thing', 'name' => 'Google-Bewertungen' ),
                 array( '@type' => 'Thing', 'name' => 'QR-Code' ),
             ),

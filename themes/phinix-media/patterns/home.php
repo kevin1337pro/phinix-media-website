@@ -246,7 +246,7 @@ if ( ! defined( "ABSPATH" ) ) { exit; }
 <!-- /wp:html -->
 <!-- wp:paragraph --><p><strong>Dein Projekt beginnt mit einem Gespräch.</strong></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
-<!-- wp:paragraph --><p>Erzähl Janine, was du mit deinem Auftritt erreichen möchtest. Schreib ihr an <a href="mailto:janine@phinix.media">janine@phinix.media</a> oder ruf uns unter <a href="tel:+4917655376651">0176 55376651</a> an.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Erzähl Janine, was du mit deinem Auftritt erreichen möchtest. Schreib ihr <a href="https://wa.me/4915755449902">per WhatsApp</a>, per E-Mail an <a href="mailto:janine@phinix.media">janine@phinix.media</a> oder ruf uns unter <a href="tel:+4917655376651">0176 55376651</a> an.</p><!-- /wp:paragraph -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:kontakt@phinix.media">Projekt per E-Mail besprechen</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 </div><!-- /wp:group --><!-- wp:html -->
 <figure class="contact-portrait">

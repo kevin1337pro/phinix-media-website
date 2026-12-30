@@ -241,8 +241,9 @@ html { scroll-padding-top: calc(6rem + var(--wp-admin--admin-bar--height, 0px));
   background: #1a1b1e;
   box-shadow: 0 16px 36px #0006;
 }
-@media (min-width: 861px) {
+@media (min-width: 1001px) {
   .masthead-nav__item:first-child .masthead-dropdown__links { grid-template-columns: repeat(2, max-content); }
+  .masthead-nav__item:nth-child(3) .masthead-dropdown__links { width: max-content; }
 }
 .masthead-dropdown__links a { display: block; padding: 10px 14px; }
 .masthead-dropdown__links a:hover, .masthead-dropdown__links a:focus-visible {
@@ -265,7 +266,7 @@ html { scroll-padding-top: calc(6rem + var(--wp-admin--admin-bar--height, 0px));
   outline-offset: 2px;
 }
 .phinix-masthead .masthead-toggle { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   html { scroll-padding-top: 1.5rem; }
   .wp-site-blocks > header.wp-block-template-part { position: relative; top: auto; }
   .phinix-masthead { flex-wrap: wrap; gap: 12px; padding-block: 12px; }

@@ -101,6 +101,13 @@ add_action( 'wp_head', function () {
         $social_image_width = 1600;
         $social_image_height = 900;
         $social_image_alt = 'Phinix Media – Webdesign, Branding und Marketing aus dem Ruhrgebiet';
+        if ( is_page_template( 'stands' ) ) {
+            $model = phinix_stand_model();
+            $social_image = phinix_absolute_theme_file_uri( $model ? 'assets/stands/' . $model['id'] . '.webp' : 'assets/stands/noir-titel.webp' );
+            $social_image_width = $model ? 1100 : 1942;
+            $social_image_height = $model ? 1100 : 809;
+            $social_image_alt = $model ? 'NFC-Aufsteller ' . $model['name'] . ' – ' . $model['subtitle'] : 'NFC-Aufsteller Noir am Empfang';
+        }
         if ( $is_article ) {
             echo '<meta property="article:published_time" content="' . esc_attr( get_the_date( DATE_W3C, $data['id'] ) ) . '">' . "\n";
             echo '<meta property="article:modified_time" content="' . esc_attr( get_the_modified_date( DATE_W3C, $data['id'] ) ) . '">' . "\n";
@@ -160,10 +167,25 @@ add_action( 'wp_head', function () {
         $webpage['mainEntity'] = array( '@id' => $org['@id'] );
     } else {
         $webpage['breadcrumb'] = array( '@id' => $data['url'] . '#breadcrumb' );
-        $graph[] = array( '@type' => 'BreadcrumbList', '@id' => $data['url'] . '#breadcrumb', 'itemListElement' => array(
-            array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Startseite', 'item' => $home ),
-            array( '@type' => 'ListItem', 'position' => 2, 'name' => $data['name'], 'item' => $data['url'] ),
-        ) );
+        $model = phinix_stand_model();
+        $crumbs = array( array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Startseite', 'item' => $home ) );
+        if ( $model ) {
+            $crumbs[] = array( '@type' => 'ListItem', 'position' => 2, 'name' => 'NFC-Aufsteller', 'item' => home_url( '/nfc-aufsteller/' ) );
+        }
+        $crumbs[] = array( '@type' => 'ListItem', 'position' => count( $crumbs ) + 1, 'name' => $data['name'], 'item' => $data['url'] );
+        $graph[] = array( '@type' => 'BreadcrumbList', '@id' => $data['url'] . '#breadcrumb', 'itemListElement' => $crumbs );
+        if ( $model ) {
+            $webpage['mainEntity'] = array( '@id' => $data['url'] . '#product' );
+            $graph[] = array(
+                '@type' => 'Product', '@id' => $data['url'] . '#product', 'name' => $data['name'],
+                'url' => $data['url'], 'description' => $data['description'], 'brand' => array( '@id' => $org['@id'] ),
+                'image' => phinix_absolute_theme_file_uri( 'assets/stands/' . $model['id'] . '.webp' ),
+                'offers' => array(
+                    '@type' => 'Offer', 'url' => $data['url'], 'priceCurrency' => 'EUR', 'price' => $model['price'],
+                    'priceSpecification' => array( '@type' => 'UnitPriceSpecification', 'price' => $model['price'], 'priceCurrency' => 'EUR', 'valueAddedTaxIncluded' => false ),
+                ),
+            );
+        }
         $service = get_post_meta( get_queried_object_id(), '_phinix_service', true );
         if ( $service ) {
             $webpage['mainEntity'] = array( '@id' => $data['url'] . '#service' );
