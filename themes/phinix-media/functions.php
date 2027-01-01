@@ -10,10 +10,14 @@ add_action( 'after_setup_theme', function () {
 
 add_action( 'wp_head', function () {
     if ( has_site_icon() ) { return; }
+    // Keep the original Brand Kit SVG, with PNG fallbacks for older clients and iOS.
+    $icon_url = static function ( $name ) {
+        return add_query_arg( 'ver', '0.16.1', get_theme_file_uri( 'assets/icons/' . $name ) );
+    };
     ?>
-    <link rel="icon" type="image/png" sizes="96x96" href="<?php echo esc_url( get_theme_file_uri( 'assets/icons/favicon-96.png' ) ); ?>">
-    <link rel="icon" type="image/svg+xml" sizes="any" href="<?php echo esc_url( get_theme_file_uri( 'assets/icons/favicon.svg' ) ); ?>">
-    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( get_theme_file_uri( 'assets/icons/apple-touch-icon.png' ) ); ?>">
+    <link rel="icon" type="image/png" sizes="96x96" href="<?php echo esc_url( $icon_url( 'favicon-96.png' ) ); ?>">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="<?php echo esc_url( $icon_url( 'favicon.svg' ) ); ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( $icon_url( 'apple-touch-icon.png' ) ); ?>">
     <?php
 } );
 

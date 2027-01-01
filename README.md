@@ -1,14 +1,16 @@
 # PHINIX.MEDIA – Website-Relaunch
 
-30.12.2026 · WordPress-Block-Theme 0.16.0 · statische Vorschau und Produktions-Export für Docker.
+01.01.2027 · WordPress-Block-Theme 0.16.1 · statische Vorschau und Produktions-Export für Docker.
 
 **DEIN UNTERNEHMEN. UNÜBERSEHBAR.**
 
 ## Server-Update für PHINIX.MEDIA
 
-Der Branch `main` enthält den [NFC-Katalog](themes/phinix-media/content/stands/), Janines WhatsApp-Kontakt und die Anbindung an Google-Rezensionen. Für den Server die [Update-Anleitung](docs/07-analytics-chatgpt.md) verwenden. Der Verifizierungs-Tag und Google Analytics nach Zustimmung bleiben erhalten.
+Der Branch `main` enthält den [NFC-Katalog](themes/phinix-media/content/stands/), Janines WhatsApp-Kontakt und die Anbindung an Google-Rezensionen. Für den Server die [Update-Anleitung](docs/07-analytics-chatgpt.md) verwenden. Die Startseite enthält den Tag für den ChatGPT Business Hub. Der [öffentliche Vergleich](scripts/check-business-profile.py) prüft beide Domainvarianten nach dem Server-Update. Google Analytics bleibt an die Zustimmung gebunden.
 
 ## Ergebnis
+
+Das Favicon stammt unverändert aus dem erweiterten Logo-Set des PHINIX.MEDIA Brand Kits (`03-profilbilder/phinix-profil-schwarz-auf-orange.svg`). Aus derselben Vektordatei sind die PNG-Varianten für Browser und iOS sowie die Größen 16, 32, 48 und 64 Pixel in `/favicon.ico` erzeugt.
 
 - Individuelles Theme für WordPress.com mit lokal eingebundener Bebas Neue und eigenem animiertem Hero.
 - Websites, Branding, Print, Marketing/Content und Google-SEO; PHINIX.SCREENS ergänzend.
@@ -20,10 +22,10 @@ Der Branch `main` enthält den [NFC-Katalog](themes/phinix-media/content/stands/
 - Der Digital-Signage-Ratgeber unter `/digital-signage/` beschreibt die Planung im Ruhrgebiet, am Niederrhein und im Münsterland. Der Echo-3-Beitrag zeigt eine virtuelle Hausbesichtigung mit einer Beispielrechnung. **Design → Phinix einrichten** aktualisiert die Originalbeiträge aus Version 0.13 und die vom Theme erstellten, unveränderten Rechtstexte. Dabei erhält die bisherige Digital-Signage-Seite ihren neuen Permalink. WordPress und Nginx leiten die frühere Gladbeck-Adresse per HTTP 301 weiter.
 - Der Leistungskompass enthält den neuen Bereich „Website prüfen“ mit einem rechtlich eingeordneten Impressums-Faktencheck, einer Checkliste und einer direkten WhatsApp-Anfrage.
 - Fünf gelieferte Phinix-Wallpaper prägen als responsive Motive die drei Hero-Slider-Szenen; zwei ergänzende Motive visualisieren den Website-Check im Artikel und auf der Startseite.
-- Die 21 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Im Footer verlinken fünf davon auf X (PHINIX.SCREENS), Instagram, WhatsApp, Facebook und Kevin Stumpes LinkedIn-Profil. Die Icons werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder. Janine und Kevin haben im Footer jeweils eine eigene Reihe mit fünf Icons. Janines Profile für Instagram, Facebook, X, WhatsApp und LinkedIn sind verlinkt. Persönliche Profiladressen lassen sich unter **Einstellungen → Allgemein** pro Person und Kanal eintragen. Kanäle ohne hinterlegte URL erscheinen gedimmt und ohne Link.
+- Die 21 animierten PHINIX-Kontur-Icons kennzeichnen die Leistungen, den Website-Check, den Projektablauf, die Arbeiten und die Kontaktmöglichkeiten. Im Footer verlinken fünf davon auf X (Kevin Stumpe), Instagram, WhatsApp, Facebook und Kevin Stumpes LinkedIn-Profil. Die Icons werden lokal geladen und erscheinen bei aktivierter Bewegungsreduktion als Standbilder. Janine und Kevin haben im Footer jeweils eine eigene Reihe mit fünf Icons. Beide Reihen verlinken auf die persönlichen Profile für Instagram, Facebook, X, WhatsApp und LinkedIn. Kevin nutzt die WhatsApp-Nummer des Unternehmens. Persönliche Profiladressen lassen sich unter **Einstellungen → Allgemein** pro Person und Kanal eintragen. Kanäle ohne hinterlegte URL erscheinen gedimmt und ohne Link.
 - Impressum und Datenschutz enthalten die bestätigten Unternehmensdaten statt Entwurfsplatzhaltern. Die Datenschutzangaben zur Hosting-Infrastruktur sind vor dem Domainwechsel mit dem tatsächlichen Serveranbieter abzugleichen.
 - `dist/` bleibt eine private, nicht indexierbare Vorschau. `dist-production/` ist der getrennte öffentliche Build mit Canonicals, Sitemap, freigegebener `robots.txt`, deutschen Sprachangaben und ohne WordPress-Generator-/Preview-Hinweise.
-- Das Docker-Paket 0.16.0 erzeugt die öffentliche Website aus `dist-production/`. Es ergänzt bei der Erstellung [Analytics und die Einwilligung](docs/06-docker-deployment.md#google-analytics-4) auf allen 39 Inhaltsseiten.
+- Das Docker-Paket 0.16.1 erzeugt die öffentliche Website aus `dist-production/`. Es ergänzt bei der Erstellung [Analytics und die Einwilligung](docs/06-docker-deployment.md#google-analytics-4) auf allen 39 Inhaltsseiten.
 
 Sechs eigenständige Leistungsseiten, regionale Inhalte für Gelsenkirchen, Gladbeck, Bottrop, Dorsten und Bochum, individuelle Metadaten, Canonicals sowie LocalBusiness-/Service-/Breadcrumb-Daten sind umgesetzt. Unter **Design → Phinix einrichten** werden die Seiten kontrolliert als Entwürfe angelegt.
 
@@ -53,7 +55,7 @@ ZIP und Vorschauen liegen lokal in `output/` und werden nicht in Git gespeichert
 
 ## Prüfstand
 
-In Version 0.16.0 sind Startseite, Rechtstexte, sechs Leistungsseiten, der NFC-Katalog mit 22 Modellseiten, die News-Übersicht und sechs redaktionelle Beiträge per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
+In Version 0.16.1 sind Startseite, Rechtstexte, sechs Leistungsseiten, der NFC-Katalog mit 22 Modellseiten, die News-Übersicht und sechs redaktionelle Beiträge per HTTP im lokalen WordPress sowie in zwei getrennten statischen Exporten geprüft. Die Tests kontrollieren Hauptüberschrift, eindeutige Beschreibung, Canonical, gültiges JSON-LD, Social-Bild, sichtbare Kontaktdaten, deutsche Sprache, WebP-Nutzung, Sitemap mit Artikelbildern und Robots-Regeln. Außerdem schlagen sie bei Preview-Domain, WordPress-Generator, Entwurfsplatzhaltern oder sichtbaren ChatGPT-/OpenAI-/Codex-Hinweisen im Produktions-Build fehl. Wiederholbar mit `python3 scripts/check-seo.py`, `python3 scripts/check-seo.py --static` und `python3 scripts/check-seo.py --static-production`.
 
 Vorheriger visueller Prüfstand:
 

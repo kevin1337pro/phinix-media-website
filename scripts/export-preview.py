@@ -269,6 +269,8 @@ copytree(
     dirs_exist_ok=True,
     copy_function=copyfile,
 )
+# Clients that look up /favicon.ico without first reading the page head.
+copyfile(ROOT / "themes/phinix-media/assets/icons/favicon.ico", DIST / "favicon.ico")
 for url in sorted(assets):
     parsed = urlparse(url)
     target = DIST / unquote(parsed.path).lstrip("/")

@@ -1,4 +1,5 @@
 """Integration checks against rendered WordPress or either static export."""
+import hashlib
 import json
 import os
 import re
@@ -65,6 +66,13 @@ JANINE_PROFILES = {
     "instagram": "https://www.instagram.com/janinemachmueller/",
     "facebook": "https://www.facebook.com/profile.php?id=61596732124112",
     "linkedin": "https://www.linkedin.com/in/janine-machmueller-3234aa405/",
+}
+KEVIN_PROFILES = {
+    "twitter": "https://x.com/realgoat31337",
+    "instagram": "https://www.instagram.com/phinix.media/",
+    "whatsapp": SOCIAL_PROFILES["whatsapp"],
+    "facebook": "https://www.facebook.com/profile.php?id=100093625205075&locale=de_DE",
+    "linkedin": "https://www.linkedin.com/in/kevin-stumpe-18a31926b/",
 }
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -313,7 +321,7 @@ def assert_team_profiles(page, path):
         heading_id = headings[0].get("id")
         assert heading_id and heading_id not in heading_ids and row.get("aria-labelledby") == heading_id, (path, name)
         heading_ids.add(heading_id)
-        expected = JANINE_PROFILES if name == "Janine" else {}
+        expected = JANINE_PROFILES if name == "Janine" else KEVIN_PROFILES
         for node in row.iter():
             assert node.tag not in {"button", "input", "select", "textarea"}, (path, name, node.tag)
             assert node.get("role") not in {"button", "link"}, (path, name, node.attrib)
@@ -691,6 +699,18 @@ else:
 
 if STATIC:
     not_found_source = (STATIC_ROOT / "404.html").read_text()
+    icon_dir = STATIC_ROOT / "wp-content/themes/phinix-media/assets/icons"
+    # Original phinix-profil-schwarz-auf-orange.svg from the extended PHINIX.MEDIA logo set.
+    assert hashlib.sha256((icon_dir / "favicon.svg").read_bytes()).hexdigest() == "d08f4853a9e1c80fd0408af2576b9a5005f53e95c14ee39fc7bd446d2764b301"
+    assert (STATIC_ROOT / "favicon.ico").read_bytes() == (icon_dir / "favicon.ico").read_bytes()
+    for png, size in (("apple-touch-icon.png", 180), ("favicon-96.png", 96)):
+        assert (icon_dir / png).read_bytes()[16:24] == size.to_bytes(4, "big") * 2
+    for file in STATIC_ROOT.rglob("*.html"):
+        html = file.read_text()
+        tags = [m for m in re.findall(r'<meta\b[^>]+>', html, re.I) if "business-profile-verification" in m]
+        assert len(tags) == int(PRODUCTION and file == STATIC_ROOT / "index.html"), file
+        if tags:
+            assert tags[0] in html.split("</head>", 1)[0] and re.search(r'content="[a-zA-Z0-9_-]+"', tags[0])
 else:
     try:
         with urlopen(ORIGIN + "/?p=999999", timeout=45) as response:

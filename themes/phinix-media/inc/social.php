@@ -25,6 +25,13 @@ function phinix_team_social_default( $person, $service ) {
             'facebook'  => 'https://www.facebook.com/profile.php?id=61596732124112',
             'linkedin'  => 'https://www.linkedin.com/in/janine-machmueller-3234aa405/',
         ),
+        'kevin' => array(
+            'x'         => 'https://x.com/realgoat31337',
+            'instagram' => 'https://www.instagram.com/phinix.media/',
+            'whatsapp'  => 'https://wa.me/4917655376651',
+            'facebook'  => 'https://www.facebook.com/profile.php?id=100093625205075&locale=de_DE',
+            'linkedin'  => 'https://www.linkedin.com/in/kevin-stumpe-18a31926b/',
+        ),
     );
     return $profiles[ $person ][ $service ] ?? '';
 }
@@ -106,7 +113,7 @@ function phinix_social_profiles() {
         if ( 'whatsapp' === $service ) {
             $action = 'Phinix Media auf WhatsApp kontaktieren';
         } elseif ( 'x' === $service && $url === $default ) {
-            $action = 'Phinix Screens auf X';
+            $action = 'Kevin Stumpe auf X';
         } elseif ( 'linkedin' === $service && $url === $default ) {
             $action = 'Kevin Stumpe auf LinkedIn';
         }

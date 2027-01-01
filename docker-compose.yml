@@ -2,7 +2,7 @@ name: phinix-media
 
 services:
   website:
-    image: phinix-media-site:0.16.0
+    image: phinix-media-site:0.16.1
     depends_on:
       - reviews
     build:

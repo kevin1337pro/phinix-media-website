@@ -24,18 +24,17 @@ Docker ergänzt beim Build die Einwilligungsoberfläche und die Datenschutzinfor
 
 ## Nach dem Start
 
-1. Bei Bedarf den HTML-Cache leeren. Unter beiden Adressen muss jeweils genau ein Treffer erscheinen.
+1. Mit Python 3 auf dem eigenen Rechner oder Server aus dem aktualisierten Projektordner prüfen, ob beide öffentlichen Startseiten genau den Tag aus diesem Paket ausliefern. Eine Abweichung kann auf einen früheren Build oder einen zwischengespeicherten HTML-Stand hindeuten.
 
    ```bash
-   curl -fsSL https://www.phinix.media/ | grep -c 'name="business-profile-verification"'
-   curl -fsSL https://phinix.media/ | grep -c 'name="business-profile-verification"'
+   python3 scripts/check-business-profile.py
    ```
 
 2. Die Website in einem privaten Browserfenster öffnen. Vor Zustimmung und nach Ablehnung darf kein Google-Tag laden. Im Footer über „Statistik“ zustimmen, eine weitere Seite öffnen und in Analytics unter „Berichte → Echtzeit“ nach `page_view` suchen.
 3. Einen Kontaktlink anklicken. Zum Prüfen reicht der Klick. Unter `contact_click` enthält `method` den Wert `phone`, `email` oder `whatsapp`. Danach „Statistik → Widerrufen“ prüfen.
-4. Für eine offene Domainprüfung nur den zum aktuellen Entwurf im Business Hub passenden Tag verwenden. Die obige Prüfung zählt die Tags und vergleicht keine Werte.
+4. Den Tag mit dem aktuellen Entwurf im [Business Hub](https://chatgpt.com/business-hub/) abgleichen. Nur wenn er passt und der öffentliche Test für beide Adressen OK meldet, dort die [Website-Verifizierung](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt) starten. Der lokale Test bestätigt allein die Auslieferung.
 5. Die frühere Adresse `/digitale-aussenwerbung-gladbeck-phinix-screens/` muss mit Status 301 auf `/digital-signage/` weiterleiten. Den neuen Ratgeber unter `/echo-3-meshes-iphone-3d-scan/` direkt aufrufen.
-6. Unter `/#bewertungen` den Slider und „Bewertung schreiben“ prüfen. Bis zur Google-Freigabe bleibt der datierte Stand sichtbar. Auf `/#kontakt` müssen Janines Porträt und im Footer ihre fünf persönlichen Links zu sehen sein.
+6. Unter `/#bewertungen` den Slider und „Bewertung schreiben“ prüfen. Bis zur Google-Freigabe bleibt der datierte Stand sichtbar. Auf `/#kontakt` müssen Janines Porträt und im Footer jeweils fünf aktive Links für Janine und Kevin zu sehen sein. Das Favicon zeigt den schwarzen Phönix auf Orange.
 7. Über das Hauptmenü „NFC-Aufsteller“ öffnen. Unter `/nfc-aufsteller/#instagram` das Anfragefenster mit dem vorausgewählten Instagram-Ziel testen. Die Links im Beitrag `/nfc-google-bewertungen/` führen ebenfalls in den Katalog.
 
 ## Nach der Freigabe durch Google
